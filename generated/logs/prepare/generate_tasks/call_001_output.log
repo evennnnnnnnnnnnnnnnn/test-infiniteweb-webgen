@@ -1,0 +1,70 @@
+[2026-03-28 14:50:42] LLM Call Output
+================================================================================
+{
+  "tasks": [
+    {
+      "id": "task_1",
+      "name": "Add 3 paperback mystery novels under $15 with 4+ stars and free shipping to cart",
+      "description": "Search for mystery novels, filter to Paperback format with max price $15, 4+ star rating, and Free Shipping, then sort by lowest price and add the first three results to the cart.",
+      "steps": [
+        "Navigate to the website homepage",
+        "Click the search bar in the header",
+        "Type \"mystery novel\" in the search field and press Enter",
+        "In the filters sidebar, select Format = \"Paperback\", set Maximum Price = 15, check \"Customer Rating: 4 stars & up\", and check \"Free Shipping\"",
+        "Open the sort dropdown and select \"Price - Low to High\"",
+        "Click the first product card in the sorted results to open its details page and click \"Add to Cart\"",
+        "Use the browser back button to return to results, click the second product card, and click \"Add to Cart\"",
+        "Return to results, click the third product card, click \"Add to Cart\", then click the cart icon to open the cart page"
+      ]
+    },
+    {
+      "id": "task_2",
+      "name": "Pre-order the cheapest hardcover sci-fi releasing in the next 30 days for $30 or less (quantity 2) and select Standard Shipping",
+      "description": "Find science fiction hardcovers available for pre-order that release within the next 30 days, cap price at $30, sort by lowest price, add the cheapest title with quantity 2 to the cart, and proceed through guest checkout to select Standard Shipping.",
+      "steps": [
+        "Navigate to the website homepage",
+        "Click the search bar and type \"science fiction hardcover\", then press Enter",
+        "In the filters, set Availability = \"Pre-order\", Format = \"Hardcover\", Publication Date = \"Next 30 days\", and Maximum Price = 30",
+        "Open the sort dropdown and select \"Price - Low to High\"",
+        "Click the first product in the results to open its details page",
+        "On the product page, set Quantity = 2 and click \"Add to Cart\"",
+        "Click the cart icon and then click the \"Checkout\" button",
+        "On the checkout page, select \"Checkout as Guest\"",
+        "Fill the shipping form with: First Name = \"Alex\", Last Name = \"Rivera\", Street Address = \"123 Market St\", City = \"San Francisco\", State = \"CA\", ZIP = \"94107\", Email = \"alex.rivera@example.com\", Phone = \"555-0101\", then click \"Continue\"",
+        "On the Shipping Method step, select \"Standard Shipping\" and click \"Continue to Payment\""
+      ]
+    },
+    {
+      "id": "task_3",
+      "name": "Buy the cheapest used 'Very Good' copy of 'The Hobbit' with total price (item + shipping) ≤ $12",
+      "description": "Search for 'The Hobbit' by J.R.R. Tolkien, open the main product page, view used offers, filter to 'Very Good' condition, sort by lowest total price (item + shipping), and add the first offer at or under $12 to the cart.",
+      "steps": [
+        "Navigate to the website homepage",
+        "Click the search box, type \"The Hobbit\", and press Enter",
+        "Click the product titled \"The Hobbit\" by J.R.R. Tolkien to open its details page",
+        "Click the \"Used & New\" or \"See all buying options\" link",
+        "In the offers panel, set Condition filter = \"Very Good\"",
+        "Open the sort menu and select \"Price + Shipping: Lowest\"",
+        "Click the \"Add to Cart\" button on the first offer with total price (item + shipping) at or under $12.00",
+        "Click the cart icon to view the cart"
+      ]
+    },
+    {
+      "id": "task_4",
+      "name": "Reach a $35–$38 subtotal by adding 1 hardcover picture book and 2 different board books under set price caps",
+      "description": "From Children's Books, add exactly 1 hardcover picture book priced under $18 and 2 different board books priced under $10 each, all with 4+ star ratings, so the cart subtotal falls between $35 and $38.",
+      "steps": [
+        "Navigate to the website homepage",
+        "From the top navigation, open \"Books\" and click \"Children's Books\"",
+        "In the sidebar, set Age Range = \"Ages 3–5\", click the \"Picture Books\" subcategory, then set Format = \"Hardcover\", Maximum Price = 18, and \"Customer Rating: 4 stars & up\"",
+        "Open the sort menu and select \"Price - Low to High\", click the first product in the list, and click \"Add to Cart\"",
+        "Use the breadcrumb to go back to \"Children's Books\", open the \"Board Books\" subcategory, set Maximum Price = 10, and check \"Customer Rating: 4 stars & up\"",
+        "Scroll and click \"Load More\" once to expand the list",
+        "Click the first board book in the grid, click \"Add to Cart\", go back to results, then click the second board book in the grid and click \"Add to Cart\"",
+        "Click the cart icon to open the cart page",
+        "In the cart, set the quantity selector for each of the three items to \"1\", then click \"Proceed to Checkout\""
+      ]
+    }
+  ]
+}
+================================================================================

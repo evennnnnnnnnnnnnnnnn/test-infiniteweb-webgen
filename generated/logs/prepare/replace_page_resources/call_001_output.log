@@ -1,0 +1,15 @@
+[2026-03-28 15:17:52] LLM Call Output
+================================================================================
+{
+  "resources": [
+    {
+      "src": "https://picsum.photos/1200/420",
+      "type": "image",
+      "description": "hero banner stack of colorful books on a shelf bookstore",
+      "width": 1200,
+      "height": 420,
+      "size_category": "large"
+    }
+  ]
+}
+================================================================================

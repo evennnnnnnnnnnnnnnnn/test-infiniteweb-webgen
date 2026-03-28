@@ -1,0 +1,32 @@
+[2026-03-28 14:59:09] LLM Call Input
+================================================================================
+Generate data for Layer 1/5 (no dependencies).
+
+
+Author (storage_key: "authors", generation_type: "many")
+  Description: Book author. Used to attribute books like 'The Hobbit' to J.R.R. Tolkien.
+  Fields:
+    - id: string (primary_key) 
+    - name: string (required) 
+    - sort_name: string 
+    - bio: string 
+
+Seller (storage_key: "sellers", generation_type: "few")
+  Description: Third-party seller for marketplace (used/new) offers.
+  Fields:
+    - id: string (primary_key) 
+    - name: string (required) 
+    - rating: number 
+    - ratings_count: number 
+
+ShippingMethod (storage_key: "shipping_methods", generation_type: "few")
+  Description: Selectable shipping methods in checkout (must include Standard Shipping).
+  Fields:
+    - code: enum ['standard', 'expedited', 'two_day'] (primary_key)
+    - name: string (required) 
+    - cost: number (required) 
+    - estimated_days_min: number 
+    - estimated_days_max: number 
+
+Return JSON with keys: authors, sellers, shipping_methods
+================================================================================

@@ -1,0 +1,21 @@
+[2026-03-28 15:00:06] LLM Call Input
+================================================================================
+Generate data for Layer 3/5.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+MarketplaceOffer (storage_key: "marketplace_offers", generation_type: "many")
+  Description: Per-book offer list for Used & New panel; sortable by total price (item + shipping).
+  Fields:
+    - id: string (primary_key) 
+    - bookId: string (required) 
+    - sellerId: string (required) 
+    - condition: enum ['new', 'like_new', 'very_good', 'good', 'acceptable'] (required)
+    - price: number (required) 
+    - shipping_price: number (required) 
+    - total_price: number (required) Derived convenience field = price + shipping_price
+    - notes: string 
+  Dependencies: references data from Book, Seller
+
+Return JSON with keys: marketplace_offers
+================================================================================

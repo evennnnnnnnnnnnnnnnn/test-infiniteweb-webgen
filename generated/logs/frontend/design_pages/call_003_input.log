@@ -1,0 +1,17 @@
+[2026-03-28 15:00:23] LLM Call Input
+================================================================================
+Generate data for Layer 4/5.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+BookCategoryMap (storage_key: "book_category_maps", generation_type: "many")
+  Description: Join mapping to associate books to one or more top-level categories (e.g., science_fiction, mystery_thriller, children).
+  Fields:
+    - id: string (primary_key) 
+    - bookId: string (required) 
+    - categoryCode: enum ['books', 'children', 'science_fiction', 'mystery_thriller'] (required)
+    - image: string (auto-added for visual entity)
+  Dependencies: references data from Book, Category
+
+Return JSON with keys: book_category_maps
+================================================================================

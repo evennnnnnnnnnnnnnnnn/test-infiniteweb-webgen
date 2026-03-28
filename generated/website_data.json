@@ -1,0 +1,474 @@
+{
+  "authors": [
+    {
+      "id": "jrr_tolkien",
+      "name": "J.R.R. Tolkien",
+      "sort_name": "Tolkien, J.R.R.",
+      "bio": "English writer, philologist, and author of The Hobbit and The Lord of the Rings."
+    },
+    {
+      "id": "agatha_christie",
+      "name": "Agatha Christie",
+      "sort_name": "Christie, Agatha",
+      "bio": "Prolific British mystery novelist known for Hercule Poirot and Miss Marple."
+    },
+    {
+      "id": "tana_french",
+      "name": "Tana French",
+      "sort_name": "French, Tana",
+      "bio": "Irish-American author acclaimed for atmospheric psychological crime novels."
+    },
+    {
+      "id": "louise_penny",
+      "name": "Louise Penny",
+      "sort_name": "Penny, Louise",
+      "bio": "Canadian mystery writer best known for the Chief Inspector Armand Gamache series."
+    },
+    {
+      "id": "john_scalzi",
+      "name": "John Scalzi",
+      "sort_name": "Scalzi, John",
+      "bio": "American science fiction author of Old Man's War and The Kaiju Preservation Society."
+    },
+    {
+      "id": "becky_chambers",
+      "name": "Becky Chambers",
+      "sort_name": "Chambers, Becky",
+      "bio": "Science fiction writer known for the Wayfarers series and character-driven space opera."
+    },
+    {
+      "id": "martha_wells",
+      "name": "Martha Wells",
+      "sort_name": "Wells, Martha",
+      "bio": "American author of fantasy and science fiction, creator of the Murderbot Diaries."
+    },
+    {
+      "id": "mo_willems",
+      "name": "Mo Willems",
+      "sort_name": "Willems, Mo",
+      "bio": "Children's author and illustrator known for Elephant & Piggie and Pigeon books."
+    },
+    {
+      "id": "sandra_boynton",
+      "name": "Sandra Boynton",
+      "sort_name": "Boynton, Sandra",
+      "bio": "Cartoonist and children's author famous for humorous board books."
+    },
+    {
+      "id": "eric_carle",
+      "name": "Eric Carle",
+      "sort_name": "Carle, Eric",
+      "bio": "Beloved children's author-illustrator of The Very Hungry Caterpillar."
+    }
+  ],
+  "sellers": [
+    {
+      "id": "bookbarn_marketplace",
+      "name": "BookBarn Marketplace",
+      "rating": 4.7,
+      "ratings_count": 1842
+    },
+    {
+      "id": "rivercity_books",
+      "name": "RiverCity Books",
+      "rating": 4.5,
+      "ratings_count": 967
+    },
+    {
+      "id": "pageturner_outlet",
+      "name": "PageTurner Outlet",
+      "rating": 4.8,
+      "ratings_count": 2310
+    }
+  ],
+  "shipping_methods": [
+    {
+      "code": "standard",
+      "name": "Standard Shipping",
+      "cost": 4.99,
+      "estimated_days_min": 5,
+      "estimated_days_max": 8
+    },
+    {
+      "code": "expedited",
+      "name": "Expedited Shipping",
+      "cost": 9.99,
+      "estimated_days_min": 2,
+      "estimated_days_max": 4
+    },
+    {
+      "code": "two_day",
+      "name": "Two-Day Shipping",
+      "cost": 14.99,
+      "estimated_days_min": 2,
+      "estimated_days_max": 2
+    }
+  ],
+  "books": [
+    {
+      "id": "murder_on_the_orient_express_pb",
+      "title": "Murder on the Orient Express",
+      "authorId": "agatha_christie",
+      "format": "paperback",
+      "price": 9.99,
+      "availability": "in_stock",
+      "publication_date": "2011-01-25T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.7,
+      "review_count": 12845,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9780062073501",
+      "image_url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "Agatha Christie’s classic Hercule Poirot mystery set aboard a snowbound luxury train, where every passenger is a suspect."
+    },
+    {
+      "id": "the_abc_murders_pb",
+      "title": "The ABC Murders",
+      "authorId": "agatha_christie",
+      "format": "paperback",
+      "price": 8.49,
+      "availability": "in_stock",
+      "publication_date": "2013-06-25T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.4,
+      "review_count": 7341,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9780062073587",
+      "image_url": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "A serial killer taunts Hercule Poirot with an alphabetical trail of clues in one of Christie’s most inventive mysteries."
+    },
+    {
+      "id": "in_the_woods_pb",
+      "title": "In the Woods",
+      "authorId": "tana_french",
+      "format": "paperback",
+      "price": 12.99,
+      "availability": "in_stock",
+      "publication_date": "2008-05-27T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.2,
+      "review_count": 18203,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9780143113492",
+      "image_url": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "The Dublin Murder Squad’s haunting debut: a detective confronts a childhood trauma while investigating a girl’s murder in a dark Irish wood."
+    },
+    {
+      "id": "the_hobbit_pb",
+      "title": "The Hobbit",
+      "authorId": "jrr_tolkien",
+      "format": "paperback",
+      "price": 14.99,
+      "availability": "in_stock",
+      "publication_date": "2012-09-18T00:00:00.000Z",
+      "is_free_shipping_eligible": false,
+      "average_rating": 4.8,
+      "review_count": 256431,
+      "age_range": "teens",
+      "children_subcategories": [],
+      "isbn_13": "9780547928227",
+      "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "J.R.R. Tolkien’s timeless adventure of Bilbo Baggins, a reluctant hero who sets out with dwarves and a wizard to reclaim a lost mountain kingdom."
+    },
+    {
+      "id": "orbital_echoes_hc",
+      "title": "Orbital Echoes",
+      "authorId": "becky_chambers",
+      "format": "hardcover",
+      "price": 22.99,
+      "availability": "pre_order",
+      "publication_date": "2026-04-20T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.3,
+      "review_count": 124,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9780063294004",
+      "image_url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "A hopeful spacefaring story about long-haul communications, found family, and the quiet miracles of everyday work among the stars."
+    },
+    {
+      "id": "nanite_horizon_hc",
+      "title": "Nanite Horizon",
+      "authorId": "john_scalzi",
+      "format": "hardcover",
+      "price": 27.99,
+      "availability": "pre_order",
+      "publication_date": "2026-04-10T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.1,
+      "review_count": 389,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9780765380001",
+      "image_url": "https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "A razor-sharp sci-fi caper where corporate mercenaries and AI swarms collide over a technology that can rewrite the rules of life."
+    },
+    {
+      "id": "system_update_hc",
+      "title": "Murderbot: System Update",
+      "authorId": "martha_wells",
+      "format": "hardcover",
+      "price": 29.5,
+      "availability": "pre_order",
+      "publication_date": "2026-04-18T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.6,
+      "review_count": 512,
+      "age_range": "adults",
+      "children_subcategories": [],
+      "isbn_13": "9781250859992",
+      "image_url": "https://images.unsplash.com/photo-1520975682031-ae4c6a09b7d7?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "Murderbot is back—torn between saving clients, ignoring humans, and binge-watching media—as a new corporate threat endangers the Preservation crew."
+    },
+    {
+      "id": "pigeon_hide_and_seek_hc",
+      "title": "The Pigeon Plays Hide-and-Seek",
+      "authorId": "mo_willems",
+      "format": "hardcover",
+      "price": 17.49,
+      "availability": "in_stock",
+      "publication_date": "2023-05-09T00:00:00.000Z",
+      "is_free_shipping_eligible": true,
+      "average_rating": 4.7,
+      "review_count": 962,
+      "age_range": "ages_3_5",
+      "children_subcategories": [
+        "picture_books"
+      ],
+      "isbn_13": "9781454950001",
+      "image_url": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "A laugh-out-loud interactive picture book where the beloved Pigeon is definitely not good at hiding—but very good at making kids giggle."
+    },
+    {
+      "id": "moo_baa_la_la_la_bb",
+      "title": "Moo, Baa, La La La! (Board Book)",
+      "authorId": "sandra_boynton",
+      "format": "board_book",
+      "price": 9.49,
+      "availability": "in_stock",
+      "publication_date": "1995-11-01T00:00:00.000Z",
+      "is_free_shipping_eligible": false,
+      "average_rating": 4.8,
+      "review_count": 22145,
+      "age_range": "ages_0_2",
+      "children_subcategories": [
+        "board_books"
+      ],
+      "isbn_13": "9780671449018",
+      "image_url": "https://images.unsplash.com/photo-1604881988758-f76ad2f7f3f3?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "Sandra Boynton’s classic animal-sounds board book with irresistible rhythms and read-aloud fun for the littlest listeners."
+    },
+    {
+      "id": "brown_bear_board_book",
+      "title": "Brown Bear, Brown Bear, What Do You See? (Board Book)",
+      "authorId": "eric_carle",
+      "format": "board_book",
+      "price": 9.49,
+      "availability": "in_stock",
+      "publication_date": "1996-09-15T00:00:00.000Z",
+      "is_free_shipping_eligible": false,
+      "average_rating": 4.9,
+      "review_count": 34521,
+      "age_range": "ages_3_5",
+      "children_subcategories": [
+        "board_books"
+      ],
+      "isbn_13": "9780805047905",
+      "image_url": "https://images.unsplash.com/photo-1528208079124-a2387a57f2e8?w=800&h=600&fit=crop&auto=format&q=80",
+      "description": "A beloved rhythmic classic from Bill Martin Jr. and Eric Carle that helps children learn colors, animals, and patterns through repetition."
+    }
+  ],
+  "marketplace_offers": [
+    {
+      "id": "hobbit_vg_rc1",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "rivercity_books",
+      "condition": "very_good",
+      "price": 8.49,
+      "shipping_price": 3.49,
+      "total_price": 11.98,
+      "notes": "Very good copy with minor shelf wear; tight binding, unmarked pages."
+    },
+    {
+      "id": "hobbit_vg_bb1",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "bookbarn_marketplace",
+      "condition": "very_good",
+      "price": 7.99,
+      "shipping_price": 4.5,
+      "total_price": 12.49,
+      "notes": "Clean text, light edge wear to cover; includes supplemental map insert."
+    },
+    {
+      "id": "hobbit_ln_pt1",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "pageturner_outlet",
+      "condition": "like_new",
+      "price": 10,
+      "shipping_price": 0,
+      "total_price": 10.0,
+      "notes": "Like new; appears unread. Ships in protective mailer."
+    },
+    {
+      "id": "hobbit_good_bb2",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "bookbarn_marketplace",
+      "condition": "good",
+      "price": 6.5,
+      "shipping_price": 3.99,
+      "total_price": 10.49,
+      "notes": "Good reading copy; crease on spine, some page toning."
+    },
+    {
+      "id": "hobbit_vg_pt2",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "pageturner_outlet",
+      "condition": "very_good",
+      "price": 9.29,
+      "shipping_price": 2.49,
+      "total_price": 11.78,
+      "notes": "Very good; minimal wear, small name on flyleaf."
+    },
+    {
+      "id": "hobbit_acc_rc2",
+      "bookId": "the_hobbit_pb",
+      "sellerId": "rivercity_books",
+      "condition": "acceptable",
+      "price": 5.25,
+      "shipping_price": 4.75,
+      "total_price": 10.0,
+      "notes": "Acceptable; heavy wear, writing on a few pages, fully readable."
+    },
+    {
+      "id": "orient_good_rc1",
+      "bookId": "murder_on_the_orient_express_pb",
+      "sellerId": "rivercity_books",
+      "condition": "good",
+      "price": 5.99,
+      "shipping_price": 0,
+      "total_price": 5.99,
+      "notes": "Good; remainder mark, light cover scuffs. Free economy shipping."
+    },
+    {
+      "id": "abc_new_bb1",
+      "bookId": "the_abc_murders_pb",
+      "sellerId": "bookbarn_marketplace",
+      "condition": "new",
+      "price": 8.99,
+      "shipping_price": 0,
+      "total_price": 8.99,
+      "notes": "Brand new, unread. Ships same or next business day."
+    },
+    {
+      "id": "woods_vg_pt1",
+      "bookId": "in_the_woods_pb",
+      "sellerId": "pageturner_outlet",
+      "condition": "very_good",
+      "price": 7.49,
+      "shipping_price": 3.49,
+      "total_price": 10.98,
+      "notes": "Very good; tight, clean copy with minor corner rubs."
+    },
+    {
+      "id": "brownbear_vg_bb1",
+      "bookId": "brown_bear_board_book",
+      "sellerId": "bookbarn_marketplace",
+      "condition": "very_good",
+      "price": 6.5,
+      "shipping_price": 3.99,
+      "total_price": 10.49,
+      "notes": "Very good board book; light surface wear, no writing."
+    }
+  ],
+  "book_category_maps": [
+    {
+      "id": "map_orient_mystery",
+      "bookId": "murder_on_the_orient_express_pb",
+      "categoryCode": "mystery_thriller",
+      "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_abc_mystery",
+      "bookId": "the_abc_murders_pb",
+      "categoryCode": "mystery_thriller",
+      "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_woods_mystery",
+      "bookId": "in_the_woods_pb",
+      "categoryCode": "mystery_thriller",
+      "image": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_hobbit_books",
+      "bookId": "the_hobbit_pb",
+      "categoryCode": "books",
+      "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_orbital_scifi",
+      "bookId": "orbital_echoes_hc",
+      "categoryCode": "science_fiction",
+      "image": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_nanite_scifi",
+      "bookId": "nanite_horizon_hc",
+      "categoryCode": "science_fiction",
+      "image": "https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_systemupdate_scifi",
+      "bookId": "system_update_hc",
+      "categoryCode": "science_fiction",
+      "image": "https://images.unsplash.com/photo-1520975682031-ae4c6a09b7d7?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_pigeon_children",
+      "bookId": "pigeon_hide_and_seek_hc",
+      "categoryCode": "children",
+      "image": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_moo_children",
+      "bookId": "moo_baa_la_la_la_bb",
+      "categoryCode": "children",
+      "image": "https://images.unsplash.com/photo-1604881988758-f76ad2f7f3f3?w=800&h=600&fit=crop&auto=format&q=80"
+    },
+    {
+      "id": "map_brownbear_children",
+      "bookId": "brown_bear_board_book",
+      "categoryCode": "children",
+      "image": "https://images.unsplash.com/photo-1528208079124-a2387a57f2e8?w=800&h=600&fit=crop&auto=format&q=80"
+    }
+  ],
+  "categories": [
+    {
+      "code": "books",
+      "name": "Books"
+    },
+    {
+      "code": "children",
+      "name": "Children's Books",
+      "parent_code": "books"
+    },
+    {
+      "code": "science_fiction",
+      "name": "Science Fiction",
+      "parent_code": "books"
+    },
+    {
+      "code": "mystery_thriller",
+      "name": "Mystery & Thriller",
+      "parent_code": "books"
+    }
+  ],
+  "_metadata": {
+    "baselineDate": "2026-03-28",
+    "generatedAt": "2026-03-28T15:00:43.290069"
+  }
+}

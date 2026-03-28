@@ -1,0 +1,36 @@
+[2026-03-28 00:18:48] LLM Call Input
+================================================================================
+Generate data for Layer 3/3.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+LeagueTableEntry (storage_key: "league_table_entries", generation_type: "many")
+  Description: Entries in the league table for a specific season
+  Fields:
+    - id: string (primary_key) 
+    - season_id: string (required) 
+    - team_id: string (required) 
+    - position: number (required) 
+    - played: number (required) 
+    - won: number (required) 
+    - drawn: number (required) 
+    - lost: number (required) 
+    - goals_for: number (required) 
+    - goals_against: number (required) 
+    - points: number (required) 
+    - win_rate: number (required) 
+  Dependencies: references data from Season, Team
+
+Ticket (storage_key: "tickets", generation_type: "many")
+  Description: Tickets for football matches
+  Fields:
+    - id: string (primary_key) 
+    - match_id: string (required) 
+    - type: enum ['general_admission', 'vip', 'family_stand'] (required)
+    - price: number (required) 
+    - quantity_available: number (required) 
+    - quantity_booked: number (required) 
+  Dependencies: references data from Match
+
+Return JSON with keys: league_table_entries, tickets
+================================================================================

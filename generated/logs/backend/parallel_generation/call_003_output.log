@@ -1,0 +1,62 @@
+[2026-03-28 14:08:32] LLM Call Output
+================================================================================
+{
+  "interpreted_layout_strategy": {
+    "content_arrangement": "Two-column checkout canvas beneath the site header: a form-focused primary column on the left and a persistent order summary column on the right. A full-width error banner sits directly under the header when needed. A horizontal step indicator anchors the top of the content area. Within the left column, the shipping address form sits first, followed by the shipping method selector. The order summary remains visible and sticky on the right to reinforce totals and keep the call-to-action context close.",
+    "space_allocation": "Container max width ~1200–1280px, centered on a 12-column grid with comfortable gutters (~24px). Desktop: left column spans 8/12, right column spans 4/12. Tablet: left 7/12, right 5/12. Mobile: single-column stack (12/12), with the order summary moving below the form content and a compact action bar for progression.",
+    "content_density": "Modern, medium density: generous breathing room around sections, tighter spacing within related form fields. Vertical rhythm uses a base spacing unit (~8px) multiplied for clarity (M=16px, L=24px, XL=32px). Form fields meet touch targets (min 44px height). Cards have clear section headers and subtle dividers.",
+    "visual_flow": "Top-to-bottom, then left-to-right: user acknowledges any error banner, scans the step navigation at the top, completes shipping address, chooses shipping method, and continually references the sticky order summary on the right. Primary progression action aligns at the end of the form flow; on mobile, it becomes a sticky bottom affordance."
+  },
+  "overall_layout_description": "The checkout page presents a calm, modern two-column canvas. A full-width, high-visibility error banner appears under the header when needed. Just below, a slim, horizontal step indicator spans the content width, setting progress context. The left 8/12 column hosts the user’s tasks in stacked cards: the shipping address form first, then shipping method selection. The right 4/12 column is a sticky order summary card that remains in view as the user scrolls, with a light shadow and subtle sectioning for items, discounts, and totals. Spacing is measured and consistent: airy around sections and tighter within fields, with clear alignment to the 12-column grid. On tablet, proportions tighten slightly (7/12 and 5/12). On mobile, components stack into a single column with the order summary dropping beneath the form and a sticky bottom action bar ensuring the next step is always one tap away.",
+  "component_layouts": [
+    {
+      "id": "header-mini-cart-summary",
+      "layout_narrative": "Positioned in the site header at the top-right, aligned to the container’s right grid edge. It occupies approximately the rightmost 3/12 of the header width but remains visually compact: an icon with item count and a short subtotal line. Vertically centered within the header height with at least M (16px) inset padding. On mobile, it condenses to an icon with a numeric badge and a truncated subtotal (or hides subtotal), still aligned to the right edge.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static within the header; no scroll behavior changes."
+    },
+    {
+      "id": "checkout-session-initializer",
+      "layout_narrative": "Non-visual. Mounted at the top of the main content region (just inside the page container) to initialize or resume the checkout session before components render their populated states. It occupies no visible space and does not affect layout flow.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Zero-height, off-DOM visual footprint; executes before or alongside first paint of dependent components."
+    },
+    {
+      "id": "shipping-address-form",
+      "layout_narrative": "Primary card at the top-left of the content area, spanning 8/12 of the page width on desktop. Left-aligned with the container grid, it sits directly below the step navigation with XL (32px) top spacing and L (24px) bottom spacing to the next section. Internally, fields use a subgrid: two columns for paired inputs (e.g., First/Last Name, City/State) with a single-column layout for long inputs (Street, Address Line 2). Section header sits flush left with generous top padding (L=24px), field rows separated by M (16px), and section dividers with L (24px) spacing above and below. On tablet, it reduces to 7/12 with the same internal structure. On mobile, the card spans 12/12 and all fields stack single-column with M (16px) vertical spacing.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static in the left column; grows vertically with content; participates in normal page scroll."
+    },
+    {
+      "id": "shipping-method-selector",
+      "layout_narrative": "Second card in the left column, positioned directly below the shipping address form with L (24px) vertical separation. It spans the same width as the address form (8/12 desktop, 7/12 tablet, 12/12 mobile). Contains a vertical list of selectable methods (radio-style cards) that each occupy the full card width with M (16px) vertical spacing between items. Each option row displays carrier name (left), estimated delivery (center-left), and cost (right-aligned). The section header aligns with the left edge of the card content. When an option is selected, it adopts a subtle highlight and a 1–2px accent border to reinforce selection without adding visual noise.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static in the left column; internal list scrolls only if options overflow the viewport on smaller screens."
+    },
+    {
+      "id": "order-summary-panel",
+      "layout_narrative": "Right column card, aligned to the container’s right grid edge, spanning 4/12 on desktop and 5/12 on tablet. Top aligns roughly with the top edge of the shipping address form, offset by the same XL (32px) spacing under the step navigation to keep cross-column rhythm. The card’s content is vertically organized: items list (collapsible when long), promo/input area, subtotals, shipping cost (updates in real time), taxes, and a bold grand total. Internal sections have L (24px) spacing and thin dividers. On desktop and tablet, the card is sticky and remains in view as the user scrolls, pinned with a top offset that clears the header and step navigation (~88–112px total, adjust to actual header height). If the card’s content exceeds viewport height, the interior content becomes scrollable with a max-height set to the available viewport minus the top offset. On mobile, this panel drops below the left-column content as a full-width card and can optionally begin collapsed to a one-line summary (Total + caret) expanding on tap.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky on desktop/tablet with a top offset; switches to static stack on mobile. Internal scroll when content exceeds available height."
+    },
+    {
+      "id": "step-navigation",
+      "layout_narrative": "A horizontal step indicator bar sits directly below the header (and any visible error banner), spanning the full content width (within the centered container). It occupies roughly 1/12 to 2/12 of vertical screen estate with generous top/bottom padding (M=16px) and aligns its step labels left-to-right with the current step emphasized. Below the left column content, the same component provides the primary progression controls: a prominent Continue/Next button aligned right within the left column width and a secondary Back link aligned left, separated from the last form card by XL (32px) spacing. On mobile, the action area condenses into a sticky bottom bar that spans 100% width with safe-area insets, housing the primary action on the right and secondary action on the left.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Top region is static; bottom action area becomes sticky on mobile (fixed to bottom with safe-area padding)."
+    },
+    {
+      "id": "state-sync",
+      "layout_narrative": "Non-visual manager mounted at the page container level. It listens for URL parameter changes and synchronizes selection state (address, shipping method) with the form components and summary panel in real time. It occupies no layout space and does not alter flow but ensures immediate, silent updates across visible components.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Zero-height, background synchronization; no impact on scroll or stacking context."
+    },
+    {
+      "id": "error-banner",
+      "layout_narrative": "Full-bleed bar directly beneath the global header, spanning 100% of page width while aligning its text and iconography to the content container for clean edges. It pushes the content down (no overlay) and sits above the step navigation with M–L (16–24px) internal padding. The banner supports a concise message on the left and an inline action or dismiss control on the right. On mobile, text wraps to two lines with the action stacked or right-aligned, maintaining at least 16px padding on all sides.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static; appears and collapses in place, shifting content below. Higher z-index than sticky elements to ensure clarity if animated in."
+    }
+  ]
+}
+================================================================================

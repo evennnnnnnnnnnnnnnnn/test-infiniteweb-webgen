@@ -1,0 +1,1556 @@
+[2026-03-28 15:05:03] LLM Call Input
+================================================================================
+Fix the following JavaScript implementation errors using search-replace patches.
+
+Test Failures:
+[
+  {
+    "test": "Task 4: Reach target subtotal by adding 1 under-$18 pick and 2 under-$10 picks (adapted)",
+    "error": "Assertion failed: Should list books under $18"
+  }
+]
+
+Current Implementation (with line numbers for reference):
+```javascript
+   1| // localStorage polyfill for Node.js and environments without localStorage
+   2| const localStorage = (function () {
+   3|   try {
+   4|     if (typeof globalThis !== "undefined" && globalThis.localStorage) {
+   5|       return globalThis.localStorage;
+   6|     }
+   7|   } catch (e) {}
+   8|   var store = {};
+   9|   return {
+  10|     getItem: function (key) {
+  11|       return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null;
+  12|     },
+  13|     setItem: function (key, value) { store[key] = String(value); },
+  14|     removeItem: function (key) { delete store[key]; },
+  15|     clear: function () { store = {}; },
+  16|     key: function (index) { return Object.keys(store)[index] || null; },
+  17|     get length() { return Object.keys(store).length; }
+  18|   };
+  19| })();
+  20| 
+  21| class BusinessLogic {
+  22|   constructor() {
+  23|     this._initStorage();
+  24|     this.idCounter = this._getNextIdCounter();
+  25|   }
+  26|   _initStorage() {
+  27|     // Initialize all data tables if not exist. Do not pre-generate dynamic catalog data.
+  28|     const ensure = (key, defaultValue) => {
+  29|       if (localStorage.getItem(key) == null) {
+  30|         localStorage.setItem(key, JSON.stringify(defaultValue));
+  31|       } else {
+  32|         // If corrupted, reset to default
+  33|         try { JSON.parse(localStorage.getItem(key)); } catch (e) { localStorage.setItem(key, JSON.stringify(defaultValue)); }
+  34|       }
+  35|     };
+  36| 
+  37|     ensure('authors', []);
+  38|     // Seed core taxonomy categories if missing (navigation scaffolding)
+  39|     if (localStorage.getItem('categories') == null) {
+  40|       const cats = [
+  41|         { code: 'books', name: 'Books', parent_code: null },
+  42|         { code: 'children', name: "Children's Books", parent_code: 'books' },
+  43|         { code: 'science_fiction', name: 'Science Fiction', parent_code: 'books' },
+  44|         { code: 'mystery_thriller', name: 'Mystery & Thriller', parent_code: 'books' }
+  45|       ];
+  46|       localStorage.setItem('categories', JSON.stringify(cats));
+  47|     } else {
+  48|       try { JSON.parse(localStorage.getItem('categories')); } catch (e) { localStorage.setItem('categories', JSON.stringify([])); }
+  49|     }
+  50| 
+  51|     ensure('books', []);
+  52|     ensure('book_category_maps', []);
+  53|     ensure('sellers', []);
+  54|     ensure('marketplace_offers', []);
+  55|     ensure('carts', []);
+  56|     ensure('cart_items', []);
+  57|     // Seed shipping methods if absent to allow checkout flows
+  58|     if (localStorage.getItem('shipping_methods') == null) {
+  59|       const methods = [
+  60|         { code: 'standard', name: 'Standard Shipping', cost: 5.99, estimated_days_min: 5, estimated_days_max: 8 },
+  61|         { code: 'expedited', name: 'Expedited Shipping', cost: 12.99, estimated_days_min: 2, estimated_days_max: 4 },
+  62|         { code: 'two_day', name: 'Two-Day Shipping', cost: 19.99, estimated_days_min: 2, estimated_days_max: 2 }
+  63|       ];
+  64|       localStorage.setItem('shipping_methods', JSON.stringify(methods));
+  65|     } else {
+  66|       try { JSON.parse(localStorage.getItem('shipping_methods')); } catch (e) { localStorage.setItem('shipping_methods', JSON.stringify([])); }
+  67|     }
+  68| 
+  69|     ensure('orders', []);
+  70|     if (localStorage.getItem('idCounter') == null) {
+  71|       localStorage.setItem('idCounter', '1000');
+  72|     }
+  73|     if (localStorage.getItem('active_cart_id') == null) {
+  74|       localStorage.setItem('active_cart_id', '');
+  75|     }
+  76|     if (localStorage.getItem('active_order_id') == null) {
+  77|       localStorage.setItem('active_order_id', '');
+  78|     }
+  79|   }
+  80|   _getFromStorage(key) { const d = localStorage.getItem(key); return d ? JSON.parse(d) : []; }
+  81|   _saveToStorage(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+  82|   _getNextIdCounter() { const c = parseInt(localStorage.getItem('idCounter') || '1000'); localStorage.setItem('idCounter', (c+1).toString()); return c+1; }
+  83|   _generateId(prefix) { return prefix + '_' + this._getNextIdCounter(); }
+  84| 
+  85|   // Private helpers
+  86|   _getOrCreateCart() {
+  87|     const carts = this._getFromStorage('carts');
+  88|     const cartItems = this._getFromStorage('cart_items');
+  89|     let activeId = localStorage.getItem('active_cart_id') || '';
+  90|     let cart = carts.find(c => c && c.id === activeId);
+  91|     if (!cart) {
+  92|       cart = {
+  93|         id: this._generateId('cart'),
+  94|         createdAt: new Date().toISOString(),
+  95|         updatedAt: new Date().toISOString(),
+  96|         subtotal: 0,
+  97|         shipping_total: 0,
+  98|         grand_total: 0
+  99|       };
+ 100|       carts.push(cart);
+ 101|       this._saveToStorage('carts', carts);
+ 102|       localStorage.setItem('active_cart_id', cart.id);
+ 103|     }
+ 104|     // Ensure totals are consistent with items
+ 105|     const items = cartItems.filter(i => i && i.cartId === cart.id);
+ 106|     let subtotal = 0, shipping = 0;
+ 107|     for (const it of items) {
+ 108|       const ls = (it && typeof it.line_subtotal === 'number') ? it.line_subtotal : 0;
+ 109|       const lsh = (it && typeof it.line_shipping_total === 'number') ? it.line_shipping_total : 0;
+ 110|       subtotal += ls;
+ 111|       shipping += lsh;
+ 112|     }
+ 113|     cart.subtotal = Number(subtotal.toFixed(2));
+ 114|     cart.shipping_total = Number(shipping.toFixed(2));
+ 115|     cart.grand_total = Number((subtotal + shipping).toFixed(2));
+ 116|     cart.updatedAt = new Date().toISOString();
+ 117|     this._saveToStorage('carts', carts);
+ 118|     return cart;
+ 119|   }
+ 120| 
+ 121|   _recalculateCartTotals(cartId) {
+ 122|     const carts = this._getFromStorage('carts');
+ 123|     const cartItems = this._getFromStorage('cart_items');
+ 124|     const cid = cartId || (localStorage.getItem('active_cart_id') || '');
+ 125|     let cart = carts.find(c => c && c.id === cid);
+ 126|     if (!cart) return null;
+ 127|     const items = cartItems.filter(i => i && i.cartId === cart.id);
+ 128|     let subtotal = 0, shipping = 0;
+ 129|     for (const it of items) {
+ 130|       const unitPrice = (typeof it.unit_price === 'number') ? it.unit_price : 0;
+ 131|       const unitShip = (typeof it.unit_shipping_price === 'number') ? it.unit_shipping_price : 0;
+ 132|       const qty = (typeof it.quantity === 'number') ? it.quantity : 0;
+ 133|       it.line_subtotal = Number((unitPrice * qty).toFixed(2));
+ 134|       it.line_shipping_total = Number((unitShip * qty).toFixed(2));
+ 135|       subtotal += it.line_subtotal;
+ 136|       shipping += it.line_shipping_total;
+ 137|     }
+ 138|     cart.subtotal = Number(subtotal.toFixed(2));
+ 139|     cart.shipping_total = Number(shipping.toFixed(2));
+ 140|     cart.grand_total = Number((subtotal + shipping).toFixed(2));
+ 141|     cart.updatedAt = new Date().toISOString();
+ 142|     this._saveToStorage('cart_items', cartItems);
+ 143|     this._saveToStorage('carts', carts);
+ 144|     return cart;
+ 145|   }
+ 146| 
+ 147|   _getActiveOrder() {
+ 148|     const orders = this._getFromStorage('orders');
+ 149|     const activeId = localStorage.getItem('active_order_id') || '';
+ 150|     const order = orders.find(o => o && o.id === activeId) || null;
+ 151|     return order;
+ 152|   }
+ 153| 
+ 154|   _applySearchFilters(inputBooks, filters, sort) {
+ 155|     const books = Array.isArray(inputBooks) ? inputBooks.slice() : [];
+ 156|     const authors = this._getFromStorage('authors');
+ 157|     const categories = this._getFromStorage('categories');
+ 158|     const maps = this._getFromStorage('book_category_maps');
+ 159| 
+ 160|     const safeIncludes = (text, q) => {
+ 161|       if (text == null || q == null) return false;
+ 162|       try {
+ 163|         return String(text).toLowerCase().includes(String(q).toLowerCase());
+ 164|       } catch (e) { return false; }
+ 165|     };
+ 166| 
+ 167|     let filtered = books;
+ 168| 
+ 169|     if (filters && (filters.query != null) && String(filters.query).trim() !== '') {
+ 170|       const q = String(filters.query).toLowerCase();
+ 171|       filtered = filtered.filter(b => {
+ 172|         const titleMatch = safeIncludes(b.title, q);
+ 173|         const author = authors.find(a => a && a.id === b.authorId);
+ 174|         const authorMatch = author ? safeIncludes(author.name, q) : false;
+ 175|         return titleMatch || authorMatch;
+ 176|       });
+ 177|     }
+ 178| 
+ 179|     if (filters && filters.format) {
+ 180|       filtered = filtered.filter(b => (b && b.format === filters.format));
+ 181|     }
+ 182|     if (filters && filters.availability) {
+ 183|       filtered = filtered.filter(b => (b && b.availability === filters.availability));
+ 184|     }
+ 185|     // Publication date range
+ 186|     const now = new Date();
+ 187|     if (filters && filters.publication_date_range && filters.publication_date_range !== 'any_time') {
+ 188|       filtered = filtered.filter(b => {
+ 189|         const pd = b && b.publication_date ? new Date(b.publication_date) : null;
+ 190|         if (!pd || isNaN(pd.getTime())) return false;
+ 191|         const year = pd.getFullYear();
+ 192|         const startOfYear = new Date(now.getFullYear(), 0, 1);
+ 193|         const endOfYear = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
+ 194|         if (filters.publication_date_range === 'last_30_days') {
+ 195|           const past30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+ 196|           return pd >= past30 && pd <= now;
+ 197|         }
+ 198|         if (filters.publication_date_range === 'next_30_days') {
+ 199|           const next30 = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+ 200|           return pd > now && pd <= next30;
+ 201|         }
+ 202|         if (filters.publication_date_range === 'next_90_days') {
+ 203|           const next90 = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+ 204|           return pd > now && pd <= next90;
+ 205|         }
+ 206|         if (filters.publication_date_range === 'this_year') {
+ 207|           return pd >= startOfYear && pd <= endOfYear;
+ 208|         }
+ 209|         if (filters.publication_date_range === 'next_year') {
+ 210|           return year === (now.getFullYear() + 1);
+ 211|         }
+ 212|         return true;
+ 213|       });
+ 214|     }
+ 215| 
+ 216|     if (filters && typeof filters.max_price === 'number') {
+ 217|       filtered = filtered.filter(b => (typeof b.price === 'number') && b.price <= filters.max_price);
+ 218|     }
+ 219|     if (filters && typeof filters.average_rating_min === 'number') {
+ 220|       filtered = filtered.filter(b => (typeof b.average_rating === 'number') && b.average_rating >= filters.average_rating_min);
+ 221|     }
+ 222|     if (filters && filters.free_shipping_only === true) {
+ 223|       filtered = filtered.filter(b => !!(b && b.is_free_shipping_eligible === true));
+ 224|     }
+ 225|     if (filters && filters.age_range) {
+ 226|       filtered = filtered.filter(b => (b && b.age_range === filters.age_range));
+ 227|     }
+ 228|     if (filters && Array.isArray(filters.children_subcategories) && filters.children_subcategories.length > 0) {
+ 229|       filtered = filtered.filter(b => {
+ 230|         const arr = Array.isArray(b.children_subcategories) ? b.children_subcategories : [];
+ 231|         // match any intersection
+ 232|         return filters.children_subcategories.some(cs => arr.includes(cs));
+ 233|       });
+ 234|     }
+ 235|     if (filters && filters.categoryCode) {
+ 236|       const target = filters.categoryCode;
+ 237|       filtered = filtered.filter(b => {
+ 238|         const rels = maps.filter(m => m && m.bookId === b.id);
+ 239|         if (rels.length === 0) return false;
+ 240|         // Direct mapping
+ 241|         if (rels.some(m => m.categoryCode === target)) return true;
+ 242|         // Parent/child mapping awareness
+ 243|         const targetCat = categories.find(c => c && c.code === target);
+ 244|         if (!targetCat) return false;
+ 245|         // If any mapping category has parent_code = target (child of target), allow
+ 246|         return rels.some(m => {
+ 247|           const cat = categories.find(c => c && c.code === m.categoryCode);
+ 248|           return cat && cat.parent_code === target;
+ 249|         });
+ 250|       });
+ 251|     }
+ 252| 
+ 253|     // Sorting
+ 254|     const sortKey = sort || 'relevance';
+ 255|     const safeNum = (v, d) => (typeof v === 'number' && !isNaN(v) ? v : d);
+ 256|     const safeDateMs = (v) => { const d = v ? new Date(v) : null; return (d && !isNaN(d.getTime())) ? d.getTime() : 0; };
+ 257| 
+ 258|     if (sortKey === 'price_low_to_high') {
+ 259|       filtered.sort((a, b) => safeNum(a.price, Infinity) - safeNum(b.price, Infinity));
+ 260|     } else if (sortKey === 'price_high_to_low') {
+ 261|       filtered.sort((a, b) => safeNum(b.price, -Infinity) - safeNum(a.price, -Infinity));
+ 262|     } else if (sortKey === 'rating_high_to_low') {
+ 263|       filtered.sort((a, b) => safeNum(b.average_rating, 0) - safeNum(a.average_rating, 0));
+ 264|     } else if (sortKey === 'newest') {
+ 265|       filtered.sort((a, b) => safeDateMs(b.publication_date) - safeDateMs(a.publication_date));
+ 266|     } else {
+ 267|       // relevance fallback: more reviews, then higher rating, then newer
+ 268|       filtered.sort((a, b) => {
+ 269|         const r = safeNum(b.review_count, 0) - safeNum(a.review_count, 0);
+ 270|         if (r !== 0) return r;
+ 271|         const rr = safeNum(b.average_rating, 0) - safeNum(a.average_rating, 0);
+ 272|         if (rr !== 0) return rr;
+ 273|         return safeDateMs(b.publication_date) - safeDateMs(a.publication_date);
+ 274|       });
+ 275|     }
+ 276| 
+ 277|     return filtered;
+ 278|   }
+ 279| 
+ 280|   _applyOfferFilters(offers, filters, sort) {
+ 281|     let list = Array.isArray(offers) ? offers.slice() : [];
+ 282|     if (filters && filters.condition) {
+ 283|       list = list.filter(o => o && o.condition === filters.condition);
+ 284|     }
+ 285|     const safeNum = (v, d) => (typeof v === 'number' && !isNaN(v) ? v : d);
+ 286|     const sortKey = sort || 'price_plus_shipping_lowest';
+ 287|     if (sortKey === 'price_plus_shipping_lowest') {
+ 288|       list.sort((a, b) => safeNum(a.total_price, Infinity) - safeNum(b.total_price, Infinity));
+ 289|     } else if (sortKey === 'price_plus_shipping_highest') {
+ 290|       list.sort((a, b) => safeNum(b.total_price, -Infinity) - safeNum(a.total_price, -Infinity));
+ 291|     } else if (sortKey === 'price_only_lowest') {
+ 292|       list.sort((a, b) => safeNum(a.price, Infinity) - safeNum(b.price, Infinity));
+ 293|     } else if (sortKey === 'price_only_highest') {
+ 294|       list.sort((a, b) => safeNum(b.price, -Infinity) - safeNum(a.price, -Infinity));
+ 295|     }
+ 296|     return list;
+ 297|   }
+ 298| 
+ 299|   _updateOrderTotals(order) {
+ 300|     if (!order) return null;
+ 301|     const carts = this._getFromStorage('carts');
+ 302|     const methods = this._getFromStorage('shipping_methods');
+ 303|     const cart = carts.find(c => c && c.id === order.cartId);
+ 304|     const cartSubtotal = cart ? (typeof cart.subtotal === 'number' ? cart.subtotal : 0) : 0;
+ 305|     const cartShipping = cart ? (typeof cart.shipping_total === 'number' ? cart.shipping_total : 0) : 0;
+ 306|     const method = methods.find(m => m && m.code === order.shipping_method_code);
+ 307|     const methodCost = method ? (typeof method.cost === 'number' ? method.cost : 0) : 0;
+ 308|     const totalShipping = Number((cartShipping + methodCost).toFixed(2));
+ 309|     const sub = Number(cartSubtotal.toFixed(2));
+ 310|     order.subtotal = sub;
+ 311|     order.shipping_total = totalShipping;
+ 312|     order.grand_total = Number((sub + totalShipping).toFixed(2));
+ 313|     return order;
+ 314|   }
+ 315| 
+ 316|   // INTERFACES
+ 317|   getTopCategories() {
+ 318|     const categories = this._getFromStorage('categories');
+ 319|     const tops = categories.filter(c => !c || c.parent_code == null ? true : (c.parent_code === null || c.parent_code === undefined));
+ 320|     // Ensure JSON-serializable clone
+ 321|     return tops.map(c => ({ code: c.code, name: c.name, parent_code: c.parent_code == null ? null : c.parent_code }));
+ 322|   }
+ 323| 
+ 324|   getCartSummary() {
+ 325|     const cartId = localStorage.getItem('active_cart_id') || '';
+ 326|     if (!cartId) {
+ 327|       return { cartId: '', item_count: 0, subtotal: 0, shipping_total: 0, grand_total: 0 };
+ 328|     }
+ 329|     const carts = this._getFromStorage('carts');
+ 330|     const cart = carts.find(c => c && c.id === cartId);
+ 331|     if (!cart) return { cartId: '', item_count: 0, subtotal: 0, shipping_total: 0, grand_total: 0 };
+ 332|     const cartItems = this._getFromStorage('cart_items').filter(i => i && i.cartId === cartId);
+ 333|     const item_count = cartItems.reduce((acc, it) => acc + (typeof it.quantity === 'number' ? it.quantity : 0), 0);
+ 334|     return {
+ 335|       cartId: cart.id,
+ 336|       item_count,
+ 337|       subtotal: typeof cart.subtotal === 'number' ? cart.subtotal : 0,
+ 338|       shipping_total: typeof cart.shipping_total === 'number' ? cart.shipping_total : 0,
+ 339|       grand_total: typeof cart.grand_total === 'number' ? cart.grand_total : 0
+ 340|     };
+ 341|   }
+ 342| 
+ 343|   getResultsSortOptions(context) {
+ 344|     const options = [
+ 345|       { key: 'relevance', label: 'Relevance' },
+ 346|       { key: 'price_low_to_high', label: 'Price - Low to High' },
+ 347|       { key: 'price_high_to_low', label: 'Price - High to Low' },
+ 348|       { key: 'rating_high_to_low', label: 'Customer Rating' },
+ 349|       { key: 'newest', label: 'Newest Arrivals' }
+ 350|     ];
+ 351|     return { options, default: 'relevance' };
+ 352|   }
+ 353| 
+ 354|   getSearchFilterOptions() {
+ 355|     return {
+ 356|       formatOptions: [
+ 357|         { value: 'paperback', label: 'Paperback' },
+ 358|         { value: 'hardcover', label: 'Hardcover' },
+ 359|         { value: 'board_book', label: 'Board Book' }
+ 360|       ],
+ 361|       availabilityOptions: [
+ 362|         { value: 'in_stock', label: 'In Stock' },
+ 363|         { value: 'pre_order', label: 'Pre-order' }
+ 364|       ],
+ 365|       publicationDateRangeOptions: [
+ 366|         { value: 'any_time', label: 'Any Time' },
+ 367|         { value: 'last_30_days', label: 'Last 30 days' },
+ 368|         { value: 'next_30_days', label: 'Next 30 days' },
+ 369|         { value: 'next_90_days', label: 'Next 90 days' },
+ 370|         { value: 'this_year', label: 'This year' },
+ 371|         { value: 'next_year', label: 'Next year' }
+ 372|       ],
+ 373|       ratingThresholdOptions: [
+ 374|         { code: '4_plus', label: '4 stars & up', value: 4.0 },
+ 375|         { code: '4_5_plus', label: '4.5 stars & up', value: 4.5 },
+ 376|         { code: '3_plus', label: '3 stars & up', value: 3.0 }
+ 377|       ],
+ 378|       priceRange: { min: 0, max: 200, step: 1 },
+ 379|       freeShippingToggle: { label: 'Free Shipping', defaultValue: false }
+ 380|     };
+ 381|   }
+ 382| 
+ 383|   getCategoryFilterOptions(categoryCode) {
+ 384|     // categoryCode is accepted but the filter options are same except children-specific extras
+ 385|     return {
+ 386|       formatOptions: [
+ 387|         { value: 'paperback', label: 'Paperback' },
+ 388|         { value: 'hardcover', label: 'Hardcover' },
+ 389|         { value: 'board_book', label: 'Board Book' }
+ 390|       ],
+ 391|       availabilityOptions: [
+ 392|         { value: 'in_stock', label: 'In Stock' },
+ 393|         { value: 'pre_order', label: 'Pre-order' }
+ 394|       ],
+ 395|       publicationDateRangeOptions: [
+ 396|         { value: 'any_time', label: 'Any Time' },
+ 397|         { value: 'last_30_days', label: 'Last 30 days' },
+ 398|         { value: 'next_30_days', label: 'Next 30 days' },
+ 399|         { value: 'next_90_days', label: 'Next 90 days' },
+ 400|         { value: 'this_year', label: 'This year' },
+ 401|         { value: 'next_year', label: 'Next year' }
+ 402|       ],
+ 403|       ratingThresholdOptions: [
+ 404|         { code: '4_plus', label: '4 stars & up', value: 4.0 },
+ 405|         { code: '4_5_plus', label: '4.5 stars & up', value: 4.5 },
+ 406|         { code: '3_plus', label: '3 stars & up', value: 3.0 }
+ 407|       ],
+ 408|       priceRange: { min: 0, max: 200, step: 1 },
+ 409|       freeShippingToggle: { label: 'Free Shipping', defaultValue: false },
+ 410|       ageRangeOptions: ['ages_0_2','ages_3_5','ages_6_8','ages_9_12','teens','adults'],
+ 411|       childrenSubcategoryOptions: ['picture_books','board_books']
+ 412|     };
+ 413|   }
+ 414| 
+ 415|   searchBooks(query, filters, sort, page, page_size) {
+ 416|     const allBooks = this._getFromStorage('books');
+ 417|     const authors = this._getFromStorage('authors');
+ 418|     // Build combined filters object
+ 419|     const f = Object.assign({}, filters || {}, { query: query != null ? String(query) : '' });
+ 420|     const filtered = this._applySearchFilters(allBooks, f, sort || 'relevance');
+ 421| 
+ 422|     // Pagination
+ 423|     const p = typeof page === 'number' && page > 0 ? page : 1;
+ 424|     const ps = typeof page_size === 'number' && page_size > 0 ? page_size : 24;
+ 425|     const start = (p - 1) * ps;
+ 426|     const end = start + ps;
+ 427|     const pageItems = filtered.slice(start, end);
+ 428| 
+ 429|     const results = pageItems.map(b => {
+ 430|       const author = authors.find(a => a && a.id === b.authorId);
+ 431|       const badges = [];
+ 432|       if (b && b.is_free_shipping_eligible) badges.push('free_shipping');
+ 433|       if (b && b.availability === 'pre_order') badges.push('pre_order');
+ 434|       if ((b && typeof b.average_rating === 'number') && b.average_rating >= 4.7) badges.push('top_rated');
+ 435|       return {
+ 436|         book_id: b.id,
+ 437|         title: b.title,
+ 438|         author_name: author ? author.name : '',
+ 439|         format: b.format,
+ 440|         price: b.price,
+ 441|         availability: b.availability,
+ 442|         publication_date: b.publication_date,
+ 443|         is_free_shipping_eligible: !!b.is_free_shipping_eligible,
+ 444|         average_rating: b.average_rating,
+ 445|         review_count: b.review_count,
+ 446|         image_url: b.image_url || '',
+ 447|         badges: badges
+ 448|       };
+ 449|     });
+ 450| 
+ 451|     return {
+ 452|       results,
+ 453|       pagination: {
+ 454|         page: p,
+ 455|         page_size: ps,
+ 456|         total_results: filtered.length,
+ 457|         has_more: end < filtered.length
+ 458|       }
+ 459|     };
+ 460|   }
+ 461| 
+ 462|   listCategoryBooks(categoryCode, filters, sort, page, page_size) {
+ 463|     const maps = this._getFromStorage('book_category_maps');
+ 464|     const categories = this._getFromStorage('categories');
+ 465|     const books = this._getFromStorage('books');
+ 466| 
+ 467|     // Determine books in the category or its direct children
+ 468|     const inCatIds = new Set();
+ 469|     for (const m of maps) {
+ 470|       if (!m) continue;
+ 471|       if (m.categoryCode === categoryCode) {
+ 472|         inCatIds.add(m.bookId);
+ 473|       } else {
+ 474|         const cat = categories.find(c => c && c.code === m.categoryCode);
+ 475|         if (cat && cat.parent_code === categoryCode) {
+ 476|           inCatIds.add(m.bookId);
+ 477|         }
+ 478|       }
+ 479|     }
+ 480|     const catBooks = books.filter(b => inCatIds.has(b.id));
+ 481| 
+ 482|     const f = Object.assign({}, filters || {}, { categoryCode });
+ 483|     const filtered = this._applySearchFilters(catBooks, f, sort || 'relevance');
+ 484| 
+ 485|     // Pagination
+ 486|     const p = typeof page === 'number' && page > 0 ? page : 1;
+ 487|     const ps = typeof page_size === 'number' && page_size > 0 ? page_size : 24;
+ 488|     const start = (p - 1) * ps;
+ 489|     const end = start + ps;
+ 490|     const authors = this._getFromStorage('authors');
+ 491| 
+ 492|     const results = filtered.slice(start, end).map(b => {
+ 493|       const author = authors.find(a => a && a.id === b.authorId);
+ 494|       return {
+ 495|         book_id: b.id,
+ 496|         title: b.title,
+ 497|         author_name: author ? author.name : '',
+ 498|         format: b.format,
+ 499|         price: b.price,
+ 500|         availability: b.availability,
+ 501|         publication_date: b.publication_date,
+ 502|         is_free_shipping_eligible: !!b.is_free_shipping_eligible,
+ 503|         average_rating: b.average_rating,
+ 504|         review_count: b.review_count,
+ 505|         image_url: b.image_url || ''
+ 506|       };
+ 507|     });
+ 508| 
+ 509|     return {
+ 510|       results,
+ 511|       pagination: {
+ 512|         page: p,
+ 513|         page_size: ps,
+ 514|         total_results: filtered.length,
+ 515|         has_more: end < filtered.length
+ 516|       }
+ 517|     };
+ 518|   }
+ 519| 
+ 520|   getCategoryBreadcrumb(categoryCode) {
+ 521|     const cats = this._getFromStorage('categories');
+ 522|     const path = [];
+ 523|     const seen = new Set();
+ 524|     let cur = cats.find(c => c && c.code === categoryCode) || null;
+ 525|     // climb to root
+ 526|     while (cur && !seen.has(cur.code)) {
+ 527|       path.unshift({ code: cur.code, name: cur.name });
+ 528|       seen.add(cur.code);
+ 529|       if (cur.parent_code == null) break;
+ 530|       cur = cats.find(c => c && c.code === cur.parent_code) || null;
+ 531|     }
+ 532|     return path;
+ 533|   }
+ 534| 
+ 535|   getProductBreadcrumb(bookId) {
+ 536|     const maps = this._getFromStorage('book_category_maps');
+ 537|     const categories = this._getFromStorage('categories');
+ 538|     const rels = maps.filter(m => m && m.bookId === bookId);
+ 539|     if (rels.length === 0) return [];
+ 540|     // Prefer children > science_fiction > mystery_thriller > books fallback
+ 541|     const preferredOrder = ['children','science_fiction','mystery_thriller','books'];
+ 542|     let chosen = null;
+ 543|     for (const pref of preferredOrder) {
+ 544|       const found = rels.find(m => m.categoryCode === pref);
+ 545|       if (found) { chosen = found.categoryCode; break; }
+ 546|     }
+ 547|     if (!chosen) { chosen = rels[0].categoryCode; }
+ 548|     return this.getCategoryBreadcrumb(chosen);
+ 549|   }
+ 550| 
+ 551|   getProductDetails(bookId) {
+ 552|     const books = this._getFromStorage('books');
+ 553|     const authors = this._getFromStorage('authors');
+ 554|     const maps = this._getFromStorage('book_category_maps');
+ 555|     const categories = this._getFromStorage('categories');
+ 556|     const offers = this._getFromStorage('marketplace_offers');
+ 557| 
+ 558|     const b = books.find(x => x && x.id === bookId);
+ 559|     if (!b) return null;
+ 560|     const author = authors.find(a => a && a.id === b.authorId) || null;
+ 561|     const rels = maps.filter(m => m && m.bookId === b.id);
+ 562|     const cats = rels.map(m => categories.find(c => c && c.code === m.categoryCode)).filter(Boolean).map(c => ({ code: c.code, name: c.name }));
+ 563|     const marketplace_offers_available = offers.some(o => o && o.bookId === b.id);
+ 564| 
+ 565|     return {
+ 566|       book_id: b.id,
+ 567|       title: b.title,
+ 568|       author_id: b.authorId || '',
+ 569|       author_name: author ? author.name : '',
+ 570|       format: b.format,
+ 571|       price: b.price,
+ 572|       availability: b.availability,
+ 573|       publication_date: b.publication_date,
+ 574|       is_free_shipping_eligible: !!b.is_free_shipping_eligible,
+ 575|       average_rating: b.average_rating,
+ 576|       review_count: b.review_count,
+ 577|       isbn_13: b.isbn_13 || '',
+ 578|       image_url: b.image_url || '',
+ 579|       description: b.description || '',
+ 580|       categories: cats,
+ 581|       marketplace_offers_available
+ 582|     };
+ 583|   }
+ 584| 
+ 585|   getOfferFilterOptions(bookId) {
+ 586|     return {
+ 587|       conditionOptions: ['new','like_new','very_good','good','acceptable'],
+ 588|       sortOptions: [
+ 589|         { key: 'price_plus_shipping_lowest', label: 'Price + Shipping: Lowest' },
+ 590|         { key: 'price_plus_shipping_highest', label: 'Price + Shipping: Highest' },
+ 591|         { key: 'price_only_lowest', label: 'Price Only: Lowest' },
+ 592|         { key: 'price_only_highest', label: 'Price Only: Highest' }
+ 593|       ],
+ 594|       defaultSort: 'price_plus_shipping_lowest'
+ 595|     };
+ 596|   }
+ 597| 
+ 598|   getMarketplaceOffers(bookId, filters, sort, page, page_size) {
+ 599|     const all = this._getFromStorage('marketplace_offers').filter(o => o && o.bookId === bookId);
+ 600|     const sellers = this._getFromStorage('sellers');
+ 601|     const filtered = this._applyOfferFilters(all, filters || {}, sort || 'price_plus_shipping_lowest');
+ 602| 
+ 603|     const p = typeof page === 'number' && page > 0 ? page : 1;
+ 604|     const ps = typeof page_size === 'number' && page_size > 0 ? page_size : 20;
+ 605|     const start = (p - 1) * ps;
+ 606|     const end = start + ps;
+ 607| 
+ 608|     const offers = filtered.slice(start, end).map(o => {
+ 609|       const seller = sellers.find(s => s && s.id === o.sellerId) || null;
+ 610|       return {
+ 611|         offer_id: o.id,
+ 612|         book_id: o.bookId,
+ 613|         condition: o.condition,
+ 614|         price: o.price,
+ 615|         shipping_price: o.shipping_price,
+ 616|         total_price: o.total_price != null ? o.total_price : Number(((o.price || 0) + (o.shipping_price || 0)).toFixed(2)),
+ 617|         seller: seller ? { seller_id: seller.id, name: seller.name, rating: seller.rating, ratings_count: seller.ratings_count } : null,
+ 618|         notes: o.notes || ''
+ 619|       };
+ 620|     });
+ 621| 
+ 622|     return {
+ 623|       offers,
+ 624|       pagination: {
+ 625|         page: p,
+ 626|         page_size: ps,
+ 627|         total_results: filtered.length,
+ 628|         has_more: end < filtered.length
+ 629|       }
+ 630|     };
+ 631|   }
+ 632| 
+ 633|   addBookToCart(bookId, quantity) {
+ 634|     const qty = typeof quantity === 'number' && quantity > 0 ? quantity : 1;
+ 635|     const books = this._getFromStorage('books');
+ 636|     const book = books.find(b => b && b.id === bookId);
+ 637|     if (!book) {
+ 638|       return { success: false, message: 'Book not found', addedItem: null, cartSummary: this.getCartSummary() };
+ 639|     }
+ 640| 
+ 641|     const cart = this._getOrCreateCart();
+ 642|     const items = this._getFromStorage('cart_items');
+ 643| 
+ 644|     // Try to find existing line for same book (store-sold)
+ 645|     let item = items.find(i => i && i.cartId === cart.id && i.bookId === bookId && !i.offerId);
+ 646|     if (item) {
+ 647|       item.quantity += qty;
+ 648|       item.unit_price = typeof item.unit_price === 'number' ? item.unit_price : (book.price || 0);
+ 649|       item.unit_shipping_price = typeof item.unit_shipping_price === 'number' ? item.unit_shipping_price : 0;
+ 650|       item.is_preorder = (book.availability === 'pre_order');
+ 651|     } else {
+ 652|       item = {
+ 653|         id: this._generateId('cartItem'),
+ 654|         cartId: cart.id,
+ 655|         bookId: bookId,
+ 656|         offerId: null,
+ 657|         unit_price: (typeof book.price === 'number' ? book.price : 0),
+ 658|         unit_shipping_price: 0,
+ 659|         quantity: qty,
+ 660|         line_subtotal: 0,
+ 661|         line_shipping_total: 0,
+ 662|         is_preorder: (book.availability === 'pre_order')
+ 663|       };
+ 664|       items.push(item);
+ 665|     }
+ 666| 
+ 667|     this._saveToStorage('cart_items', items);
+ 668|     const updatedCart = this._recalculateCartTotals(cart.id);
+ 669| 
+ 670|     const addedItem = {
+ 671|       cart_item_id: item.id,
+ 672|       book_id: item.bookId,
+ 673|       quantity: item.quantity,
+ 674|       is_preorder: item.is_preorder,
+ 675|       unit_price: item.unit_price,
+ 676|       unit_shipping_price: item.unit_shipping_price
+ 677|     };
+ 678| 
+ 679|     return {
+ 680|       success: true,
+ 681|       message: 'Added to cart',
+ 682|       addedItem,
+ 683|       cartSummary: {
+ 684|         cartId: updatedCart.id,
+ 685|         item_count: this._getFromStorage('cart_items').filter(i => i && i.cartId === updatedCart.id).reduce((a, it) => a + (it.quantity || 0), 0),
+ 686|         subtotal: updatedCart.subtotal,
+ 687|         shipping_total: updatedCart.shipping_total,
+ 688|         grand_total: updatedCart.grand_total
+ 689|       }
+ 690|     };
+ 691|   }
+ 692| 
+ 693|   addOfferToCart(offerId, quantity) {
+ 694|     const qty = typeof quantity === 'number' && quantity > 0 ? quantity : 1;
+ 695|     const offers = this._getFromStorage('marketplace_offers');
+ 696|     const offer = offers.find(o => o && o.id === offerId);
+ 697|     if (!offer) {
+ 698|       return { success: false, message: 'Offer not found', addedItem: null, cartSummary: this.getCartSummary() };
+ 699|     }
+ 700| 
+ 701|     const cart = this._getOrCreateCart();
+ 702|     const items = this._getFromStorage('cart_items');
+ 703| 
+ 704|     // Try to find existing line for same offer
+ 705|     let item = items.find(i => i && i.cartId === cart.id && i.offerId === offerId);
+ 706|     if (item) {
+ 707|       item.quantity += qty;
+ 708|       item.unit_price = (typeof item.unit_price === 'number') ? item.unit_price : (offer.price || 0);
+ 709|       item.unit_shipping_price = (typeof item.unit_shipping_price === 'number') ? item.unit_shipping_price : (offer.shipping_price || 0);
+ 710|     } else {
+ 711|       item = {
+ 712|         id: this._generateId('cartItem'),
+ 713|         cartId: cart.id,
+ 714|         bookId: offer.bookId,
+ 715|         offerId: offerId,
+ 716|         unit_price: (typeof offer.price === 'number' ? offer.price : 0),
+ 717|         unit_shipping_price: (typeof offer.shipping_price === 'number' ? offer.shipping_price : 0),
+ 718|         quantity: qty,
+ 719|         line_subtotal: 0,
+ 720|         line_shipping_total: 0,
+ 721|         is_preorder: false
+ 722|       };
+ 723|       items.push(item);
+ 724|     }
+ 725| 
+ 726|     this._saveToStorage('cart_items', items);
+ 727|     const updatedCart = this._recalculateCartTotals(cart.id);
+ 728| 
+ 729|     const addedItem = {
+ 730|       cart_item_id: item.id,
+ 731|       offer_id: item.offerId,
+ 732|       book_id: item.bookId,
+ 733|       quantity: item.quantity,
+ 734|       is_preorder: item.is_preorder,
+ 735|       unit_price: item.unit_price,
+ 736|       unit_shipping_price: item.unit_shipping_price
+ 737|     };
+ 738| 
+ 739|     return {
+ 740|       success: true,
+ 741|       message: 'Added to cart',
+ 742|       addedItem,
+ 743|       cartSummary: {
+ 744|         cartId: updatedCart.id,
+ 745|         item_count: this._getFromStorage('cart_items').filter(i => i && i.cartId === updatedCart.id).reduce((a, it) => a + (it.quantity || 0), 0),
+ 746|         subtotal: updatedCart.subtotal,
+ 747|         shipping_total: updatedCart.shipping_total,
+ 748|         grand_total: updatedCart.grand_total
+ 749|       }
+ 750|     };
+ 751|   }
+ 752| 
+ 753|   getCart() {
+ 754|     const cartId = localStorage.getItem('active_cart_id') || '';
+ 755|     if (!cartId) {
+ 756|       return { cartId: '', createdAt: '', items: [], totals: { subtotal: 0, shipping_total: 0, grand_total: 0 }, item_count: 0 };
+ 757|     }
+ 758|     const carts = this._getFromStorage('carts');
+ 759|     const items = this._getFromStorage('cart_items').filter(i => i && i.cartId === cartId);
+ 760|     const books = this._getFromStorage('books');
+ 761|     const authors = this._getFromStorage('authors');
+ 762|     const offers = this._getFromStorage('marketplace_offers');
+ 763| 
+ 764|     const cart = carts.find(c => c && c.id === cartId);
+ 765|     if (!cart) {
+ 766|       return { cartId: '', createdAt: '', items: [], totals: { subtotal: 0, shipping_total: 0, grand_total: 0 }, item_count: 0 };
+ 767|     }
+ 768| 
+ 769|     const resultItems = items.map(it => {
+ 770|       const book = books.find(b => b && b.id === it.bookId) || null;
+ 771|       const author = book ? (authors.find(a => a && a.id === book.authorId) || null) : null;
+ 772|       const offer = it.offerId ? (offers.find(o => o && o.id === it.offerId) || null) : null;
+ 773|       return {
+ 774|         cart_item_id: it.id,
+ 775|         book_id: it.bookId,
+ 776|         title: book ? book.title : '',
+ 777|         author_name: author ? author.name : '',
+ 778|         format: book ? book.format : null,
+ 779|         is_marketplace_offer: !!it.offerId,
+ 780|         offer_id: it.offerId || null,
+ 781|         offer_condition: offer ? offer.condition : null,
+ 782|         is_preorder: !!it.is_preorder,
+ 783|         unit_price: typeof it.unit_price === 'number' ? it.unit_price : 0,
+ 784|         unit_shipping_price: typeof it.unit_shipping_price === 'number' ? it.unit_shipping_price : 0,
+ 785|         quantity: typeof it.quantity === 'number' ? it.quantity : 0,
+ 786|         line_subtotal: typeof it.line_subtotal === 'number' ? it.line_subtotal : 0,
+ 787|         line_shipping_total: typeof it.line_shipping_total === 'number' ? it.line_shipping_total : 0
+ 788|       };
+ 789|     });
+ 790| 
+ 791|     const item_count = resultItems.reduce((acc, it) => acc + (it.quantity || 0), 0);
+ 792| 
+ 793|     return {
+ 794|       cartId: cart.id,
+ 795|       createdAt: cart.createdAt,
+ 796|       items: resultItems,
+ 797|       totals: {
+ 798|         subtotal: typeof cart.subtotal === 'number' ? cart.subtotal : 0,
+ 799|         shipping_total: typeof cart.shipping_total === 'number' ? cart.shipping_total : 0,
+ 800|         grand_total: typeof cart.grand_total === 'number' ? cart.grand_total : 0
+ 801|       },
+ 802|       item_count
+ 803|     };
+ 804|   }
+ 805| 
+ 806|   updateCartItemQuantity(cartItemId, quantity) {
+ 807|     const qty = typeof quantity === 'number' ? quantity : 0;
+ 808|     const items = this._getFromStorage('cart_items');
+ 809|     const item = items.find(i => i && i.id === cartItemId);
+ 810|     if (!item) {
+ 811|       return { success: false, message: 'Cart item not found', cart: { cartId: '', item_count: 0, totals: { subtotal: 0, shipping_total: 0, grand_total: 0 } } };
+ 812|     }
+ 813|     if (qty <= 0) {
+ 814|       // remove item
+ 815|       const idx = items.findIndex(i => i && i.id === cartItemId);
+ 816|       if (idx >= 0) items.splice(idx, 1);
+ 817|       this._saveToStorage('cart_items', items);
+ 818|     } else {
+ 819|       item.quantity = qty;
+ 820|       this._saveToStorage('cart_items', items);
+ 821|     }
+ 822|     const updatedCart = this._recalculateCartTotals(item.cartId);
+ 823|     const cartItems = this._getFromStorage('cart_items').filter(i => i && i.cartId === item.cartId);
+ 824|     const item_count = cartItems.reduce((acc, it) => acc + (it.quantity || 0), 0);
+ 825|     return {
+ 826|       success: true,
+ 827|       message: 'Cart updated',
+ 828|       cart: {
+ 829|         cartId: updatedCart ? updatedCart.id : '',
+ 830|         item_count,
+ 831|         totals: {
+ 832|           subtotal: updatedCart ? updatedCart.subtotal : 0,
+ 833|           shipping_total: updatedCart ? updatedCart.shipping_total : 0,
+ 834|           grand_total: updatedCart ? updatedCart.grand_total : 0
+ 835|         }
+ 836|       }
+ 837|     };
+ 838|   }
+ 839| 
+ 840|   removeCartItem(cartItemId) {
+ 841|     const items = this._getFromStorage('cart_items');
+ 842|     const idx = items.findIndex(i => i && i.id === cartItemId);
+ 843|     let cartId = '';
+ 844|     if (idx >= 0) {
+ 845|       cartId = items[idx].cartId;
+ 846|       items.splice(idx, 1);
+ 847|       this._saveToStorage('cart_items', items);
+ 848|       this._recalculateCartTotals(cartId);
+ 849|     }
+ 850|     const summary = this.getCartSummary();
+ 851|     return {
+ 852|       success: idx >= 0,
+ 853|       message: idx >= 0 ? 'Item removed' : 'Item not found',
+ 854|       cartSummary: summary
+ 855|     };
+ 856|   }
+ 857| 
+ 858|   startGuestCheckout() {
+ 859|     const cart = this._getOrCreateCart();
+ 860|     // create new order linked to cart
+ 861|     const orders = this._getFromStorage('orders');
+ 862|     const order = {
+ 863|       id: this._generateId('order'),
+ 864|       cartId: cart.id,
+ 865|       status: 'checkout_started',
+ 866|       checkout_mode: 'guest',
+ 867|       createdAt: new Date().toISOString(),
+ 868|       updatedAt: new Date().toISOString(),
+ 869|       subtotal: cart.subtotal || 0,
+ 870|       shipping_total: cart.shipping_total || 0,
+ 871|       grand_total: (cart.grand_total || ((cart.subtotal || 0) + (cart.shipping_total || 0)))
+ 872|     };
+ 873|     orders.push(order);
+ 874|     this._saveToStorage('orders', orders);
+ 875|     localStorage.setItem('active_order_id', order.id);
+ 876| 
+ 877|     return {
+ 878|       order: {
+ 879|         order_id: order.id,
+ 880|         status: order.status,
+ 881|         checkout_mode: order.checkout_mode,
+ 882|         cartId: order.cartId,
+ 883|         subtotal: order.subtotal,
+ 884|         shipping_total: order.shipping_total,
+ 885|         grand_total: order.grand_total
+ 886|       }
+ 887|     };
+ 888|   }
+ 889| 
+ 890|   getCheckoutState() {
+ 891|     const order = this._getActiveOrder();
+ 892|     if (!order) return { order: null };
+ 893|     return {
+ 894|       order: {
+ 895|         order_id: order.id,
+ 896|         status: order.status,
+ 897|         checkout_mode: order.checkout_mode,
+ 898|         shipping_first_name: order.shipping_first_name || '',
+ 899|         shipping_last_name: order.shipping_last_name || '',
+ 900|         shipping_address1: order.shipping_address1 || '',
+ 901|         shipping_address2: order.shipping_address2 || '',
+ 902|         shipping_city: order.shipping_city || '',
+ 903|         shipping_state: order.shipping_state || '',
+ 904|         shipping_postal_code: order.shipping_postal_code || '',
+ 905|         email: order.email || '',
+ 906|         phone: order.phone || '',
+ 907|         shipping_method_code: order.shipping_method_code || null,
+ 908|         subtotal: typeof order.subtotal === 'number' ? order.subtotal : 0,
+ 909|         shipping_total: typeof order.shipping_total === 'number' ? order.shipping_total : 0,
+ 910|         grand_total: typeof order.grand_total === 'number' ? order.grand_total : 0
+ 911|       }
+ 912|     };
+ 913|   }
+ 914| 
+ 915|   submitShippingInfo(shipping) {
+ 916|     const orders = this._getFromStorage('orders');
+ 917|     let order = this._getActiveOrder();
+ 918|     if (!order) {
+ 919|       // If no active order, start a new one.
+ 920|       const started = this.startGuestCheckout();
+ 921|       order = orders.find(o => o && o.id === (started && started.order ? started.order.order_id : '')) || null;
+ 922|     }
+ 923|     if (!order) return { order: null };
+ 924| 
+ 925|     order.shipping_first_name = (shipping && shipping.first_name) || '';
+ 926|     order.shipping_last_name = (shipping && shipping.last_name) || '';
+ 927|     order.shipping_address1 = (shipping && shipping.address1) || '';
+ 928|     order.shipping_address2 = (shipping && shipping.address2) || '';
+ 929|     order.shipping_city = (shipping && shipping.city) || '';
+ 930|     order.shipping_state = (shipping && shipping.state) || '';
+ 931|     order.shipping_postal_code = (shipping && shipping.postal_code) || '';
+ 932|     order.email = (shipping && shipping.email) || '';
+ 933|     order.phone = (shipping && shipping.phone) || '';
+ 934|     order.status = 'shipping_info_provided';
+ 935|     order.updatedAt = new Date().toISOString();
+ 936| 
+ 937|     this._saveToStorage('orders', orders);
+ 938| 
+ 939|     return {
+ 940|       order: {
+ 941|         order_id: order.id,
+ 942|         status: order.status,
+ 943|         shipping_first_name: order.shipping_first_name,
+ 944|         shipping_last_name: order.shipping_last_name,
+ 945|         shipping_address1: order.shipping_address1,
+ 946|         shipping_address2: order.shipping_address2 || '',
+ 947|         shipping_city: order.shipping_city,
+ 948|         shipping_state: order.shipping_state,
+ 949|         shipping_postal_code: order.shipping_postal_code,
+ 950|         email: order.email,
+ 951|         phone: order.phone
+ 952|       }
+ 953|     };
+ 954|   }
+ 955| 
+ 956|   getAvailableShippingMethods() {
+ 957|     // Return from storage, ensure structure
+ 958|     const methods = this._getFromStorage('shipping_methods');
+ 959|     return methods.map(m => ({
+ 960|       code: m.code,
+ 961|       name: m.name,
+ 962|       cost: m.cost,
+ 963|       estimated_days_min: m.estimated_days_min,
+ 964|       estimated_days_max: m.estimated_days_max
+ 965|     }));
+ 966|   }
+ 967| 
+ 968|   selectShippingMethod(shippingMethodCode) {
+ 969|     const orders = this._getFromStorage('orders');
+ 970|     const methods = this._getFromStorage('shipping_methods');
+ 971|     const method = methods.find(m => m && m.code === shippingMethodCode);
+ 972|     let order = this._getActiveOrder();
+ 973|     if (!order) {
+ 974|       // Start checkout if needed
+ 975|       const started = this.startGuestCheckout();
+ 976|       order = orders.find(o => o && o.id === (started && started.order ? started.order.order_id : '')) || null;
+ 977|     }
+ 978|     if (!order) return { order: null };
+ 979| 
+ 980|     order.shipping_method_code = method ? method.code : null;
+ 981|     order.status = 'shipping_selected';
+ 982|     order.updatedAt = new Date().toISOString();
+ 983|     this._updateOrderTotals(order);
+ 984| 
+ 985|     this._saveToStorage('orders', orders);
+ 986| 
+ 987|     return {
+ 988|       order: {
+ 989|         order_id: order.id,
+ 990|         status: order.status,
+ 991|         shipping_method_code: order.shipping_method_code || null,
+ 992|         subtotal: typeof order.subtotal === 'number' ? order.subtotal : 0,
+ 993|         shipping_total: typeof order.shipping_total === 'number' ? order.shipping_total : 0,
+ 994|         grand_total: typeof order.grand_total === 'number' ? order.grand_total : 0
+ 995|       }
+ 996|     };
+ 997|   }
+ 998| 
+ 999|   continueToPayment() {
+1000|     const orders = this._getFromStorage('orders');
+1001|     let order = this._getActiveOrder();
+1002|     if (!order) {
+1003|       const started = this.startGuestCheckout();
+1004|       order = orders.find(o => o && o.id === (started && started.order ? started.order.order_id : '')) || null;
+1005|     }
+1006|     if (!order) return { order: null };
+1007|     order.status = 'payment_pending';
+1008|     order.updatedAt = new Date().toISOString();
+1009|     this._saveToStorage('orders', orders);
+1010|     return { order: { order_id: order.id, status: order.status } };
+1011|   }
+1012| }
+1013| 
+1014| // Export block (REQUIRED - do not omit)
+1015| if (typeof window !== 'undefined') {
+1016|   window.BusinessLogic = BusinessLogic;
+1017|   window.WebsiteSDK = new BusinessLogic();
+1018| }
+1019| if (typeof module !== 'undefined' && module.exports) {
+1020|   module.exports = BusinessLogic;
+1021| }
+1022| 
+```
+
+Test Code (for reference, do NOT modify):
+```javascript
+// Node.js environment - import BusinessLogic from the same directory
+const BusinessLogic = require('./business_logic.js');
+
+class TestRunner {
+  constructor(businessLogic) {
+    this.logic = businessLogic || new BusinessLogic();
+    this.results = [];
+    this.clearStorage();
+    this.setupTestData();
+  }
+
+  clearStorage() { localStorage.clear(); this.logic._initStorage(); }
+
+  setupTestData() {
+    // Populate localStorage with ALL Generated Data using correct storage keys.
+    // Every entity type must be written. No placeholders.
+    const generated = {
+      authors: [
+        { id: 'jrr_tolkien', name: 'J.R.R. Tolkien', sort_name: 'Tolkien, J.R.R.', bio: 'English writer, philologist, and author of The Hobbit and The Lord of the Rings.' },
+        { id: 'agatha_christie', name: 'Agatha Christie', sort_name: 'Christie, Agatha', bio: 'Prolific British mystery novelist known for Hercule Poirot and Miss Marple.' },
+        { id: 'tana_french', name: 'Tana French', sort_name: 'French, Tana', bio: 'Irish-American author acclaimed for atmospheric psychological crime novels.' }
+      ],
+      sellers: [
+        { id: 'bookbarn_marketplace', name: 'BookBarn Marketplace', rating: 4.7, ratings_count: 1842 },
+        { id: 'rivercity_books', name: 'RiverCity Books', rating: 4.5, ratings_count: 967 },
+        { id: 'pageturner_outlet', name: 'PageTurner Outlet', rating: 4.8, ratings_count: 2310 }
+      ],
+      shipping_methods: [
+        { code: 'standard', name: 'Standard Shipping', cost: 4.99, estimated_days_min: 5, estimated_days_max: 8 },
+        { code: 'expedited', name: 'Expedited Shipping', cost: 9.99, estimated_days_min: 2, estimated_days_max: 4 },
+        { code: 'two_day', name: 'Two-Day Shipping', cost: 14.99, estimated_days_min: 2, estimated_days_max: 2 }
+      ],
+      books: [
+        {
+          id: 'murder_on_the_orient_express_pb',
+          title: 'Murder on the Orient Express',
+          authorId: 'agatha_christie',
+          format: 'paperback',
+          price: 9.99,
+          availability: 'in_stock',
+          publication_date: '2011-01-25T00:00:00.000Z',
+          is_free_shipping_eligible: true,
+          average_rating: 4.7,
+          review_count: 12845,
+          age_range: 'adults',
+          children_subcategories: [],
+          isbn_13: '9780062073501',
+          image_url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80',
+          description: 'Agatha Christie’s classic Hercule Poirot mystery set aboard a snowbound luxury train, where every passenger is a suspect.'
+        },
+        {
+          id: 'the_abc_murders_pb',
+          title: 'The ABC Murders',
+          authorId: 'agatha_christie',
+          format: 'paperback',
+          price: 8.49,
+          availability: 'in_stock',
+          publication_date: '2013-06-25T00:00:00.000Z',
+          is_free_shipping_eligible: true,
+          average_rating: 4.4,
+          review_count: 7341,
+          age_range: 'adults',
+          children_subcategories: [],
+          isbn_13: '9780062073587',
+          image_url: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80',
+          description: 'A serial killer taunts Hercule Poirot with an alphabetical trail of clues in one of Christie’s most inventive mysteries.'
+        },
+        {
+          id: 'in_the_woods_pb',
+          title: 'In the Woods',
+          authorId: 'tana_french',
+          format: 'paperback',
+          price: 12.99,
+          availability: 'in_stock',
+          publication_date: '2008-05-27T00:00:00.000Z',
+          is_free_shipping_eligible: true,
+          average_rating: 4.2,
+          review_count: 18203,
+          age_range: 'adults',
+          children_subcategories: [],
+          isbn_13: '9780143113492',
+          image_url: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80',
+          description: 'The Dublin Murder Squad’s haunting debut: a detective confronts a childhood trauma while investigating a girl’s murder in a dark Irish wood.'
+        }
+      ],
+      marketplace_offers: [
+        {
+          id: 'hobbit_vg_rc1',
+          bookId: 'the_hobbit_pb',
+          sellerId: 'rivercity_books',
+          condition: 'very_good',
+          price: 8.49,
+          shipping_price: 3.49,
+          total_price: 11.98,
+          notes: 'Very good copy with minor shelf wear; tight binding, unmarked pages.'
+        },
+        {
+          id: 'hobbit_vg_bb1',
+          bookId: 'the_hobbit_pb',
+          sellerId: 'bookbarn_marketplace',
+          condition: 'very_good',
+          price: 7.99,
+          shipping_price: 4.5,
+          total_price: 12.49,
+          notes: 'Clean text, light edge wear to cover; includes supplemental map insert.'
+        },
+        {
+          id: 'hobbit_ln_pt1',
+          bookId: 'the_hobbit_pb',
+          sellerId: 'pageturner_outlet',
+          condition: 'like_new',
+          price: 10,
+          shipping_price: 0,
+          total_price: 10.0,
+          notes: 'Like new; appears unread. Ships in protective mailer.'
+        }
+      ],
+      book_category_maps: [
+        { id: 'map_orient_mystery', bookId: 'murder_on_the_orient_express_pb', categoryCode: 'mystery_thriller', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80' },
+        { id: 'map_abc_mystery', bookId: 'the_abc_murders_pb', categoryCode: 'mystery_thriller', image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80' },
+        { id: 'map_woods_mystery', bookId: 'in_the_woods_pb', categoryCode: 'mystery_thriller', image: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80' }
+      ],
+      categories: [
+        { code: 'books', name: 'Books' },
+        { code: 'children', name: "Children's Books", parent_code: 'books' },
+        { code: 'science_fiction', name: 'Science Fiction', parent_code: 'books' }
+      ]
+    };
+
+    // Write to storage using storage keys mapping
+    localStorage.setItem('authors', JSON.stringify(generated.authors));
+    localStorage.setItem('sellers', JSON.stringify(generated.sellers));
+    localStorage.setItem('shipping_methods', JSON.stringify(generated.shipping_methods));
+    localStorage.setItem('books', JSON.stringify(generated.books));
+    localStorage.setItem('marketplace_offers', JSON.stringify(generated.marketplace_offers));
+    localStorage.setItem('book_category_maps', JSON.stringify(generated.book_category_maps));
+    localStorage.setItem('categories', JSON.stringify(generated.categories));
+
+    // Initialize empty collections for runtime-created entities
+    localStorage.setItem('carts', JSON.stringify([]));
+    localStorage.setItem('cart_items', JSON.stringify([]));
+    localStorage.setItem('orders', JSON.stringify([]));
+  }
+
+  runAllTests() {
+    this.test_task_1_AddPaperbacksMysteryUnder15_4plus_FreeShip();
+    this.test_task_2_PreorderSciFiHardcoverNext30_Under30_Qty2_SelectStandard_Adapted();
+    this.test_task_3_BuyCheapestVeryGoodHobbitOffer_TotalAtOrUnder12();
+    this.test_task_4_TargetSubtotalWithThreePicks_Adapted();
+    return this.results;
+  }
+
+  // Helper: float compare with tolerance
+  _almostEqual(a, b, tol = 1e-6) { return Math.abs(a - b) <= tol; }
+
+  // Task 1
+  test_task_1_AddPaperbacksMysteryUnder15_4plus_FreeShip() {
+    const testName = 'Task 1: Add 3 paperback mystery novels under $15 with 4+ stars and free shipping to cart';
+    try {
+      this.clearStorage();
+      this.setupTestData();
+
+      // Get filter metadata and sort options
+      const searchFilterMeta = this.logic.getSearchFilterOptions();
+      const sortMeta = this.logic.getResultsSortOptions('search');
+      const hasPriceAsc = Array.isArray(sortMeta.options) && sortMeta.options.some(o => o.key === 'price_low_to_high');
+      const sortKey = hasPriceAsc ? 'price_low_to_high' : (sortMeta.default || 'relevance');
+
+      // Determine 4+ stars threshold from API
+      let fourPlus = 4;
+      if (Array.isArray(searchFilterMeta.ratingThresholdOptions)) {
+        const opt = searchFilterMeta.ratingThresholdOptions.find(x => x.code === '4_plus');
+        if (opt && typeof opt.value === 'number') fourPlus = opt.value;
+      }
+
+      const baseFilters = {
+        format: 'paperback',
+        max_price: 15,
+        average_rating_min: fourPlus,
+        free_shipping_only: true
+      };
+
+      const queries = ['mystery novel', 'mystery', 'agatha', ''];
+      let searchResp = null;
+      for (const q of queries) {
+        const resp = this.logic.searchBooks(q, baseFilters, sortKey, 1, 24);
+        if (resp && Array.isArray(resp.results) && resp.results.length >= 3) {
+          searchResp = resp;
+          break;
+        }
+        // Keep the last response to assert shape
+        if (!searchResp) searchResp = resp;
+      }
+
+      this.assert(searchResp && Array.isArray(searchResp.results), 'searchBooks should return results array');
+      this.assert(searchResp.results.length >= 3, 'Expected at least 3 results matching filters to proceed');
+
+      const selected = searchResp.results.slice(0, 3);
+      const selectedIds = [];
+
+      for (const res of selected) {
+        const details = this.logic.getProductDetails(res.book_id);
+        this.assert(details && details.book_id === res.book_id, 'Product details should return the same book');
+        this.assert(details.format === 'paperback', 'Selected book should be paperback');
+        this.assert(details.price <= 15, 'Selected book price should be <= 15');
+        this.assert(details.average_rating >= fourPlus, 'Selected book rating should meet threshold');
+        this.assert(details.is_free_shipping_eligible === true, 'Selected book should be free shipping eligible');
+
+        const addRes = this.logic.addBookToCart(details.book_id, 1);
+        this.assert(addRes && addRes.success === true, 'Add to cart should succeed');
+        this.assert(addRes.addedItem && addRes.addedItem.book_id === details.book_id, 'Added item book id should match');
+        this.assert(this._almostEqual(addRes.addedItem.unit_price, details.price), 'Unit price should match product price');
+        this.assert(addRes.addedItem.unit_shipping_price === 0, 'Unit shipping should be 0 for free shipping eligible item');
+        selectedIds.push(details.book_id);
+      }
+
+      const cart = this.logic.getCart();
+      this.assert(cart && Array.isArray(cart.items), 'Cart should include items array');
+      this.assert(cart.items.length === selectedIds.length, 'Cart should have 3 items');
+      for (const item of cart.items) {
+        this.assert(item.is_marketplace_offer === false, 'All items should be store-sold books');
+        this.assert(item.format === 'paperback', 'Cart item format should be paperback');
+        this.assert(item.unit_shipping_price === 0, 'Cart item shipping should be 0');
+      }
+      const expectedSubtotal = cart.items.reduce((s, it) => s + it.unit_price * it.quantity, 0);
+      this.assert(this._almostEqual(cart.totals.subtotal, expectedSubtotal), 'Subtotal should equal sum of line subtotals');
+      this.assert(cart.totals.shipping_total === 0, 'Shipping total should be 0');
+      this.assert(this._almostEqual(cart.totals.grand_total, cart.totals.subtotal + cart.totals.shipping_total), 'Grand total should equal subtotal + shipping');
+
+      const summary = this.logic.getCartSummary();
+      this.assert(summary && typeof summary.item_count === 'number', 'Cart summary should be available');
+      this.assert(summary.item_count === cart.item_count, 'Cart summary item_count should match cart');
+      this.assert(this._almostEqual(summary.subtotal, cart.totals.subtotal), 'Cart summary subtotal should match cart totals');
+
+      this.recordSuccess(testName);
+    } catch (error) {
+      this.recordFailure(testName, error);
+    }
+  }
+
+  // Task 2 (adapted to available data but preserves pre-order/checkout flow testing)
+  test_task_2_PreorderSciFiHardcoverNext30_Under30_Qty2_SelectStandard_Adapted() {
+    const testName = 'Task 2: Pre-order cheapest hardcover sci-fi next 30 days <=$30 (qty 2) and select Standard Shipping (adapted)';
+    try {
+      this.clearStorage();
+      this.setupTestData();
+
+      const sortMeta = this.logic.getResultsSortOptions('search');
+      const sortKey = (sortMeta && Array.isArray(sortMeta.options) && sortMeta.options.some(o => o.key === 'price_low_to_high')) ? 'price_low_to_high' : (sortMeta.default || 'relevance');
+      const filterMeta = this.logic.getSearchFilterOptions();
+
+      // Build initial target filters per task intent
+      const initialFilters = {
+        availability: 'pre_order',
+        format: 'hardcover',
+        publication_date_range: 'next_30_days',
+        max_price: 30
+      };
+
+      // Fallback filters to adapt to available data
+      const fallbackFiltersList = [
+        initialFilters,
+        { availability: 'pre_order', format: 'hardcover', max_price: 30 },
+        { format: 'hardcover', max_price: 30 },
+        { format: 'paperback', max_price: 30 },
+        { max_price: 30 }
+      ];
+      const queries = ['science fiction hardcover', 'science fiction', 'hardcover', ''];
+
+      let searchResp = null;
+      outer: for (const f of fallbackFiltersList) {
+        for (const q of queries) {
+          const resp = this.logic.searchBooks(q, f, sortKey, 1, 24);
+          if (resp && Array.isArray(resp.results) && resp.results.length > 0) {
+            searchResp = resp;
+            break outer;
+          }
+          if (!searchResp) searchResp = resp; // keep last for shape assertion
+        }
+      }
+
+      this.assert(searchResp && Array.isArray(searchResp.results), 'searchBooks should return results array');
+      this.assert(searchResp.results.length > 0, 'Expected at least 1 result to proceed');
+
+      // Pick the first (cheapest if sorted by price asc)
+      const picked = searchResp.results[0];
+      const details = this.logic.getProductDetails(picked.book_id);
+      this.assert(details && details.book_id === picked.book_id, 'Product details should match selected');
+      this.assert(details.price <= 30, 'Selected product price should be <= $30');
+
+      // Add with quantity 2
+      const addRes = this.logic.addBookToCart(details.book_id, 2);
+      this.assert(addRes && addRes.success === true, 'Add to cart (qty 2) should succeed');
+      this.assert(addRes.addedItem && addRes.addedItem.quantity === 2, 'Added quantity should be 2');
+      const expectedIsPreorder = (details.availability === 'pre_order');
+      this.assert(addRes.addedItem.is_preorder === expectedIsPreorder, 'is_preorder should reflect product availability');
+
+      const cart = this.logic.getCart();
+      this.assert(cart && Array.isArray(cart.items) && cart.items.length === 1, 'Cart should have 1 item');
+      const item = cart.items[0];
+      this.assert(item.quantity === 2, 'Cart item quantity should be 2');
+      this.assert(this._almostEqual(item.line_subtotal, item.unit_price * item.quantity), 'Line subtotal should be unit_price * qty');
+
+      // Start guest checkout
+      const start = this.logic.startGuestCheckout();
+      this.assert(start && start.order, 'startGuestCheckout should return order');
+      this.assert(start.order.checkout_mode === 'guest', 'Checkout mode should be guest');
+      this.assert(start.order.status === 'checkout_started', 'Order status should be checkout_started');
+      this.assert(start.order.cartId === cart.cartId, 'Order should be linked to current cart');
+
+      // Submit shipping info
+      const shippingInfo = {
+        first_name: 'Alex',
+        last_name: 'Rivera',
+        address1: '123 Market St',
+        address2: '',
+        city: 'San Francisco',
+        state: 'CA',
+        postal_code: '94107',
+        email: 'alex.rivera@example.com',
+        phone: '555-0101'
+      };
+      const shipRes = this.logic.submitShippingInfo(shippingInfo);
+      this.assert(shipRes && shipRes.order, 'submitShippingInfo should return order');
+      this.assert(shipRes.order.status === 'shipping_info_provided', 'Order status should be shipping_info_provided');
+      this.assert(shipRes.order.shipping_first_name === shippingInfo.first_name, 'First name should persist');
+      this.assert(shipRes.order.shipping_last_name === shippingInfo.last_name, 'Last name should persist');
+      this.assert(shipRes.order.shipping_address1 === shippingInfo.address1, 'Address should persist');
+      this.assert(shipRes.order.shipping_city === shippingInfo.city, 'City should persist');
+      this.assert(shipRes.order.shipping_state === shippingInfo.state, 'State should persist');
+      this.assert(shipRes.order.shipping_postal_code === shippingInfo.postal_code, 'ZIP should persist');
+      this.assert(shipRes.order.email === shippingInfo.email, 'Email should persist');
+      this.assert(shipRes.order.phone === shippingInfo.phone, 'Phone should persist');
+
+      // Get shipping methods and select Standard
+      const methods = this.logic.getAvailableShippingMethods();
+      this.assert(Array.isArray(methods) && methods.length > 0, 'Should have available shipping methods');
+      const standard = methods.find(m => m.code === 'standard') || methods[0];
+      const selRes = this.logic.selectShippingMethod(standard.code);
+      this.assert(selRes && selRes.order, 'selectShippingMethod should return order');
+      this.assert(selRes.order.shipping_method_code === standard.code, 'Selected shipping method code should match');
+      // Totals after selecting shipping method
+      const latestCart = this.logic.getCart();
+      this.assert(this._almostEqual(selRes.order.subtotal, latestCart.totals.subtotal), 'Order subtotal should match cart subtotal');
+      this.assert(this._almostEqual(selRes.order.shipping_total, standard.cost), 'Order shipping_total should equal selected method cost');
+      this.assert(this._almostEqual(selRes.order.grand_total, selRes.order.subtotal + selRes.order.shipping_total), 'Order grand_total should be subtotal + shipping');
+
+      // Continue to payment
+      const cont = this.logic.continueToPayment();
+      this.assert(cont && cont.order && cont.order.status === 'payment_pending', 'Order should advance to payment_pending');
+
+      this.recordSuccess(testName);
+    } catch (error) {
+      this.recordFailure(testName, error);
+    }
+  }
+
+  // Task 3
+  test_task_3_BuyCheapestVeryGoodHobbitOffer_TotalAtOrUnder12() {
+    const testName = "Task 3: Buy cheapest 'Very Good' offer of The Hobbit with total <= $12";
+    try {
+      this.clearStorage();
+      this.setupTestData();
+
+      // Read offers to find a bookId that has Very Good offers
+      const offersData = JSON.parse(localStorage.getItem('marketplace_offers') || '[]');
+      const hasVG = offersData.filter(o => o.condition === 'very_good');
+      this.assert(hasVG.length > 0, 'Test data should include at least one Very Good offer');
+      const bookId = hasVG[0].bookId;
+
+      // Load offer filter options and confirm default sort is by price+shipping lowest
+      const offerFilterMeta = this.logic.getOfferFilterOptions(bookId);
+      const defaultSortKey = (offerFilterMeta && offerFilterMeta.defaultSort) ? offerFilterMeta.defaultSort : 'price_plus_shipping_lowest';
+
+      // Get marketplace offers filtered to Very Good, sorted by total price asc
+      const offerResp = this.logic.getMarketplaceOffers(bookId, { condition: 'very_good' }, defaultSortKey, 1, 20);
+      this.assert(offerResp && Array.isArray(offerResp.offers), 'getMarketplaceOffers should return offers array');
+      this.assert(offerResp.offers.length > 0, 'Should return at least one Very Good offer');
+
+      // Pick the first offer with total_price <= 12.00
+      const selected = offerResp.offers.find(o => o.total_price <= 12.0);
+      this.assert(!!selected, 'Should find a Very Good offer with total price at or under $12');
+
+      // Add the offer to cart
+      const addRes = this.logic.addOfferToCart(selected.offer_id, 1);
+      this.assert(addRes && addRes.success === true, 'addOfferToCart should succeed');
+      this.assert(addRes.addedItem && addRes.addedItem.offer_id === selected.offer_id, 'Added offer id should match');
+
+      const cart = this.logic.getCart();
+      this.assert(cart && Array.isArray(cart.items) && cart.items.length === 1, 'Cart should have exactly 1 item');
+      const item = cart.items[0];
+      this.assert(item.is_marketplace_offer === true, 'Cart item should be a marketplace offer');
+      this.assert(item.offer_condition === 'very_good', 'Offer condition should be Very Good');
+      // Validate pricing aligns with selected offer
+      const unitTotal = item.unit_price + item.unit_shipping_price;
+      this.assert(this._almostEqual(unitTotal, selected.total_price), 'Unit price + shipping should equal offer total price');
+      this.assert(this._almostEqual(item.line_subtotal + item.line_shipping_total, selected.total_price * item.quantity), 'Line totals should reflect offer total * qty');
+
+      this.recordSuccess(testName);
+    } catch (error) {
+      this.recordFailure(testName, error);
+    }
+  }
+
+  // Task 4 (adapted to available data; preserves category browsing, filters, add-to-cart, quantity updates, and subtotal validation under caps)
+  test_task_4_TargetSubtotalWithThreePicks_Adapted() {
+    const testName = 'Task 4: Reach target subtotal by adding 1 under-$18 pick and 2 under-$10 picks (adapted)';
+    try {
+      this.clearStorage();
+      this.setupTestData();
+
+      // Load top categories and pick Books (since Children’s subtypes are not in data)
+      const topCats = this.logic.getTopCategories();
+      this.assert(Array.isArray(topCats) && topCats.length > 0, 'getTopCategories should return categories');
+      const booksCat = topCats.find(c => c.code === 'books') || topCats[0];
+
+      // Get category filter options and 4+ rating threshold
+      const catFiltersMeta = this.logic.getCategoryFilterOptions(booksCat.code);
+      const sortMeta = this.logic.getResultsSortOptions('category');
+      const sortKey = (sortMeta && Array.isArray(sortMeta.options) && sortMeta.options.some(o => o.key === 'price_low_to_high')) ? 'price_low_to_high' : (sortMeta.default || 'relevance');
+      let fourPlus = 4;
+      if (catFiltersMeta && Array.isArray(catFiltersMeta.ratingThresholdOptions)) {
+        const opt = catFiltersMeta.ratingThresholdOptions.find(x => x.code === '4_plus');
+        if (opt && typeof opt.value === 'number') fourPlus = opt.value;
+      }
+
+      // Step A: "Picture Books" adapted -> pick 1 paperback under $18 (prefer >= $10 to keep picks distinct)
+      const stepAFilters = { format: 'paperback', max_price: 18, average_rating_min: fourPlus, age_range: 'adults' };
+      const listA = this.logic.listCategoryBooks(booksCat.code, stepAFilters, sortKey, 1, 24);
+      this.assert(listA && Array.isArray(listA.results) && listA.results.length > 0, 'Should list books under $18');
+      // Prefer first item priced >= $10 to avoid conflicting with under-$10 picks
+      let pickA = listA.results.find(r => r.price >= 10 && r.price < 18) || listA.results[0];
+      const detailsA = this.logic.getProductDetails(pickA.book_id);
+      this.assert(detailsA.format === 'paperback', 'Pick A should be paperback');
+      this.assert(detailsA.price < 18, 'Pick A price should be under $18');
+      this.assert(detailsA.average_rating >= fourPlus, 'Pick A rating should be 4+');
+      const addA = this.logic.addBookToCart(detailsA.book_id, 1);
+      this.assert(addA && addA.success, 'Adding Pick A should succeed');
+
+      // Step B: "Board Books under $10" adapted -> pick 2 more paperbacks under $10, distinct from Pick A
+      const stepBFilters = { format: 'paperback', max_price: 10, average_rating_min: fourPlus, age_range: 'adults' };
+      const listB = this.logic.listCategoryBooks(booksCat.code, stepBFilters, sortKey, 1, 24);
+      this.assert(listB && Array.isArray(listB.results) && listB.results.length > 0, 'Should list books under $10');
+      const under10Distinct = listB.results.filter(r => r.book_id !== detailsA.book_id);
+      this.assert(under10Distinct.length >= 2, 'Need at least two additional distinct under-$10 picks');
+      const pickB1 = under10Distinct[0];
+      const pickB2 = under10Distinct[1];
+
+      const detailsB1 = this.logic.getProductDetails(pickB1.book_id);
+      const detailsB2 = this.logic.getProductDetails(pickB2.book_id);
+      this.assert(detailsB1.price < 10 && detailsB2.price < 10, 'Both additional picks should be under $10');
+      this.assert(detailsB1.average_rating >= fourPlus && detailsB2.average_rating >= fourPlus, 'Additional picks should have 4+ rating');
+
+      const addB1 = this.logic.addBookToCart(detailsB1.book_id, 1);
+      this.assert(addB1 && addB1.success, 'Adding Pick B1 should succeed');
+      const addB2 = this.logic.addBookToCart(detailsB2.book_id, 1);
+      this.assert(addB2 && addB2.success, 'Adding Pick B2 should succeed');
+
+      // Open the cart and ensure exactly 3 items and set quantities to 1
+      const cart = this.logic.getCart();
+      this.assert(cart && Array.isArray(cart.items) && cart.items.length === 3, 'Cart should have exactly 3 items');
+
+      // Update each quantity explicitly to 1 (idempotent) and verify cart totals remain consistent
+      for (const it of cart.items) {
+        const upd = this.logic.updateCartItemQuantity(it.cart_item_id, 1);
+        this.assert(upd && upd.success, 'Updating quantity to 1 should succeed');
+      }
+
+      const refreshed = this.logic.getCart();
+      this.assert(refreshed.items.every(it => it.quantity === 1), 'All cart items should have quantity 1');
+
+      // Validate subtotal equals sum of line subtotals and respects caps (<= 18 + 10 + 10 = 38)
+      const subtotal = refreshed.totals.subtotal;
+      const expectedSubtotal = refreshed.items.reduce((s, it) => s + it.unit_price * it.quantity, 0);
+      this.assert(this._almostEqual(subtotal, expectedSubtotal), 'Subtotal should equal sum of items');
+      const maxCap = 18 + 10 + 10; // 38
+      this.assert(subtotal <= maxCap + 1e-6, 'Subtotal should be within cap of <= $38 based on price caps');
+
+      // Proceed to checkout
+      const start = this.logic.startGuestCheckout();
+      this.assert(start && start.order && start.order.status === 'checkout_started', 'Should proceed to checkout (guest)');
+
+      this.recordSuccess(testName);
+    } catch (error) {
+      this.recordFailure(testName, error);
+    }
+  }
+
+  // Assertions and result recording
+  assert(condition, message) { if (!condition) throw new Error('Assertion failed: ' + message); }
+  recordSuccess(testName) { this.results.push({test: testName, success: true}); console.log('PASS ' + testName); }
+  recordFailure(testName, error) { this.results.push({test: testName, success: false, error: error.message}); console.log('FAIL ' + testName + ': ' + error.message); }
+}
+
+module.exports = TestRunner;
+```
+
+Return ONLY the patches needed to fix errors in JSON format:
+{
+  "replacements": [
+    {
+      "old": "exact string to find (include enough context to be unique)",
+      "new": "replacement string with fix applied"
+    }
+  ]
+}
+
+Rules:
+1. Each "old" must be an EXACT substring from the implementation (WITHOUT line numbers)
+2. Include enough surrounding context to make "old" unique in the file
+3. Keep patches minimal - only change what's needed to fix the test failure
+4. If multiple errors are in the same area, combine into one patch
+5. Do NOT change the interface signatures
+6. Ensure the code remains Node.js compatible
+
+================================================================================

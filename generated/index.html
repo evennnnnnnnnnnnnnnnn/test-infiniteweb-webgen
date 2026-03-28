@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website</title>
+    <script>
+        // Initialize website data
+        if (!localStorage.getItem('dataInitialized')) {
+            localStorage.setItem("authors", "[{\"id\":\"jrr_tolkien\",\"name\":\"J.R.R. Tolkien\",\"sort_name\":\"Tolkien, J.R.R.\",\"bio\":\"English writer, philologist, and author of The Hobbit and The Lord of the Rings.\"},{\"id\":\"agatha_christie\",\"name\":\"Agatha Christie\",\"sort_name\":\"Christie, Agatha\",\"bio\":\"Prolific British mystery novelist known for Hercule Poirot and Miss Marple.\"},{\"id\":\"tana_french\",\"name\":\"Tana French\",\"sort_name\":\"French, Tana\",\"bio\":\"Irish-American author acclaimed for atmospheric psychological crime novels.\"},{\"id\":\"louise_penny\",\"name\":\"Louise Penny\",\"sort_name\":\"Penny, Louise\",\"bio\":\"Canadian mystery writer best known for the Chief Inspector Armand Gamache series.\"},{\"id\":\"john_scalzi\",\"name\":\"John Scalzi\",\"sort_name\":\"Scalzi, John\",\"bio\":\"American science fiction author of Old Man's War and The Kaiju Preservation Society.\"},{\"id\":\"becky_chambers\",\"name\":\"Becky Chambers\",\"sort_name\":\"Chambers, Becky\",\"bio\":\"Science fiction writer known for the Wayfarers series and character-driven space opera.\"},{\"id\":\"martha_wells\",\"name\":\"Martha Wells\",\"sort_name\":\"Wells, Martha\",\"bio\":\"American author of fantasy and science fiction, creator of the Murderbot Diaries.\"},{\"id\":\"mo_willems\",\"name\":\"Mo Willems\",\"sort_name\":\"Willems, Mo\",\"bio\":\"Children's author and illustrator known for Elephant & Piggie and Pigeon books.\"},{\"id\":\"sandra_boynton\",\"name\":\"Sandra Boynton\",\"sort_name\":\"Boynton, Sandra\",\"bio\":\"Cartoonist and children's author famous for humorous board books.\"},{\"id\":\"eric_carle\",\"name\":\"Eric Carle\",\"sort_name\":\"Carle, Eric\",\"bio\":\"Beloved children's author-illustrator of The Very Hungry Caterpillar.\"}]");
+            localStorage.setItem("sellers", "[{\"id\":\"bookbarn_marketplace\",\"name\":\"BookBarn Marketplace\",\"rating\":4.7,\"ratings_count\":1842},{\"id\":\"rivercity_books\",\"name\":\"RiverCity Books\",\"rating\":4.5,\"ratings_count\":967},{\"id\":\"pageturner_outlet\",\"name\":\"PageTurner Outlet\",\"rating\":4.8,\"ratings_count\":2310}]");
+            localStorage.setItem("shipping_methods", "[{\"code\":\"standard\",\"name\":\"Standard Shipping\",\"cost\":4.99,\"estimated_days_min\":5,\"estimated_days_max\":8},{\"code\":\"expedited\",\"name\":\"Expedited Shipping\",\"cost\":9.99,\"estimated_days_min\":2,\"estimated_days_max\":4},{\"code\":\"two_day\",\"name\":\"Two-Day Shipping\",\"cost\":14.99,\"estimated_days_min\":2,\"estimated_days_max\":2}]");
+            localStorage.setItem("books", "[{\"id\":\"murder_on_the_orient_express_pb\",\"title\":\"Murder on the Orient Express\",\"authorId\":\"agatha_christie\",\"format\":\"paperback\",\"price\":9.99,\"availability\":\"in_stock\",\"publication_date\":\"2011-01-25T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.7,\"review_count\":12845,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9780062073501\",\"image_url\":\"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"Agatha Christie’s classic Hercule Poirot mystery set aboard a snowbound luxury train, where every passenger is a suspect.\"},{\"id\":\"the_abc_murders_pb\",\"title\":\"The ABC Murders\",\"authorId\":\"agatha_christie\",\"format\":\"paperback\",\"price\":8.49,\"availability\":\"in_stock\",\"publication_date\":\"2013-06-25T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.4,\"review_count\":7341,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9780062073587\",\"image_url\":\"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"A serial killer taunts Hercule Poirot with an alphabetical trail of clues in one of Christie’s most inventive mysteries.\"},{\"id\":\"in_the_woods_pb\",\"title\":\"In the Woods\",\"authorId\":\"tana_french\",\"format\":\"paperback\",\"price\":12.99,\"availability\":\"in_stock\",\"publication_date\":\"2008-05-27T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.2,\"review_count\":18203,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9780143113492\",\"image_url\":\"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"The Dublin Murder Squad’s haunting debut: a detective confronts a childhood trauma while investigating a girl’s murder in a dark Irish wood.\"},{\"id\":\"the_hobbit_pb\",\"title\":\"The Hobbit\",\"authorId\":\"jrr_tolkien\",\"format\":\"paperback\",\"price\":14.99,\"availability\":\"in_stock\",\"publication_date\":\"2012-09-18T00:00:00.000Z\",\"is_free_shipping_eligible\":false,\"average_rating\":4.8,\"review_count\":256431,\"age_range\":\"teens\",\"children_subcategories\":[],\"isbn_13\":\"9780547928227\",\"image_url\":\"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"J.R.R. Tolkien’s timeless adventure of Bilbo Baggins, a reluctant hero who sets out with dwarves and a wizard to reclaim a lost mountain kingdom.\"},{\"id\":\"orbital_echoes_hc\",\"title\":\"Orbital Echoes\",\"authorId\":\"becky_chambers\",\"format\":\"hardcover\",\"price\":22.99,\"availability\":\"pre_order\",\"publication_date\":\"2026-04-20T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.3,\"review_count\":124,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9780063294004\",\"image_url\":\"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"A hopeful spacefaring story about long-haul communications, found family, and the quiet miracles of everyday work among the stars.\"},{\"id\":\"nanite_horizon_hc\",\"title\":\"Nanite Horizon\",\"authorId\":\"john_scalzi\",\"format\":\"hardcover\",\"price\":27.99,\"availability\":\"pre_order\",\"publication_date\":\"2026-04-10T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.1,\"review_count\":389,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9780765380001\",\"image_url\":\"https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"A razor-sharp sci-fi caper where corporate mercenaries and AI swarms collide over a technology that can rewrite the rules of life.\"},{\"id\":\"system_update_hc\",\"title\":\"Murderbot: System Update\",\"authorId\":\"martha_wells\",\"format\":\"hardcover\",\"price\":29.5,\"availability\":\"pre_order\",\"publication_date\":\"2026-04-18T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.6,\"review_count\":512,\"age_range\":\"adults\",\"children_subcategories\":[],\"isbn_13\":\"9781250859992\",\"image_url\":\"https://images.unsplash.com/photo-1520975682031-ae4c6a09b7d7?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"Murderbot is back—torn between saving clients, ignoring humans, and binge-watching media—as a new corporate threat endangers the Preservation crew.\"},{\"id\":\"pigeon_hide_and_seek_hc\",\"title\":\"The Pigeon Plays Hide-and-Seek\",\"authorId\":\"mo_willems\",\"format\":\"hardcover\",\"price\":17.49,\"availability\":\"in_stock\",\"publication_date\":\"2023-05-09T00:00:00.000Z\",\"is_free_shipping_eligible\":true,\"average_rating\":4.7,\"review_count\":962,\"age_range\":\"ages_3_5\",\"children_subcategories\":[\"picture_books\"],\"isbn_13\":\"9781454950001\",\"image_url\":\"https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"A laugh-out-loud interactive picture book where the beloved Pigeon is definitely not good at hiding—but very good at making kids giggle.\"},{\"id\":\"moo_baa_la_la_la_bb\",\"title\":\"Moo, Baa, La La La! (Board Book)\",\"authorId\":\"sandra_boynton\",\"format\":\"board_book\",\"price\":9.49,\"availability\":\"in_stock\",\"publication_date\":\"1995-11-01T00:00:00.000Z\",\"is_free_shipping_eligible\":false,\"average_rating\":4.8,\"review_count\":22145,\"age_range\":\"ages_0_2\",\"children_subcategories\":[\"board_books\"],\"isbn_13\":\"9780671449018\",\"image_url\":\"https://images.unsplash.com/photo-1604881988758-f76ad2f7f3f3?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"Sandra Boynton’s classic animal-sounds board book with irresistible rhythms and read-aloud fun for the littlest listeners.\"},{\"id\":\"brown_bear_board_book\",\"title\":\"Brown Bear, Brown Bear, What Do You See? (Board Book)\",\"authorId\":\"eric_carle\",\"format\":\"board_book\",\"price\":9.49,\"availability\":\"in_stock\",\"publication_date\":\"1996-09-15T00:00:00.000Z\",\"is_free_shipping_eligible\":false,\"average_rating\":4.9,\"review_count\":34521,\"age_range\":\"ages_3_5\",\"children_subcategories\":[\"board_books\"],\"isbn_13\":\"9780805047905\",\"image_url\":\"https://images.unsplash.com/photo-1528208079124-a2387a57f2e8?w=800&h=600&fit=crop&auto=format&q=80\",\"description\":\"A beloved rhythmic classic from Bill Martin Jr. and Eric Carle that helps children learn colors, animals, and patterns through repetition.\"}]");
+            localStorage.setItem("marketplace_offers", "[{\"id\":\"hobbit_vg_rc1\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"rivercity_books\",\"condition\":\"very_good\",\"price\":8.49,\"shipping_price\":3.49,\"total_price\":11.98,\"notes\":\"Very good copy with minor shelf wear; tight binding, unmarked pages.\"},{\"id\":\"hobbit_vg_bb1\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"bookbarn_marketplace\",\"condition\":\"very_good\",\"price\":7.99,\"shipping_price\":4.5,\"total_price\":12.49,\"notes\":\"Clean text, light edge wear to cover; includes supplemental map insert.\"},{\"id\":\"hobbit_ln_pt1\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"pageturner_outlet\",\"condition\":\"like_new\",\"price\":10,\"shipping_price\":0,\"total_price\":10.0,\"notes\":\"Like new; appears unread. Ships in protective mailer.\"},{\"id\":\"hobbit_good_bb2\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"bookbarn_marketplace\",\"condition\":\"good\",\"price\":6.5,\"shipping_price\":3.99,\"total_price\":10.49,\"notes\":\"Good reading copy; crease on spine, some page toning.\"},{\"id\":\"hobbit_vg_pt2\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"pageturner_outlet\",\"condition\":\"very_good\",\"price\":9.29,\"shipping_price\":2.49,\"total_price\":11.78,\"notes\":\"Very good; minimal wear, small name on flyleaf.\"},{\"id\":\"hobbit_acc_rc2\",\"bookId\":\"the_hobbit_pb\",\"sellerId\":\"rivercity_books\",\"condition\":\"acceptable\",\"price\":5.25,\"shipping_price\":4.75,\"total_price\":10.0,\"notes\":\"Acceptable; heavy wear, writing on a few pages, fully readable.\"},{\"id\":\"orient_good_rc1\",\"bookId\":\"murder_on_the_orient_express_pb\",\"sellerId\":\"rivercity_books\",\"condition\":\"good\",\"price\":5.99,\"shipping_price\":0,\"total_price\":5.99,\"notes\":\"Good; remainder mark, light cover scuffs. Free economy shipping.\"},{\"id\":\"abc_new_bb1\",\"bookId\":\"the_abc_murders_pb\",\"sellerId\":\"bookbarn_marketplace\",\"condition\":\"new\",\"price\":8.99,\"shipping_price\":0,\"total_price\":8.99,\"notes\":\"Brand new, unread. Ships same or next business day.\"},{\"id\":\"woods_vg_pt1\",\"bookId\":\"in_the_woods_pb\",\"sellerId\":\"pageturner_outlet\",\"condition\":\"very_good\",\"price\":7.49,\"shipping_price\":3.49,\"total_price\":10.98,\"notes\":\"Very good; tight, clean copy with minor corner rubs.\"},{\"id\":\"brownbear_vg_bb1\",\"bookId\":\"brown_bear_board_book\",\"sellerId\":\"bookbarn_marketplace\",\"condition\":\"very_good\",\"price\":6.5,\"shipping_price\":3.99,\"total_price\":10.49,\"notes\":\"Very good board book; light surface wear, no writing.\"}]");
+            localStorage.setItem("book_category_maps", "[{\"id\":\"map_orient_mystery\",\"bookId\":\"murder_on_the_orient_express_pb\",\"categoryCode\":\"mystery_thriller\",\"image\":\"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_abc_mystery\",\"bookId\":\"the_abc_murders_pb\",\"categoryCode\":\"mystery_thriller\",\"image\":\"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_woods_mystery\",\"bookId\":\"in_the_woods_pb\",\"categoryCode\":\"mystery_thriller\",\"image\":\"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_hobbit_books\",\"bookId\":\"the_hobbit_pb\",\"categoryCode\":\"books\",\"image\":\"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_orbital_scifi\",\"bookId\":\"orbital_echoes_hc\",\"categoryCode\":\"science_fiction\",\"image\":\"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_nanite_scifi\",\"bookId\":\"nanite_horizon_hc\",\"categoryCode\":\"science_fiction\",\"image\":\"https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_systemupdate_scifi\",\"bookId\":\"system_update_hc\",\"categoryCode\":\"science_fiction\",\"image\":\"https://images.unsplash.com/photo-1520975682031-ae4c6a09b7d7?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_pigeon_children\",\"bookId\":\"pigeon_hide_and_seek_hc\",\"categoryCode\":\"children\",\"image\":\"https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_moo_children\",\"bookId\":\"moo_baa_la_la_la_bb\",\"categoryCode\":\"children\",\"image\":\"https://images.unsplash.com/photo-1604881988758-f76ad2f7f3f3?w=800&h=600&fit=crop&auto=format&q=80\"},{\"id\":\"map_brownbear_children\",\"bookId\":\"brown_bear_board_book\",\"categoryCode\":\"children\",\"image\":\"https://images.unsplash.com/photo-1528208079124-a2387a57f2e8?w=800&h=600&fit=crop&auto=format&q=80\"}]");
+            localStorage.setItem("categories", "[{\"code\":\"books\",\"name\":\"Books\"},{\"code\":\"children\",\"name\":\"Children's Books\",\"parent_code\":\"books\"},{\"code\":\"science_fiction\",\"name\":\"Science Fiction\",\"parent_code\":\"books\"},{\"code\":\"mystery_thriller\",\"name\":\"Mystery & Thriller\",\"parent_code\":\"books\"}]");
+            localStorage.setItem("dataInitialized", "true");
+            console.log("Website data initialized - 50 items loaded");
+        }
+    </script>
+</head>
+<body>
+<link rel="stylesheet" href="index.css">
+<script src="business_logic.js"></script>
+
+<section id="search-header" class="search-header container sticky" aria-label="Global search and cart">
+  <div class="search-header__inner">
+    <form id="globalSearchForm" class="global-search" role="search" data-component="header-search-form">
+      <label for="globalSearchInput" class="visually-hidden">Search for books</label>
+      <input id="globalSearchInput" name="q" type="search" inputmode="search" autocomplete="off" placeholder="Search books, authors, or ISBN" aria-label="Search books, authors, or ISBN" data-action="search-input" />
+      <button type="submit" class="btn btn-primary" data-action="search-submit" aria-label="Search">Search</button>
+    </form>
+
+    <div id="cartSummaryMount" class="header-cart" data-component="header-cart-summary" data-populate="getCartSummary" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav id="categoriesStripe" class="categories-stripe sticky" aria-label="Top categories">
+  <ul id="topCategories" class="chip-row" data-component="top-categories-menu" data-populate="getTopCategories" aria-live="polite"></ul>
+</nav>
+
+<section class="hero container">
+  <div class="hero__media">
+    <img src="https://picsum.photos/1200/420" alt="Stack of colorful books on a shelf" loading="lazy" />
+  </div>
+  <div class="hero__content">
+    <h1>Read more. Discover more.</h1>
+    <p>Find your next favorite book across fiction, kids, sci‑fi, and more. Free shipping offers and great deals await.</p>
+  </div>
+</section>
+
+<div data-component="hash-anchor-handler" aria-hidden="true"></div>
+
+<section id="about" class="info-section container narrow" tabindex="-1" aria-labelledby="about_heading">
+  <h2 id="about_heading">About Our Bookstore</h2>
+  <p>We are an independent online bookstore dedicated to helping readers discover stories they love. From bestsellers to hidden gems, we curate a diverse catalog across genres and ages.</p>
+  <p>Our mission is simple: make reading more accessible and enjoyable, with fair prices, transparent shipping, and friendly support.</p>
+</section>
+
+<section id="shipping_returns" class="info-section container narrow" tabindex="-1" aria-labelledby="shipping_returns_heading">
+  <h2 id="shipping_returns_heading">Shipping & Returns</h2>
+  <p>We ship nationwide with multiple speed options. Standard shipping is affordable and reliable, while expedited options get books to you faster.</p>
+  <ul>
+    <li>Standard: 4–8 business days</li>
+    <li>Expedited: 2–4 business days</li>
+    <li>Two‑Day: 2 business days</li>
+  </ul>
+  <p>If something isn’t right, you can return eligible items within 30 days in their original condition. Pre‑orders ship as soon as they’re released.</p>
+</section>
+
+<section id="help" class="info-section container narrow" tabindex="-1" aria-labelledby="help_heading">
+  <h2 id="help_heading">Help / Contact</h2>
+  <p>Questions about an order or need a recommendation? We’re here to help.</p>
+  <dl class="faq">
+    <dt>Where is my order?</dt>
+    <dd>Check your order confirmation email for tracking. If you need more help, reach out to support and we’ll investigate.</dd>
+    <dt>How do I change or cancel an order?</dt>
+    <dd>Contact us as soon as possible. We’ll try to adjust your order before it ships.</dd>
+    <dt>Do you offer gift messages?</dt>
+    <dd>Yes! Add a gift note during checkout and we’ll include it at no extra cost.</dd>
+  </dl>
+</section>
+
+<section id="privacy_policy" class="info-section container narrow" tabindex="-1" aria-labelledby="privacy_policy_heading">
+  <h2 id="privacy_policy_heading">Privacy Policy</h2>
+  <p>Your privacy matters. We collect only what we need to process orders, improve our store, and provide support.</p>
+  <h3>Data We Collect</h3>
+  <p>Order details, contact information, and site usage analytics. We do not sell personal data.</p>
+  <h3>How We Use It</h3>
+  <p>To fulfill orders, communicate about purchases, and improve our services. You can request data access or deletion at any time.</p>
+</section>
+
+<section id="terms" class="info-section container narrow" tabindex="-1" aria-labelledby="terms_heading">
+  <h2 id="terms_heading">Terms of Service</h2>
+  <p>By using our website, you agree to these terms. We may update them as our services evolve. Continued use constitutes acceptance of changes.</p>
+  <h3>Use of Site</h3>
+  <p>Please shop responsibly, respect intellectual property, and follow applicable laws.</p>
+  <h3>Orders & Availability</h3>
+  <p>All orders are subject to availability and confirmation of payment. Prices are subject to change.</p>
+</section>
+
+<nav id="footerAnchorNav" class="footer-anchor-nav container" data-component="footer-anchor-nav" aria-label="Page sections">
+  <ul class="footer-anchor-nav__list" role="list">
+    <li><a href="#about" data-action="anchor-link" data-target="#about">About</a></li>
+    <li><a href="#shipping_returns" data-action="anchor-link" data-target="#shipping_returns">Shipping & Returns</a></li>
+    <li><a href="#help" data-action="anchor-link" data-target="#help">Help / Contact</a></li>
+    <li><a href="#privacy_policy" data-action="anchor-link" data-target="#privacy_policy">Privacy Policy</a></li>
+    <li><a href="#terms" data-action="anchor-link" data-target="#terms">Terms of Service</a></li>
+  </ul>
+</nav>
+
+<script>
+(function() {
+  'use strict';
+
+  const VALID_HASHES = new Set(['#about', '#shipping_returns', '#help', '#privacy_policy', '#terms']);
+
+  function formatCurrency(value) {
+    try {
+      return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(value || 0));
+    } catch (e) {
+      return '$' + (Number(value || 0).toFixed(2));
+    }
+  }
+
+  function getStickyOffset() {
+    const header = document.getElementById('search-header');
+    const stripe = document.getElementById('categoriesStripe');
+    const h = header ? header.getBoundingClientRect().height : 0;
+    const s = stripe ? stripe.getBoundingClientRect().height : 0;
+    // Add a small margin for breathing room
+    return Math.round(h + s + 8);
+  }
+
+  function scrollToHashTarget(hash, behavior) {
+    if (!hash || !VALID_HASHES.has(hash)) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    const offset = getStickyOffset();
+    const top = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - offset);
+    window.scrollTo({ top, behavior: behavior || 'smooth' });
+    // Focus the section heading for accessibility
+    const heading = el.querySelector('h1, h2, h3, [role="heading"]');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    } else {
+      // Fallback: focus the section itself
+      el.focus({ preventScroll: true });
+    }
+    setActiveAnchorNav(hash);
+  }
+
+  function setActiveAnchorNav(hash) {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    const links = nav.querySelectorAll('[data-action="anchor-link"]');
+    links.forEach(a => {
+      const target = a.getAttribute('data-target');
+      if (target === hash) {
+        a.setAttribute('aria-current', 'true');
+        a.classList.add('is-active');
+      } else {
+        a.removeAttribute('aria-current');
+        a.classList.remove('is-active');
+      }
+    });
+  }
+
+  function renderTopCategories(container, categories) {
+    container.innerHTML = '';
+    container.setAttribute('role', 'list');
+    if (!Array.isArray(categories) || categories.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'chip chip--disabled';
+      li.textContent = 'Categories unavailable';
+      container.appendChild(li);
+      container.dataset.error = 'true';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    categories.forEach(cat => {
+      const li = document.createElement('li');
+      li.className = 'chip';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip__btn';
+      btn.textContent = cat && cat.name ? cat.name : String(cat.code || 'Category');
+      btn.setAttribute('data-action', 'click-category');
+      btn.setAttribute('data-category-code', String(cat.code));
+      btn.setAttribute('aria-label', 'Browse ' + (cat && cat.name ? cat.name : 'category'));
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    container.appendChild(frag);
+  }
+
+  function renderCartSummary(container, summary) {
+    const count = summary && typeof summary.item_count === 'number' ? summary.item_count : 0;
+    const subtotal = summary && typeof summary.subtotal === 'number' ? summary.subtotal : 0;
+    const shipping = summary && typeof summary.shipping_total === 'number' ? summary.shipping_total : 0;
+    const grand = summary && typeof summary.grand_total === 'number' ? summary.grand_total : 0;
+
+    const hasItems = count > 0;
+
+    container.innerHTML = `
+      <div class="cart-wrap ${hasItems ? 'has-items' : 'empty'}" data-state="${hasItems ? 'has-items' : 'empty'}">
+        <button type="button" class="cart-button" data-action="click-cart" aria-label="View cart" aria-haspopup="dialog" aria-expanded="false">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-count ${hasItems ? '' : 'is-hidden'}" data-field="item_count">${count}</span>
+        </button>
+        <div class="mini-cart" role="dialog" aria-label="Cart summary" hidden>
+          ${hasItems ? `
+            <div class="mini-cart__rows">
+              <div class="row"><span>Items</span><span>${count}</span></div>
+              <div class="row"><span>Subtotal</span><span>${formatCurrency(subtotal)}</span></div>
+              <div class="row"><span>Shipping</span><span>${formatCurrency(shipping)}</span></div>
+              <div class="row total"><span>Total</span><span>${formatCurrency(grand)}</span></div>
+            </div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">Go to cart</button>
+            </div>
+          ` : `
+            <div class="mini-cart__empty">Your cart is empty.</div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">View cart</button>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindCartSummaryInteractions(container) {
+    if (container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+
+    const openPanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      container.classList.add('open');
+    };
+
+    const closePanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      container.classList.remove('open');
+    };
+
+    let hoverTimer = null;
+
+    container.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('mouseleave', () => {
+      hoverTimer = setTimeout(closePanel, 120);
+    });
+
+    container.addEventListener('focusin', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('focusout', (e) => {
+      // If focus leaves the container, close after a tick
+      hoverTimer = setTimeout(() => {
+        if (!container.contains(document.activeElement)) closePanel();
+      }, 120);
+    });
+
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closePanel();
+      }
+    });
+
+    // Click to go to cart
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const actionEl = t.closest('[data-action="click-cart"]');
+      if (actionEl) {
+        window.location.href = 'cart.html';
+      }
+    });
+
+    // Refresh on visibility change
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        try {
+          const summary = WebsiteSDK.getCartSummary();
+          renderCartSummary(container, summary);
+          // keep container-level listeners; no rebinding necessary
+        } catch (err) {
+          // On error, keep existing UI and do nothing
+        }
+      }
+    });
+  }
+
+  function initSearch() {
+    const form = document.getElementById('globalSearchForm');
+    const input = document.getElementById('globalSearchInput');
+    if (!form || !input) return;
+
+    let currentValue = '';
+
+    input.addEventListener('input', () => {
+      currentValue = input.value || '';
+      form.dataset.hasValue = String(currentValue.trim().length > 0);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = (input.value || '').trim();
+      if (!value) {
+        input.focus();
+        return;
+      }
+      const url = 'category.html?q=' + encodeURIComponent(value) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCategories() {
+    const container = document.querySelector('[data-component="top-categories-menu"][data-populate="getTopCategories"]');
+    if (!container) return;
+    try {
+      const categories = WebsiteSDK.getTopCategories();
+      renderTopCategories(container, categories);
+    } catch (err) {
+      renderTopCategories(container, []);
+    }
+
+    // Delegate clicks
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const btn = t.closest('[data-action="click-category"]');
+      if (!btn) return;
+      const code = btn.getAttribute('data-category-code');
+      if (!code) return;
+      // Navigate with required params
+      const url = 'category.html?categoryId=' + encodeURIComponent(code) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCartSummary() {
+    const mount = document.getElementById('cartSummaryMount');
+    if (!mount) return;
+    try {
+      const summary = WebsiteSDK.getCartSummary();
+      renderCartSummary(mount, summary);
+    } catch (err) {
+      renderCartSummary(mount, { item_count: 0, subtotal: 0, shipping_total: 0, grand_total: 0 });
+    }
+    bindCartSummaryInteractions(mount);
+  }
+
+  function initFooterAnchorNav() {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    nav.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const link = t.closest('[data-action="anchor-link"]');
+      if (!link) return;
+      const target = link.getAttribute('data-target');
+      if (!target || !VALID_HASHES.has(target)) return;
+      e.preventDefault();
+      // Update the hash without triggering native jump; then smooth scroll
+      try {
+        history.pushState(null, '', target);
+      } catch (_) {
+        // Fallback
+        window.location.hash = target;
+      }
+      scrollToHashTarget(target, 'smooth');
+    });
+  }
+
+  function initHashRouter() {
+    // On load: if a valid hash exists, scroll/focus it
+    if (VALID_HASHES.has(window.location.hash)) {
+      // Use a timeout to ensure layout settled
+      setTimeout(() => scrollToHashTarget(window.location.hash, 'smooth'), 0);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (VALID_HASHES.has(hash)) {
+        scrollToHashTarget(hash, 'smooth');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize components
+    initSearch();
+    initCategories();
+    initCartSummary();
+    initFooterAnchorNav();
+    initHashRouter();
+  });
+})();
+</script>
+
+</body>
+</html>

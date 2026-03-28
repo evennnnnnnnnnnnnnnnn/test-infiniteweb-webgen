@@ -1,0 +1,39 @@
+[2026-03-28 13:08:03] LLM Call Input
+================================================================================
+Generate data for Layer 4/4.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+ProductCategory (storage_key: "product_categories", generation_type: "many")
+  Description: Join table linking products to categories/collections used for browsing.
+  Fields:
+    - id: string (primary_key) 
+    - productId: string (required) FK to Product.id
+    - categoryId: string (required) FK to Category.id
+    - is_primary: boolean 
+    - sort_order: number 
+    - image: string (auto-added for visual entity)
+  Dependencies: references data from Category, Product
+
+ProductFormat (storage_key: "product_formats", generation_type: "many")
+  Description: Purchasable variant tied to a format with its own price, availability, shipping eligibility, and (pre)release dates.
+  Fields:
+    - id: string (primary_key) 
+    - productId: string (required) FK to Product.id
+    - format: enum ['hardcover', 'paperback', 'ebook'] (required)
+    - sku: string 
+    - isbn_13: string 
+    - price: number (required) 
+    - list_price: number 
+    - currency: enum ['usd'] (required)
+    - availability_status: enum ['in_stock', 'out_of_stock', 'preorder', 'backorder', 'discontinued'] (required)
+    - is_preorder: boolean (required) 
+    - release_date: datetime Future for pre-orders; used for 'Next 30 Days' and 'Soonest First' sorting
+    - publication_date: datetime Format-specific publication date if different from Product.publication_date
+    - free_shipping_eligible: boolean (required) 
+    - image: string Optional format-specific image
+    - page_count_override: number If format-specific page count differs
+  Dependencies: references data from Product
+
+Return JSON with keys: product_categories, product_formats
+================================================================================

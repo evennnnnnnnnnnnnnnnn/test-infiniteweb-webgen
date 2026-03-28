@@ -1,0 +1,739 @@
+[2026-03-28 15:08:06] LLM Call Input
+================================================================================
+You are a senior web developer. Generate CSS styles for the page based on its HTML structure.
+
+Page Design:
+{
+  "name": "Home",
+  "filename": "index.html",
+  "title": "Home",
+  "description": "Landing page providing global search, dynamic top navigation categories, quick access to the cart, and anchored informational sections.",
+  "page_functionality": {
+    "core_features": [
+      "Global header search form that routes to category.html with query parameters on submit",
+      "Dynamic top navigation populated from getTopCategories for quick category access",
+      "Header cart summary and mini-cart panel populated from getCartSummary, with navigation to cart.html on click",
+      "Footer links that navigate to in-page informational sections via URL hash anchors"
+    ],
+    "user_workflows": [
+      "Search for books: User focuses the search input in the global header, types a keyword, and submits. The page navigates to category.html with q=<encoded search term>, sort=relevance, page=1.",
+      "Browse by category: User opens the top navigation and clicks a category item loaded from getTopCategories. The page navigates to category.html with categoryId=<category.code>, sort=relevance, page=1.",
+      "Review cart: User clicks the header cart icon (which displays item count from getCartSummary). The page navigates to cart.html.",
+      "Read site information: User clicks a footer link (About, Shipping & Returns, Help / Contact, Privacy Policy, Terms of Service). The URL hash updates and the page scrolls to the corresponding anchored section on this page."
+    ],
+    "interactions": [
+      "Search form: onInput updates internal field state; onSubmit prevents default if empty; otherwise navigates to category.html with q, sort=relevance, page=1.",
+      "Top navigation: onLoad fetches categories via getTopCategories; onClick of a category item navigates to category.html with categoryId, sort=relevance, page=1.",
+      "Cart: onLoad fetches getCartSummary to display item_count and totals; onClick of cart icon navigates to cart.html; onMouseEnter/onFocusWithin shows a mini-cart panel using the same summary; onVisibilityChange (tab becomes active) refreshes summary via getCartSummary.",
+      "Footer anchors: onClick updates location.hash to #about, #shipping_returns, #help, #privacy_policy, or #terms; onHashChange and onLoad scroll to the anchored section and set focus for accessibility."
+    ],
+    "state_logic": "This page does not use query parameters for its own state. It reads and responds to the URL hash (#about, #shipping_returns, #help, #privacy_policy, #terms) to scroll to anchored sections on load and on hashchange. Outgoing navigation uses URL parameters to category.html as follows: search submission => category.html?q=<term>&sort=relevance&page=1; category click => category.html?categoryId=<code>&sort=relevance&page=1. Cart navigation routes to cart.html without parameters. Mini-cart open/close is ephemeral UI state and not persisted in the URL."
+  },
+  "components": [
+    {
+      "id": "header-search-form",
+      "type": "search-form",
+      "functionality": "Accepts a free-text keyword and routes to category.html with q, sort, and page parameters on submit.",
+      "data_binding": [],
+      "event_handlers": [
+        "onInput(value)",
+        "onSubmit(event) => if value.trim().length > 0 then navigate to category.html?q=<encoded value>&sort=relevance&page=1; else preventDefault"
+      ]
+    },
+    {
+      "id": "top-categories-menu",
+      "type": "navigation-menu",
+      "functionality": "Loads top-level categories using getTopCategories and renders them as header navigation items. Clicking a category navigates to the category results page.",
+      "data_binding": [
+        "Category"
+      ],
+      "event_handlers": [
+        "onInit() => call getTopCategories() and store results",
+        "onClickCategory(category.code) => navigate to category.html?categoryId=<category.code>&sort=relevance&page=1",
+        "onError() => render empty menu state and disable category links"
+      ]
+    },
+    {
+      "id": "header-cart-summary",
+      "type": "cart-summary",
+      "functionality": "Displays a cart icon with item count badge and a mini-cart panel with subtotal, shipping_total, and grand_total using getCartSummary. Clicking the icon navigates to cart.html.",
+      "data_binding": [
+        "Cart"
+      ],
+      "event_handlers": [
+        "onInit() => call getCartSummary() and render counts/totals",
+        "onVisibilityChange(document.visibilityState === 'visible') => refresh getCartSummary()",
+        "onClickCartIcon() => navigate to cart.html",
+        "onMouseEnter() => open mini-cart panel",
+        "onMouseLeave() => close mini-cart panel",
+        "onFocusWithin() => open mini-cart panel; onBlurWithin() => close mini-cart panel",
+        "onError() => hide badge and mini-cart, show fallback icon state"
+      ]
+    },
+    {
+      "id": "footer-anchor-nav",
+      "type": "anchor-links",
+      "functionality": "Renders footer links that update the URL hash and scroll to the respective in-page sections.",
+      "data_binding": [],
+      "event_handlers": [
+        "onClick('#about' | '#shipping_returns' | '#help' | '#privacy_policy' | '#terms') => update location.hash and smooth scroll",
+        "onHashChange() => scroll to target section and set focus to its heading"
+      ]
+    },
+    {
+      "id": "hash-anchor-handler",
+      "type": "router-anchor",
+      "functionality": "On page load, checks location.hash and scrolls to the corresponding anchored section if present. Keeps section focus synchronized with the URL hash.",
+      "data_binding": [],
+      "event_handlers": [
+        "onLoad() => if location.hash in ['#about','#shipping_returns','#help','#privacy_policy','#terms'] then scroll/focus target",
+        "onHashChange() => scroll/focus target"
+      ]
+    },
+    {
+      "id": "about-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='about' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "shipping-returns-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='shipping_returns' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "help-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='help' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "privacy-policy-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='privacy_policy' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "terms-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='terms' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    }
+  ],
+  "assigned_interfaces": [
+    "getTopCategories",
+    "getCartSummary"
+  ],
+  "layout": {
+    "grid_system": "12-column",
+    "spacing_rules": {
+      "section_padding": "64px",
+      "component_gap": "24px",
+      "content_margin": "16px"
+    },
+    "layout_pattern": "Two-tier, top-heavy header that prioritizes search and quick cart access, followed by a full-width categories stripe. Below the fold, a vertical stack of anchored informational sections uses a centered, narrow text column for optimal readability. Footer anchor navigation provides quick jumps between sections.",
+    "visual_hierarchy": [],
+    "responsive_breakpoints": {
+      "mobile": "768px",
+      "tablet": "1024px",
+      "desktop": "1440px"
+    },
+    "layout_strategies": {
+      "content_arrangement": "Two-tier, top-heavy header that prioritizes search and quick cart access, followed by a full-width categories stripe. Below the fold, a vertical stack of anchored informational sections uses a centered, narrow text column for optimal readability. Footer anchor navigation provides quick jumps between sections.",
+      "space_allocation": "Search receives the most real estate in the header (\u2248 60\u201370% of the container width). Cart is compact at the top-right (\u2248 15\u201320%). Categories occupy a full 12-column stripe. Informational sections use a centered content column spanning 8 of 12 columns with generous lateral gutters (2 columns each side). Vertical rhythm is roomy: 24\u201332 px between header tiers, 48\u201364 px between major sections.",
+      "content_density": "Low-density, airy header and hero-like search area for focus; medium-density categories stripe for quick scanning; low-density, long-form informational sections with comfortable line length (\u2248 60\u201372 characters), large headings, and ample whitespace.",
+      "visual_flow": "Immediate focus lands on the central search (top-center), then sweeps right to the cart (Z-pattern across the header), drops to the categories band (scan-friendly horizontal flow), and then continues down the page through anchored sections in an F-pattern. Footer anchor nav offers a secondary entry point to jump across sections. Sticky behavior on the header preserves key actions during scroll."
+    },
+    "overall_description": "The page opens with a modern, two-tier sticky header. The search bar sits prominently in the upper center, wide and inviting, while the cart badge anchors the top-right corner. Directly beneath, a slim, full-width categories stripe runs edge-to-edge within the content container, inviting quick exploration. As you scroll, the main content transitions into calm, anchored sections arranged in a centered 8-column text column, bounded by equal left and right gutters for balance. Each section is generously spaced, with distinct headings and comfortable paragraph rhythm. Near the bottom, a footer anchor navigation sits across the full width of the container and becomes an efficient way to jump between About, Shipping & Returns, Help, Privacy Policy, and Terms. The combined effect is a clean, modern layout with a top-weighted focus on discovery and action, and a serene, legible information area below.",
+    "component_layouts": [
+      {
+        "id": "header-search-form",
+        "layout_narrative": "Placed in the top sticky header, centered horizontally. On desktop, it spans approximately 8 of 12 columns (cols 3\u201310) within a max-width container (\u2248 1200\u20131280 px), creating a large, visually dominant input with rounded ends. There is 16\u201324 px top and bottom padding within the header band, giving the field breathing room. Left side intentionally remains visually lighter (cols 1\u20132) to balance the cart at the right. On tablet, it spans ~9 of 12 columns; on mobile, it spans all 12 columns with the cart icon aligned to its right within the same row.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "sticky at top (top: 0) as part of the header band; header gains a subtle shadow on scroll."
+      },
+      {
+        "id": "top-categories-menu",
+        "layout_narrative": "Directly below the search header as a separate horizontal stripe spanning all 12 columns of the content container. Height \u2248 48\u201356 px. Menu items are pill-shaped chips arranged left-to-right with equal spacing, starting aligned to the left grid edge. Overflow becomes a smooth horizontal scroll on smaller widths, with partial chips peeking to hint scrollability. There is a 16 px gap between the search header band and this stripe, and a 24\u201332 px gap below before the main content begins.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "sticky beneath the top header (top aligns to bottom of sticky header) on desktop/tablet, so categories remain visible during initial scroll."
+      },
+      {
+        "id": "header-cart-summary",
+        "layout_narrative": "Anchored at the top-right of the sticky header, occupying \u2248 2 of 12 columns (cols 11\u201312). Appears as a compact icon with a numeric badge and a small subtotal reveal on hover (desktop). Vertically centered within the header band and aligned flush to the right grid edge. On tablet, it remains right-aligned but slightly reduces padding; on mobile, it docks to the right of the search field within the same row, maintaining tap-friendly size.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "sticky as part of the top header band."
+      },
+      {
+        "id": "footer-anchor-nav",
+        "layout_narrative": "Located above the global footer, spanning the full content container (12 columns). Presents a horizontal list of anchor links (About, Shipping & Returns, Help, Privacy Policy, Terms) in evenly spaced tabs or text buttons. On desktop, centered content with left/right padding matching the grid gutters. Vertical spacing: 48 px above this nav and 24 px below. On tablet/mobile, items stack into a horizontally scrollable row with clear active-state feedback.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "position: sticky when the reader is within the informational sections; sticks to the bottom of the viewport (bottom: 0) with a subtle background and top border to distinguish it from content."
+      },
+      {
+        "id": "hash-anchor-handler",
+        "layout_narrative": "Invisible utility element managing smooth-scrolling and offset for anchored navigation. It ensures that when a hash is targeted, the scroll position stops with the section heading fully visible below the sticky headers (offset \u2248 combined header heights of 96\u2013112 px).",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "non-visual; intercepts anchor changes and applies smooth scroll with easing and header-offset compensation."
+      },
+      {
+        "id": "about-section",
+        "layout_narrative": "First informational block below the categories stripe. Occupies a centered 8-column text column (cols 3\u201310) with a section heading and short paragraphs. Top padding \u2248 64 px from the preceding element, and bottom padding \u2248 48 px to the next section. Heading aligned to the left column edge, with a 16\u201324 px gap before body text. Ample whitespace left and right (cols 1\u20132 and 11\u201312) for a calm reading experience.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "standard flow; targetable anchor at the section\u2019s top accounts for sticky header offset via the anchor handler."
+      },
+      {
+        "id": "shipping-returns-section",
+        "layout_narrative": "Follows the About section, maintaining the same centered 8-column text width (cols 3\u201310). Top spacing \u2248 64 px from the previous section\u2019s bottom. If content includes lists or steps, they are arranged in a single column for clarity; on desktop, optional sub-points can split into two 4-column subcolumns within the 8-column container, maintaining consistent left/right margins.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "standard flow; anchor offset managed by the handler."
+      },
+      {
+        "id": "help-section",
+        "layout_narrative": "Placed after Shipping & Returns, also using the 8-column centered layout (cols 3\u201310). Includes a prominent section header, short lead, and concise Q&A or links. Vertical spacing mirrors previous sections (\u2248 64 px top, 48 px bottom). Calls-to-action (if any) align to the left within the text column to maintain rhythm.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "standard flow; anchor offset managed by the handler."
+      },
+      {
+        "id": "privacy-policy-section",
+        "layout_narrative": "Lower in the stack to reflect legal nature. Retains the same 8-column centered text column. Longer paragraphs are broken into subheadings with a 24 px gap above each to preserve scannability. Vertical spacing consistent (\u2248 64 px top, 48 px bottom).",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "standard flow; anchor offset managed by the handler."
+      },
+      {
+        "id": "terms-section",
+        "layout_narrative": "Final informational block, also in an 8-column centered text column. Mirrors Privacy Policy formatting with subheadings and clean spacing. Extra bottom padding (\u2248 64\u201380 px) creates a comfortable stop before the global footer.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "standard flow; anchor offset managed by the handler."
+      }
+    ]
+  }
+}
+
+Page Layout:
+{
+  "grid_system": "12-column",
+  "spacing_rules": {
+    "section_padding": "64px",
+    "component_gap": "24px",
+    "content_margin": "16px"
+  },
+  "layout_pattern": "Two-tier, top-heavy header that prioritizes search and quick cart access, followed by a full-width categories stripe. Below the fold, a vertical stack of anchored informational sections uses a centered, narrow text column for optimal readability. Footer anchor navigation provides quick jumps between sections.",
+  "visual_hierarchy": [],
+  "responsive_breakpoints": {
+    "mobile": "768px",
+    "tablet": "1024px",
+    "desktop": "1440px"
+  },
+  "layout_strategies": {
+    "content_arrangement": "Two-tier, top-heavy header that prioritizes search and quick cart access, followed by a full-width categories stripe. Below the fold, a vertical stack of anchored informational sections uses a centered, narrow text column for optimal readability. Footer anchor navigation provides quick jumps between sections.",
+    "space_allocation": "Search receives the most real estate in the header (\u2248 60\u201370% of the container width). Cart is compact at the top-right (\u2248 15\u201320%). Categories occupy a full 12-column stripe. Informational sections use a centered content column spanning 8 of 12 columns with generous lateral gutters (2 columns each side). Vertical rhythm is roomy: 24\u201332 px between header tiers, 48\u201364 px between major sections.",
+    "content_density": "Low-density, airy header and hero-like search area for focus; medium-density categories stripe for quick scanning; low-density, long-form informational sections with comfortable line length (\u2248 60\u201372 characters), large headings, and ample whitespace.",
+    "visual_flow": "Immediate focus lands on the central search (top-center), then sweeps right to the cart (Z-pattern across the header), drops to the categories band (scan-friendly horizontal flow), and then continues down the page through anchored sections in an F-pattern. Footer anchor nav offers a secondary entry point to jump across sections. Sticky behavior on the header preserves key actions during scroll."
+  },
+  "overall_description": "The page opens with a modern, two-tier sticky header. The search bar sits prominently in the upper center, wide and inviting, while the cart badge anchors the top-right corner. Directly beneath, a slim, full-width categories stripe runs edge-to-edge within the content container, inviting quick exploration. As you scroll, the main content transitions into calm, anchored sections arranged in a centered 8-column text column, bounded by equal left and right gutters for balance. Each section is generously spaced, with distinct headings and comfortable paragraph rhythm. Near the bottom, a footer anchor navigation sits across the full width of the container and becomes an efficient way to jump between About, Shipping & Returns, Help, Privacy Policy, and Terms. The combined effect is a clean, modern layout with a top-weighted focus on discovery and action, and a serene, legible information area below.",
+  "component_layouts": [
+    {
+      "id": "header-search-form",
+      "layout_narrative": "Placed in the top sticky header, centered horizontally. On desktop, it spans approximately 8 of 12 columns (cols 3\u201310) within a max-width container (\u2248 1200\u20131280 px), creating a large, visually dominant input with rounded ends. There is 16\u201324 px top and bottom padding within the header band, giving the field breathing room. Left side intentionally remains visually lighter (cols 1\u20132) to balance the cart at the right. On tablet, it spans ~9 of 12 columns; on mobile, it spans all 12 columns with the cart icon aligned to its right within the same row.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "sticky at top (top: 0) as part of the header band; header gains a subtle shadow on scroll."
+    },
+    {
+      "id": "top-categories-menu",
+      "layout_narrative": "Directly below the search header as a separate horizontal stripe spanning all 12 columns of the content container. Height \u2248 48\u201356 px. Menu items are pill-shaped chips arranged left-to-right with equal spacing, starting aligned to the left grid edge. Overflow becomes a smooth horizontal scroll on smaller widths, with partial chips peeking to hint scrollability. There is a 16 px gap between the search header band and this stripe, and a 24\u201332 px gap below before the main content begins.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "sticky beneath the top header (top aligns to bottom of sticky header) on desktop/tablet, so categories remain visible during initial scroll."
+    },
+    {
+      "id": "header-cart-summary",
+      "layout_narrative": "Anchored at the top-right of the sticky header, occupying \u2248 2 of 12 columns (cols 11\u201312). Appears as a compact icon with a numeric badge and a small subtotal reveal on hover (desktop). Vertically centered within the header band and aligned flush to the right grid edge. On tablet, it remains right-aligned but slightly reduces padding; on mobile, it docks to the right of the search field within the same row, maintaining tap-friendly size.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "sticky as part of the top header band."
+    },
+    {
+      "id": "footer-anchor-nav",
+      "layout_narrative": "Located above the global footer, spanning the full content container (12 columns). Presents a horizontal list of anchor links (About, Shipping & Returns, Help, Privacy Policy, Terms) in evenly spaced tabs or text buttons. On desktop, centered content with left/right padding matching the grid gutters. Vertical spacing: 48 px above this nav and 24 px below. On tablet/mobile, items stack into a horizontally scrollable row with clear active-state feedback.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "position: sticky when the reader is within the informational sections; sticks to the bottom of the viewport (bottom: 0) with a subtle background and top border to distinguish it from content."
+    },
+    {
+      "id": "hash-anchor-handler",
+      "layout_narrative": "Invisible utility element managing smooth-scrolling and offset for anchored navigation. It ensures that when a hash is targeted, the scroll position stops with the section heading fully visible below the sticky headers (offset \u2248 combined header heights of 96\u2013112 px).",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "non-visual; intercepts anchor changes and applies smooth scroll with easing and header-offset compensation."
+    },
+    {
+      "id": "about-section",
+      "layout_narrative": "First informational block below the categories stripe. Occupies a centered 8-column text column (cols 3\u201310) with a section heading and short paragraphs. Top padding \u2248 64 px from the preceding element, and bottom padding \u2248 48 px to the next section. Heading aligned to the left column edge, with a 16\u201324 px gap before body text. Ample whitespace left and right (cols 1\u20132 and 11\u201312) for a calm reading experience.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "standard flow; targetable anchor at the section\u2019s top accounts for sticky header offset via the anchor handler."
+    },
+    {
+      "id": "shipping-returns-section",
+      "layout_narrative": "Follows the About section, maintaining the same centered 8-column text width (cols 3\u201310). Top spacing \u2248 64 px from the previous section\u2019s bottom. If content includes lists or steps, they are arranged in a single column for clarity; on desktop, optional sub-points can split into two 4-column subcolumns within the 8-column container, maintaining consistent left/right margins.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "standard flow; anchor offset managed by the handler."
+    },
+    {
+      "id": "help-section",
+      "layout_narrative": "Placed after Shipping & Returns, also using the 8-column centered layout (cols 3\u201310). Includes a prominent section header, short lead, and concise Q&A or links. Vertical spacing mirrors previous sections (\u2248 64 px top, 48 px bottom). Calls-to-action (if any) align to the left within the text column to maintain rhythm.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "standard flow; anchor offset managed by the handler."
+    },
+    {
+      "id": "privacy-policy-section",
+      "layout_narrative": "Lower in the stack to reflect legal nature. Retains the same 8-column centered text column. Longer paragraphs are broken into subheadings with a 24 px gap above each to preserve scannability. Vertical spacing consistent (\u2248 64 px top, 48 px bottom).",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "standard flow; anchor offset managed by the handler."
+    },
+    {
+      "id": "terms-section",
+      "layout_narrative": "Final informational block, also in an 8-column centered text column. Mirrors Privacy Policy formatting with subheadings and clean spacing. Extra bottom padding (\u2248 64\u201380 px) creates a comfortable stop before the global footer.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "standard flow; anchor offset managed by the handler."
+    }
+  ]
+}
+
+Design Analysis:
+{
+  "visual_features": {},
+  "color_scheme": {},
+  "layout_characteristics": {},
+  "ui_patterns": [],
+  "typography": {},
+  "spacing_system": {},
+  "interaction_hints": []
+}
+
+Framework CSS (build upon this):
+
+
+Generated HTML (style this content):
+<link rel="stylesheet" href="index.css">
+<script src="business_logic.js"></script>
+
+<section id="search-header" class="search-header container sticky" aria-label="Global search and cart">
+  <div class="search-header__inner">
+    <form id="globalSearchForm" class="global-search" role="search" data-component="header-search-form">
+      <label for="globalSearchInput" class="visually-hidden">Search for books</label>
+      <input id="globalSearchInput" name="q" type="search" inputmode="search" autocomplete="off" placeholder="Search books, authors, or ISBN" aria-label="Search books, authors, or ISBN" data-action="search-input" />
+      <button type="submit" class="btn btn-primary" data-action="search-submit" aria-label="Search">Search</button>
+    </form>
+
+    <div id="cartSummaryMount" class="header-cart" data-component="header-cart-summary" data-populate="getCartSummary" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav id="categoriesStripe" class="categories-stripe sticky" aria-label="Top categories">
+  <ul id="topCategories" class="chip-row" data-component="top-categories-menu" data-populate="getTopCategories" aria-live="polite"></ul>
+</nav>
+
+<section class="hero container">
+  <div class="hero__media">
+    <img src="https://picsum.photos/1200/420" alt="Stack of colorful books on a shelf" loading="lazy" />
+  </div>
+  <div class="hero__content">
+    <h1>Read more. Discover more.</h1>
+    <p>Find your next favorite book across fiction, kids, sci‑fi, and more. Free shipping offers and great deals await.</p>
+  </div>
+</section>
+
+<div data-component="hash-anchor-handler" aria-hidden="true"></div>
+
+<section id="about" class="info-section container narrow" tabindex="-1" aria-labelledby="about_heading">
+  <h2 id="about_heading">About Our Bookstore</h2>
+  <p>We are an independent online bookstore dedicated to helping readers discover stories they love. From bestsellers to hidden gems, we curate a diverse catalog across genres and ages.</p>
+  <p>Our mission is simple: make reading more accessible and enjoyable, with fair prices, transparent shipping, and friendly support.</p>
+</section>
+
+<section id="shipping_returns" class="info-section container narrow" tabindex="-1" aria-labelledby="shipping_returns_heading">
+  <h2 id="shipping_returns_heading">Shipping & Returns</h2>
+  <p>We ship nationwide with multiple speed options. Standard shipping is affordable and reliable, while expedited options get books to you faster.</p>
+  <ul>
+    <li>Standard: 4–8 business days</li>
+    <li>Expedited: 2–4 business days</li>
+    <li>Two‑Day: 2 business days</li>
+  </ul>
+  <p>If something isn’t right, you can return eligible items within 30 days in their original condition. Pre‑orders ship as soon as they’re released.</p>
+</section>
+
+<section id="help" class="info-section container narrow" tabindex="-1" aria-labelledby="help_heading">
+  <h2 id="help_heading">Help / Contact</h2>
+  <p>Questions about an order or need a recommendation? We’re here to help.</p>
+  <dl class="faq">
+    <dt>Where is my order?</dt>
+    <dd>Check your order confirmation email for tracking. If you need more help, reach out to support and we’ll investigate.</dd>
+    <dt>How do I change or cancel an order?</dt>
+    <dd>Contact us as soon as possible. We’ll try to adjust your order before it ships.</dd>
+    <dt>Do you offer gift messages?</dt>
+    <dd>Yes! Add a gift note during checkout and we’ll include it at no extra cost.</dd>
+  </dl>
+</section>
+
+<section id="privacy_policy" class="info-section container narrow" tabindex="-1" aria-labelledby="privacy_policy_heading">
+  <h2 id="privacy_policy_heading">Privacy Policy</h2>
+  <p>Your privacy matters. We collect only what we need to process orders, improve our store, and provide support.</p>
+  <h3>Data We Collect</h3>
+  <p>Order details, contact information, and site usage analytics. We do not sell personal data.</p>
+  <h3>How We Use It</h3>
+  <p>To fulfill orders, communicate about purchases, and improve our services. You can request data access or deletion at any time.</p>
+</section>
+
+<section id="terms" class="info-section container narrow" tabindex="-1" aria-labelledby="terms_heading">
+  <h2 id="terms_heading">Terms of Service</h2>
+  <p>By using our website, you agree to these terms. We may update them as our services evolve. Continued use constitutes acceptance of changes.</p>
+  <h3>Use of Site</h3>
+  <p>Please shop responsibly, respect intellectual property, and follow applicable laws.</p>
+  <h3>Orders & Availability</h3>
+  <p>All orders are subject to availability and confirmation of payment. Prices are subject to change.</p>
+</section>
+
+<nav id="footerAnchorNav" class="footer-anchor-nav container" data-component="footer-anchor-nav" aria-label="Page sections">
+  <ul class="footer-anchor-nav__list" role="list">
+    <li><a href="#about" data-action="anchor-link" data-target="#about">About</a></li>
+    <li><a href="#shipping_returns" data-action="anchor-link" data-target="#shipping_returns">Shipping & Returns</a></li>
+    <li><a href="#help" data-action="anchor-link" data-target="#help">Help / Contact</a></li>
+    <li><a href="#privacy_policy" data-action="anchor-link" data-target="#privacy_policy">Privacy Policy</a></li>
+    <li><a href="#terms" data-action="anchor-link" data-target="#terms">Terms of Service</a></li>
+  </ul>
+</nav>
+
+<script>
+(function() {
+  'use strict';
+
+  const VALID_HASHES = new Set(['#about', '#shipping_returns', '#help', '#privacy_policy', '#terms']);
+
+  function formatCurrency(value) {
+    try {
+      return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(value || 0));
+    } catch (e) {
+      return '$' + (Number(value || 0).toFixed(2));
+    }
+  }
+
+  function getStickyOffset() {
+    const header = document.getElementById('search-header');
+    const stripe = document.getElementById('categoriesStripe');
+    const h = header ? header.getBoundingClientRect().height : 0;
+    const s = stripe ? stripe.getBoundingClientRect().height : 0;
+    // Add a small margin for breathing room
+    return Math.round(h + s + 8);
+  }
+
+  function scrollToHashTarget(hash, behavior) {
+    if (!hash || !VALID_HASHES.has(hash)) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    const offset = getStickyOffset();
+    const top = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - offset);
+    window.scrollTo({ top, behavior: behavior || 'smooth' });
+    // Focus the section heading for accessibility
+    const heading = el.querySelector('h1, h2, h3, [role="heading"]');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    } else {
+      // Fallback: focus the section itself
+      el.focus({ preventScroll: true });
+    }
+    setActiveAnchorNav(hash);
+  }
+
+  function setActiveAnchorNav(hash) {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    const links = nav.querySelectorAll('[data-action="anchor-link"]');
+    links.forEach(a => {
+      const target = a.getAttribute('data-target');
+      if (target === hash) {
+        a.setAttribute('aria-current', 'true');
+        a.classList.add('is-active');
+      } else {
+        a.removeAttribute('aria-current');
+        a.classList.remove('is-active');
+      }
+    });
+  }
+
+  function renderTopCategories(container, categories) {
+    container.innerHTML = '';
+    container.setAttribute('role', 'list');
+    if (!Array.isArray(categories) || categories.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'chip chip--disabled';
+      li.textContent = 'Categories unavailable';
+      container.appendChild(li);
+      container.dataset.error = 'true';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    categories.forEach(cat => {
+      const li = document.createElement('li');
+      li.className = 'chip';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip__btn';
+      btn.textContent = cat && cat.name ? cat.name : String(cat.code || 'Category');
+      btn.setAttribute('data-action', 'click-category');
+      btn.setAttribute('data-category-code', String(cat.code));
+      btn.setAttribute('aria-label', 'Browse ' + (cat && cat.name ? cat.name : 'category'));
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    container.appendChild(frag);
+  }
+
+  function renderCartSummary(container, summary) {
+    const count = summary && typeof summary.item_count === 'number' ? summary.item_count : 0;
+    const subtotal = summary && typeof summary.subtotal === 'number' ? summary.subtotal : 0;
+    const shipping = summary && typeof summary.shipping_total === 'number' ? summary.shipping_total : 0;
+    const grand = summary && typeof summary.grand_total === 'number' ? summary.grand_total : 0;
+
+    const hasItems = count > 0;
+
+    container.innerHTML = `
+      <div class="cart-wrap ${hasItems ? 'has-items' : 'empty'}" data-state="${hasItems ? 'has-items' : 'empty'}">
+        <button type="button" class="cart-button" data-action="click-cart" aria-label="View cart" aria-haspopup="dialog" aria-expanded="false">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-count ${hasItems ? '' : 'is-hidden'}" data-field="item_count">${count}</span>
+        </button>
+        <div class="mini-cart" role="dialog" aria-label="Cart summary" hidden>
+          ${hasItems ? `
+            <div class="mini-cart__rows">
+              <div class="row"><span>Items</span><span>${count}</span></div>
+              <div class="row"><span>Subtotal</span><span>${formatCurrency(subtotal)}</span></div>
+              <div class="row"><span>Shipping</span><span>${formatCurrency(shipping)}</span></div>
+              <div class="row total"><span>Total</span><span>${formatCurrency(grand)}</span></div>
+            </div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">Go to cart</button>
+            </div>
+          ` : `
+            <div class="mini-cart__empty">Your cart is empty.</div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">View cart</button>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindCartSummaryInteractions(container) {
+    if (container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+
+    const openPanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      container.classList.add('open');
+    };
+
+    const closePanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      container.classList.remove('open');
+    };
+
+    let hoverTimer = null;
+
+    container.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('mouseleave', () => {
+      hoverTimer = setTimeout(closePanel, 120);
+    });
+
+    container.addEventListener('focusin', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('focusout', (e) => {
+      // If focus leaves the container, close after a tick
+      hoverTimer = setTimeout(() => {
+        if (!container.contains(document.activeElement)) closePanel();
+      }, 120);
+    });
+
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closePanel();
+      }
+    });
+
+    // Click to go to cart
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const actionEl = t.closest('[data-action="click-cart"]');
+      if (actionEl) {
+        window.location.href = 'cart.html';
+      }
+    });
+
+    // Refresh on visibility change
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        try {
+          const summary = WebsiteSDK.getCartSummary();
+          renderCartSummary(container, summary);
+          // keep container-level listeners; no rebinding necessary
+        } catch (err) {
+          // On error, keep existing UI and do nothing
+        }
+      }
+    });
+  }
+
+  function initSearch() {
+    const form = document.getElementById('globalSearchForm');
+    const input = document.getElementById('globalSearchInput');
+    if (!form || !input) return;
+
+    let currentValue = '';
+
+    input.addEventListener('input', () => {
+      currentValue = input.value || '';
+      form.dataset.hasValue = String(currentValue.trim().length > 0);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = (input.value || '').trim();
+      if (!value) {
+        input.focus();
+        return;
+      }
+      const url = 'category.html?q=' + encodeURIComponent(value) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCategories() {
+    const container = document.querySelector('[data-component="top-categories-menu"][data-populate="getTopCategories"]');
+    if (!container) return;
+    try {
+      const categories = WebsiteSDK.getTopCategories();
+      renderTopCategories(container, categories);
+    } catch (err) {
+      renderTopCategories(container, []);
+    }
+
+    // Delegate clicks
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const btn = t.closest('[data-action="click-category"]');
+      if (!btn) return;
+      const code = btn.getAttribute('data-category-code');
+      if (!code) return;
+      // Navigate with required params
+      const url = 'category.html?categoryId=' + encodeURIComponent(code) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCartSummary() {
+    const mount = document.getElementById('cartSummaryMount');
+    if (!mount) return;
+    try {
+      const summary = WebsiteSDK.getCartSummary();
+      renderCartSummary(mount, summary);
+    } catch (err) {
+      renderCartSummary(mount, { item_count: 0, subtotal: 0, shipping_total: 0, grand_total: 0 });
+    }
+    bindCartSummaryInteractions(mount);
+  }
+
+  function initFooterAnchorNav() {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    nav.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const link = t.closest('[data-action="anchor-link"]');
+      if (!link) return;
+      const target = link.getAttribute('data-target');
+      if (!target || !VALID_HASHES.has(target)) return;
+      e.preventDefault();
+      // Update the hash without triggering native jump; then smooth scroll
+      try {
+        history.pushState(null, '', target);
+      } catch (_) {
+        // Fallback
+        window.location.hash = target;
+      }
+      scrollToHashTarget(target, 'smooth');
+    });
+  }
+
+  function initHashRouter() {
+    // On load: if a valid hash exists, scroll/focus it
+    if (VALID_HASHES.has(window.location.hash)) {
+      // Use a timeout to ensure layout settled
+      setTimeout(() => scrollToHashTarget(window.location.hash, 'smooth'), 0);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (VALID_HASHES.has(hash)) {
+        scrollToHashTarget(hash, 'smooth');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize components
+    initSearch();
+    initCategories();
+    initCartSummary();
+    initFooterAnchorNav();
+    initHashRouter();
+  });
+})();
+</script>
+
+
+Requirements:
+1. Include complete framework CSS - no abbreviations or placeholder comments
+2. Style the content area and page-specific components
+3. Follow the design analysis color scheme and typography
+4. Implement the layout specifications (grid, spacing, etc.)
+5. Ensure responsive design with proper breakpoints
+6. Use CSS variables defined in framework CSS
+7. Add hover states and transitions for interactive elements
+8. Maintain visual consistency with the framework styles
+9. Focus on the unique elements of this page
+10. Use modern CSS features (flexbox, grid, custom properties)
+11. CRITICAL: Put this at the VERY TOP of css_content exactly:
+    [hidden] { display: none !important; visibility: hidden !important; }
+12. For any UI that toggles via [hidden] (e.g., #cart-loading, .cart-loading, #cart-toast), set display/visibility only on :not([hidden]) selectors.
+    **CRITICAL: NEVER use !important in :not([hidden]) rules** - this allows inline styles like style="display:none" to take precedence for initial hidden state.
+    Example:
+    #cart-loading:not([hidden]) { display: flex; }  /* NO !important */
+
+Return JSON format:
+{
+    "css_content": "Complete CSS including framework styles and new page-specific styles"
+}
+
+The css_content should include both the framework CSS and your additional styles for this specific page.
+
+================================================================================

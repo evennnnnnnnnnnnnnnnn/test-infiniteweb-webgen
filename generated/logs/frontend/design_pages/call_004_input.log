@@ -1,0 +1,16 @@
+[2026-03-28 15:00:39] LLM Call Input
+================================================================================
+Generate data for Layer 5/5.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+Category (storage_key: "categories", generation_type: "few")
+  Description: Top-level site categories aligned with header links and URL params.
+  Fields:
+    - code: enum ['books', 'children', 'science_fiction', 'mystery_thriller'] (primary_key)
+    - name: string (required) 
+    - parent_code: enum ['books', 'children', 'science_fiction', 'mystery_thriller']
+  Dependencies: references data from Category
+
+Return JSON with keys: categories
+================================================================================

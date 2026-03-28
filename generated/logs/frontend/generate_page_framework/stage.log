@@ -1,0 +1,768 @@
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 00:16:46.104676
+================================================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Start Time: 2026-03-28 00:16:46.104676
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 🏗️ Generating page framework with header/footer...
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 00:16:46.114183
+================================================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Start Time: 2026-03-28 00:16:46.114183
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 🏗️ Generating page framework for football-league-browsing/info-page...
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] No design image - generating framework from text description only
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] API Call: Generate Page Framework (Text)
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Additional Args: {
+  "with_image": false
+}
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Prompt:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] You are a senior web developer. Analyze the provided design image and generate a complete HTML framework with header and footer that matches the visual style, along with comprehensive CSS styling.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Website Type: football-league-browsing/info-page
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Header Navigation Links (must include these):
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Home",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "index.html",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Homepage"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Leagues",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "leagues.html",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Leagues information"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Teams",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "teams.html",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Teams information"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "News",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "news.html",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Latest news articles"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Matches",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "matches.html",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Upcoming matches and ticket booking"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Footer Links (must include these):
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "About Us",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "index.html#about",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "About the website"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Contact Us",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "index.html#contact",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Contact information"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Privacy Policy",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "index.html#privacy",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Privacy policy"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "text": "Terms of Service",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "url": "index.html#terms",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "description": "Terms of service"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Design Analysis Context:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Visual Style: Modern, sleek, and dynamic with a focus on high contrast and bold typography to enhance readability and user engagement.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Color Scheme: {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "primary": [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#0A192F",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#1E2D4C"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "secondary": [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#64FFDA",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#B4F8C8"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "accent": [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#FF6B6B"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "neutral": [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#F1F1F1",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#E0E0E0",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "#D1D1D1"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "semantic": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "success": "#34C759",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "error": "#FF3B30",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "warning": "#FFCC00",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "info": "#5856D6"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Typography: {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "font_families": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "heading": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "visual_style": "Bold and modern with a slightly condensed form to save space",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "recommended": "Poppins",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "fallback": "Arial, sans-serif"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "body": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "visual_style": "Clean and readable with a neutral tone",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "recommended": "Inter",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]       "fallback": "Helvetica, sans-serif"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "code": "Monospace font"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "font_sizes": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "h1": "36px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "h2": "28px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "h3": "22px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "body": "16px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "small": "14px"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "font_weights": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "light": "300",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "regular": "400",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "medium": "500",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "semibold": "600",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "bold": "700"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "line_heights": {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "tight": "1.2",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "normal": "1.5",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "relaxed": "1.75"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Spacing: {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "base_unit": "8px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "scale": [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "4px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "8px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "16px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "24px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "32px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "48px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "64px"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "component_padding": "16px",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   "section_margin": "32px"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] UI Patterns: [
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "pattern_type": "button",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "visual_description": "Rounded corners, gradient background, and shadow effect. Primary buttons have a solid color, while secondary buttons are outlined.",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "structural_pattern": "<button class='btn btn-primary'>Primary</button> <button class='btn btn-secondary'>Secondary</button>"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "pattern_type": "card",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "visual_description": "Rectangular shape with a slight shadow, rounded corners, and a hover effect that enlarges the card slightly. Contains a thumbnail image, title, and brief description.",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "structural_pattern": "<div class='card'><img src='image.jpg' alt='Card Image'><div class='card-content'><h3>Title</h3><p>Description</p></div></div>"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "pattern_type": "form",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "visual_description": "Clean and minimalistic with input fields having a subtle border and a focus state that changes the border color. Labels are placed above the input fields.",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "structural_pattern": "<form><label for='name'>Name:</label><input type='text' id='name' name='name'><button type='submit'>Submit</button></form>"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "pattern_type": "navigation",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "visual_description": "Horizontal bar with a dark background and light text. Links have a hover effect that changes the text color and adds a subtle underline.",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "structural_pattern": "<nav><ul><li><a href='#'>Home</a></li><li><a href='#'>Leagues</a></li><li><a href='#'>Teams</a></li><li><a href='#'>News</a></li></ul></nav>"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "pattern_type": "list",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "visual_description": "Simple and clean with items separated by a thin line. Each item has a consistent height and padding. Icons are used to denote different types of content.",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "structural_pattern": "<ul><li><span class='icon'></span><span class='text'>Item 1</span></li><li><span class='icon'></span><span class='text'>Item 2</span></li></ul>"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Requirements:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 1. ANALYZE THE DESIGN IMAGE to extract:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Visual style and aesthetics
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Color palette (exact colors from the image)
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Typography choices
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Layout patterns
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Spacing and sizing
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Header/footer design patterns
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 2. Create a complete HTML framework matching the design:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Do NOT include any page-specific content, this is a reusable framework for all pages in the website
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Only include header, footer, and (optional) global navigation sidebar if and only if it is a persistent site-wide element in the design.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Header that matches the design's header style
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Footer that matches the design's footer style
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Use the exact navigation links provided above
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Main content area with id="content"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Modern, semantic HTML5 structure
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 3. Header Requirements:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Match the header layout from the design
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Include all provided header_links
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - If Special Access Pages are provided, add a user avatar/icon in the top right corner with a dropdown menu containing links to those pages
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 4. Footer Requirements:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Match the footer layout from the design
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Include all provided footer_links
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 5. CSS Requirements:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Extract exact colors from the design image
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Match typography from the design
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Replicate spacing and sizing
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Create CSS variables for the design system
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - Ensure pixel-perfect alignment with design
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]    - If user avatar dropdown is added, include CSS for the dropdown menu (hidden by default, shown on hover/click)
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] Return JSON format:
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] {
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "framework_html": "Complete HTML with header/footer matching the design",
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework]     "framework_css": "CSS that replicates the design's visual style"
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] }
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] **CRITICAL**
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] - Language: Use English only, even though the design image may be in another language.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] - Do NOT include any button or interactive elements that do not have corresponding links provided in header_links, footer_links, or special_access_pages.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] - svg file is not allowed in the framework.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] IMPORTANT: The framework must visually match the provided design image while using the exact navigation links specified above.
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] 
+[2026-03-28 00:16:46] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     matches: 5 items
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     players: 5 items
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     seasons: 5 items
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Generating layer 2: LeagueTableEntry, Ticket...
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] API Call: Generate Data Layer 2
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Call ID: call_002
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Additional Args: {
+  "layer": 2,
+  "entities": [
+    "LeagueTableEntry",
+    "Ticket"
+  ]
+}
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Prompt:
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Generate data for Layer 3/3.
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Previously generated data is in the conversation above — reference those IDs.
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] LeagueTableEntry (storage_key: "league_table_entries", generation_type: "many")
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Description: Entries in the league table for a specific season
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Fields:
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - id: string (primary_key) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - season_id: string (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - team_id: string (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - position: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - played: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - won: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - drawn: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - lost: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - goals_for: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - goals_against: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - points: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - win_rate: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Dependencies: references data from Season, Team
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Ticket (storage_key: "tickets", generation_type: "many")
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Description: Tickets for football matches
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Fields:
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - id: string (primary_key) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - match_id: string (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - type: enum ['general_admission', 'vip', 'family_stand'] (required)
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - price: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - quantity_available: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]     - quantity_booked: number (required) 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework]   Dependencies: references data from Match
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] 
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] Return JSON with keys: league_table_entries, tickets
+[2026-03-28 00:18:48] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]     league_table_entries: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]     tickets: 15 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework] Step 4: Phase 2 - derived field backfill...
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   Backfill script executed successfully
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework] Generated data for 9 entity types
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - leagues: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - news_articles: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - teams: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - matches: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - players: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - seasons: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - league_table_entries: 5 items
+[2026-03-28 00:20:17] [INFO] [Generate Page Framework]   - tickets: 15 items
+[2026-03-28 00:21:42] [INFO] [Generate Page Framework] ✅ Success - API Response: Generate Page Framework (Vision)
+[2026-03-28 00:21:42] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 00:21:42] [INFO] [Generate Page Framework] Token Usage: {"total_tokens": 3614, "prompt_tokens": 1796, "completion_tokens": 1818}
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework] Response Content:
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework] {
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework]     "framework_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Football League Browsing</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n    <link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;500&display=swap\" rel=\"stylesheet\">\n</head>\n<body>\n    <header>\n        <nav class=\"navbar\">\n            <div class=\"container\">\n                <a href=\"index.html\" class=\"logo\">Football League</a>\n                <ul class=\"nav-links\">\n                    <li><a href=\"index.html\" title=\"Homepage\">Home</a></li>\n                    <li><a href=\"leagues.html\" title=\"Leagues information\">Leagues</a></li>\n                    <li><a href=\"teams.html\" title=\"Teams information\">Teams</a></li>\n                    <li><a href=\"news.html\" title=\"Latest news articles\">News</a></li>\n                    <li><a href=\"matches.html\" title=\"Upcoming matches and ticket booking\">Matches</a></li>\n                </ul>\n                <div class=\"user-avatar\">\n                    <img src=\"avatar.png\" alt=\"User Avatar\" class=\"avatar-img\">\n                    <div class=\"dropdown-menu\">\n                        <a href=\"#special-access-page-1\">Special Access Page 1</a>\n                        <a href=\"#special-access-page-2\">Special Access Page 2</a>\n                    </div>\n                </div>\n            </div>\n        </nav>\n    </header>\n    <main id=\"content\">\n        <!-- Main content goes here -->\n    </main>\n    <footer>\n        <div class=\"container\">\n            <ul class=\"footer-links\">\n                <li><a href=\"index.html#about\" title=\"About the website\">About Us</a></li>\n                <li><a href=\"index.html#contact\" title=\"Contact information\">Contact Us</a></li>\n                <li><a href=\"index.html#privacy\" title=\"Privacy policy\">Privacy Policy</a></li>\n                <li><a href=\"index.html#terms\" title=\"Terms of service\">Terms of Service</a></li>\n            </ul>\n        </div>\n    </footer>\n</body>\n</html>",
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework]     "framework_css": ":root {\n    --primary-color: #0A192F;\n    --primary-dark: #1E2D4C;\n    --secondary-color: #64FFDA;\n    --secondary-light: #B4F8C8;\n    --accent-color: #FF6B6B;\n    --neutral-color: #F1F1F1;\n    --neutral-light: #E0E0E0;\n    --neutral-dark: #D1D1D1;\n    --success-color: #34C759;\n    --error-color: #FF3B30;\n    --warning-color: #FFCC00;\n    --info-color: #5856D6;\n\n    --font-family-heading: 'Poppins', Arial, sans-serif;\n    --font-family-body: 'Inter', Helvetica, sans-serif;\n    --font-size-h1: 36px;\n    --font-size-h2: 28px;\n    --font-size-h3: 22px;\n    --font-size-body: 16px;\n    --font-size-small: 14px;\n    --font-weight-light: 300;\n    --font-weight-regular: 400;\n    --font-weight-medium: 500;\n    --font-weight-semibold: 600;\n    --font-weight-bold: 700;\n    --line-height-tight: 1.2;\n    --line-height-normal: 1.5;\n    --line-height-relaxed: 1.75;\n\n    --base-unit: 8px;\n    --spacing-1: 4px;\n    --spacing-2: 8px;\n    --spacing-3: 16px;\n    --spacing-4: 24px;\n    --spacing-5: 32px;\n    --spacing-6: 48px;\n    --spacing-7: 64px;\n    --component-padding: 16px;\n    --section-margin: 32px;\n}\n\nbody {\n    margin: 0;\n    padding: 0;\n    font-family: var(--font-family-body);\n    font-size: var(--font-size-body);\n    line-height: var(--line-height-normal);\n    color: var(--neutral-dark);\n    background-color: var(--neutral-color);\n}\n\n.container {\n    width: 90%;\n    max-width: 1200px;\n    margin: 0 auto;\n    padding: var(--component-padding);\n}\n\nheader {\n    background-color: var(--primary-color);\n    color: var(--neutral-color);\n    padding: var(--spacing-4) 0;\n}\n\n.navbar {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n}\n\n.logo {\n    font-family: var(--font-family-heading);\n    font-size: var(--font-size-h2);\n    font-weight: var(--font-weight-bold);\n    color: var(--neutral-color);\n    text-decoration: none;\n}\n\n.nav-links {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n    display: flex;\n}\n\n.nav-links li {\n    margin-left: var(--spacing-3);\n}\n\n.nav-links a {\n    text-decoration: none;\n    color: var(--neutral-color);\n    transition: color 0.3s ease;\n}\n\n.nav-links a:hover {\n    color: var(--secondary-color);\n    border-bottom: 2px solid var(--secondary-color);\n}\n\n.user-avatar {\n    position: relative;\n}\n\n.avatar-img {\n    width: 40px;\n    height: 40px;\n    border-radius: 50%;\n    cursor: pointer;\n}\n\n.dropdown-menu {\n    position: absolute;\n    top: 100%;\n    right: 0;\n    background-color: var(--primary-color);\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);\n    display: none;\n    z-index: 100;\n}\n\n.dropdown-menu a {\n    display: block;\n    padding: var(--spacing-2) var(--spacing-3);\n    text-decoration: none;\n    color: var(--neutral-color);\n    transition: background-color 0.3s ease;\n}\n\n.dropdown-menu a:hover {\n    background-color: var(--primary-dark);\n}\n\n.user-avatar:hover .dropdown-menu {\n    display: block;\n}\n\nmain {\n    padding: var(--section-margin);\n}\n\nfooter {\n    background-color: var(--primary-color);\n    color: var(--neutral-color);\n    padding: var(--spacing-4) 0;\n    text-align: center;\n}\n\n.footer-links {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n}\n\n.footer-links li {\n    display: inline-block;\n    margin-right: var(--spacing-3);\n}\n\n.footer-links a {\n    text-decoration: none;\n    color: var(--neutral-color);\n    transition: color 0.3s ease;\n}\n\n.footer-links a:hover {\n    color: var(--secondary-color);\n}"
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework] }
+[2026-03-28 00:21:42] [DEBUG] [Generate Page Framework] ----------------------------------------
+
+Completed: 2026-03-28 00:21:42.222007
+Duration: 296.11 seconds
+[2026-03-28 00:21:42] [INFO] [Generate Page Framework] ✅ Successfully generated page framework
+
+Completed: 2026-03-28 00:21:42.226008
+Duration: 296.12 seconds
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 00:56:23.234528
+================================================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Start Time: 2026-03-28 00:56:23.234528
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 🏗️ Generating page framework with header/footer...
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 00:56:23.243527
+================================================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Start Time: 2026-03-28 00:56:23.243527
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 🏗️ Generating page framework for football-league-browsing/info-page...
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] No design image - generating framework from text description only
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] API Call: Generate Page Framework (Text)
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Additional Args: {
+  "with_image": false
+}
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Prompt:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] You are a senior web developer. Analyze the provided design image and generate a complete HTML framework with header and footer that matches the visual style, along with comprehensive CSS styling.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Website Type: football-league-browsing/info-page
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Header Navigation Links (must include these):
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Home",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "index.html",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Homepage"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Teams",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "teams.html",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Teams section"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Leagues",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "leagues.html",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Leagues section"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Statistics",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "statistics.html",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Statistics section"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Fixtures",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "fixtures.html",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Fixtures section"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Footer Links (must include these):
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "About",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "index.html#about",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "About the website"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Contact",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "index.html#contact",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Contact information"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Privacy Policy",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "index.html#privacy",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Privacy policy"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "text": "Terms of Service",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "url": "index.html#terms",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "description": "Terms of service"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Design Analysis Context:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Visual Style: Modern, sleek, and dynamic with a focus on readability and user engagement. The design emphasizes clean lines, vibrant colors, and interactive elements to enhance the user experience.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Color Scheme: {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "primary": [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#0057B8",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#00AEEF"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "Secondary": [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#FDB813",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#FFD700"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "accent": [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#E74C3C"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "neutral": [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#343A40",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#6C757D",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "#FFFFFF"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "semantic": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "success": "#28A745",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "error": "#DC3545",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "warning": "#FFC107",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "info": "#17A2B8"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Typography: {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "font_families": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "heading": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "visual_style": "Bold and modern, with a slight italic for emphasis",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "recommended": "Poppins",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "fallback": "Arial, sans-serif"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "body": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "visual_style": "Clean and readable, with good line spacing",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "recommended": "Roboto",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]       "fallback": "Helvetica, sans-serif"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "code": "Monospace font"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "font_sizes": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "h1": "32px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "h2": "28px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "h3": "24px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "body": "16px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "small": "14px"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "font_weights": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "light": "300",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "regular": "400",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "medium": "500",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "semibold": "600",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "bold": "700"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "line_heights": {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "tight": "1.2",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "normal": "1.5",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "relaxed": "1.75"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Spacing: {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "base_unit": "8px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "scale": [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "4px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "8px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "16px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "24px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "32px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "48px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "64px"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   ],
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "component_padding": "16px",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   "section_margin": "32px"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] UI Patterns: [
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "pattern_type": "button",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "visual_description": "Rounded corners, gradient background, and shadow for depth. Primary buttons have a bold color, while secondary buttons are outlined.",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "structural_pattern": "<button class='btn btn-primary'>Primary</button> <button class='btn btn-secondary'>Secondary</button>"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "pattern_type": "card",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "visual_description": "Clean, bordered cards with a subtle drop shadow. Cards can be used for match results, player profiles, and league tables. Hover effects include a slight scale increase and a color overlay.",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "structural_pattern": "<div class='card'><div class='card-header'>Header</div><div class='card-body'>Content</div></div>"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "pattern_type": "form",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "visual_description": "Minimalist form elements with clear labels and placeholders. Input fields have a border that changes color on focus. Submit buttons follow the button pattern.",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "structural_pattern": "<form><label for='name'>Name:</label><input type='text' id='name'><button type='submit'>Submit</button></form>"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "pattern_type": "navigation",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "visual_description": "Sticky navigation bar with a dark background and light text. Links have hover effects and active state indicators. Mobile version uses a hamburger menu.",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "structural_pattern": "<nav class='navbar'><a href='#'>Home</a><a href='#'>Leagues</a><a href='#'>Players</a><a href='#'>Contact</a></nav>"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   },
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "pattern_type": "list",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "visual_description": "List items with icons for quick identification. Each item has a hover effect that highlights the background. Lists are used for match schedules and player stats.",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "structural_pattern": "<ul><li><span class='icon'></span>Item 1</li><li><span class='icon'></span>Item 2</li></ul>"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]   }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ]
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Requirements:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 1. ANALYZE THE DESIGN IMAGE to extract:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Visual style and aesthetics
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Color palette (exact colors from the image)
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Typography choices
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Layout patterns
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Spacing and sizing
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Header/footer design patterns
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 2. Create a complete HTML framework matching the design:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Do NOT include any page-specific content, this is a reusable framework for all pages in the website
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Only include header, footer, and (optional) global navigation sidebar if and only if it is a persistent site-wide element in the design.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Header that matches the design's header style
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Footer that matches the design's footer style
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Use the exact navigation links provided above
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Main content area with id="content"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Modern, semantic HTML5 structure
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 3. Header Requirements:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Match the header layout from the design
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Include all provided header_links
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - If Special Access Pages are provided, add a user avatar/icon in the top right corner with a dropdown menu containing links to those pages
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 4. Footer Requirements:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Match the footer layout from the design
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Include all provided footer_links
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 5. CSS Requirements:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Extract exact colors from the design image
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Match typography from the design
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Replicate spacing and sizing
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Create CSS variables for the design system
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - Ensure pixel-perfect alignment with design
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]    - If user avatar dropdown is added, include CSS for the dropdown menu (hidden by default, shown on hover/click)
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] Return JSON format:
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] {
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "framework_html": "Complete HTML with header/footer matching the design",
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework]     "framework_css": "CSS that replicates the design's visual style"
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] }
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] **CRITICAL**
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] - Language: Use English only, even though the design image may be in another language.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] - Do NOT include any button or interactive elements that do not have corresponding links provided in header_links, footer_links, or special_access_pages.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] - svg file is not allowed in the framework.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] IMPORTANT: The framework must visually match the provided design image while using the exact navigation links specified above.
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] 
+[2026-03-28 00:56:23] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:58:01] [INFO] [Generate Page Framework] ✅ Success - API Response: Generate Page Framework (Vision)
+[2026-03-28 00:58:01] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 00:58:01] [INFO] [Generate Page Framework] Token Usage: {"total_tokens": 3480, "prompt_tokens": 1757, "completion_tokens": 1723}
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework] Response Content:
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework] {
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework]     "framework_html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Football League Browsing</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n    <header>\n        <nav class=\"navbar\">\n            <div class=\"container\">\n                <a href=\"index.html\" class=\"logo\">Football League</a>\n                <ul class=\"nav-links\">\n                    <li><a href=\"index.html\" title=\"Homepage\">Home</a></li>\n                    <li><a href=\"teams.html\" title=\"Teams section\">Teams</a></li>\n                    <li><a href=\"leagues.html\" title=\"Leagues section\">Leagues</a></li>\n                    <li><a href=\"statistics.html\" title=\"Statistics section\">Statistics</a></li>\n                    <li><a href=\"fixtures.html\" title=\"Fixtures section\">Fixtures</a></li>\n                </ul>\n                <div class=\"user-menu\">\n                    <img src=\"user-avatar.png\" alt=\"User Avatar\" class=\"user-avatar\">\n                    <ul class=\"dropdown-menu\">\n                        <li><a href=\"#special-access-1\">Special Access 1</a></li>\n                        <li><a href=\"#special-access-2\">Special Access 2</a></li>\n                    </ul>\n                </div>\n            </div>\n        </nav>\n    </header>\n\n    <main id=\"content\">\n        <!-- Page-specific content goes here -->\n    </main>\n\n    <footer>\n        <div class=\"container\">\n            <ul class=\"footer-links\">\n                <li><a href=\"index.html#about\" title=\"About the website\">About</a></li>\n                <li><a href=\"index.html#contact\" title=\"Contact information\">Contact</a></li>\n                <li><a href=\"index.html#privacy\" title=\"Privacy policy\">Privacy Policy</a></li>\n                <li><a href=\"index.html#terms\" title=\"Terms of service\">Terms of Service</a></li>\n            </ul>\n        </div>\n    </footer>\n</body>\n</html>",
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework]     "framework_css": ":root {\n    --primary-color: #0057B8;\n    --secondary-color: #00AEEF;\n    --accent-color: #E74C3C;\n    --neutral-dark: #343A40;\n    --neutral-medium: #6C757D;\n    --neutral-light: #FFFFFF;\n    --success-color: #28A745;\n    --error-color: #DC3545;\n    --warning-color: #FFC107;\n    --info-color: #17A2B8;\n    --base-unit: 8px;\n    --font-family-heading: 'Poppins', Arial, sans-serif;\n    --font-family-body: 'Roboto', Helvetica, sans-serif;\n    --font-size-h1: 32px;\n    --font-size-h2: 28px;\n    --font-size-h3: 24px;\n    --font-size-body: 16px;\n    --font-size-small: 14px;\n    --font-weight-light: 300;\n    --font-weight-regular: 400;\n    --font-weight-medium: 500;\n    --font-weight-semibold: 600;\n    --font-weight-bold: 700;\n    --line-height-tight: 1.2;\n    --line-height-normal: 1.5;\n    --line-height-relaxed: 1.75;\n}\n\n* {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n}\n\nbody {\n    font-family: var(--font-family-body);\n    color: var(--neutral-medium);\n    background-color: var(--neutral-light);\n}\n\n.container {\n    max-width: 1200px;\n    margin: 0 auto;\n    padding: 0 var(--base-unit);\n}\n\nheader {\n    background-color: var(--neutral-dark);\n    color: var(--neutral-light);\n    position: sticky;\n    top: 0;\n    z-index: 1000;\n}\n\n.navbar {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding: var(--base-unit) 0;\n}\n\n.logo {\n    font-size: var(--font-size-h2);\n    font-weight: var(--font-weight-bold);\n    color: var(--neutral-light);\n    text-decoration: none;\n}\n\n.nav-links {\n    list-style: none;\n    display: flex;\n    gap: var(--base-unit);\n}\n\n.nav-links li a {\n    color: var(--neutral-light);\n    text-decoration: none;\n    font-size: var(--font-size-body);\n    font-weight: var(--font-weight-medium);\n    transition: color 0.3s ease;\n}\n\n.nav-links li a:hover {\n    color: var(--secondary-color);\n}\n\n.user-menu {\n    position: relative;\n}\n\n.user-avatar {\n    width: 40px;\n    height: 40px;\n    border-radius: 50%;\n    cursor: pointer;\n}\n\n.dropdown-menu {\n    position: absolute;\n    top: 100%;\n    right: 0;\n    background-color: var(--neutral-dark);\n    list-style: none;\n    padding: var(--base-unit);\n    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n    display: none;\n}\n\n.user-menu:hover .dropdown-menu {\n    display: block;\n}\n\n.dropdown-menu li a {\n    color: var(--neutral-light);\n    text-decoration: none;\n    display: block;\n    padding: var(--base-unit);\n    transition: background-color 0.3s ease;\n}\n\n.dropdown-menu li a:hover {\n    background-color: var(--secondary-color);\n}\n\nmain {\n    padding: var(--section-margin);\n}\n\nfooter {\n    background-color: var(--neutral-dark);\n    color: var(--neutral-light);\n    padding: var(--base-unit) 0;\n}\n\n.footer-links {\n    list-style: none;\n    display: flex;\n    gap: var(--base-unit);\n    justify-content: center;\n}\n\n.footer-links li a {\n    color: var(--neutral-light);\n    text-decoration: none;\n    font-size: var(--font-size-body);\n    font-weight: var(--font-weight-medium);\n    transition: color 0.3s ease;\n}\n\n.footer-links li a:hover {\n    color: var(--secondary-color);\n}\n\n@media (max-width: 768px) {\n    .nav-links {\n        display: none;\n    }\n\n    .user-menu {\n        display: none;\n    }\n\n    .navbar {\n        flex-direction: column;\n        align-items: flex-start;\n    }\n\n    .dropdown-menu {\n        position: static;\n        display: block;\n        margin-top: var(--base-unit);\n    }\n}\n"
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework] }
+[2026-03-28 00:58:01] [DEBUG] [Generate Page Framework] ----------------------------------------
+[2026-03-28 00:58:01] [INFO] [Generate Page Framework] ✅ Successfully generated page framework
+
+Completed: 2026-03-28 00:58:01.487488
+Duration: 98.24 seconds
+[2026-03-28 00:58:01] [INFO] [Generate Page Framework] ✅ Successfully generated page framework
+
+Completed: 2026-03-28 00:58:01.490492
+Duration: 98.26 seconds
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 14:08:32.954852
+================================================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] Start Time: 2026-03-28 14:08:32.954852
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] 🏗️ Generating page framework with header/footer...
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 14:08:32.963670
+================================================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] Start Time: 2026-03-28 14:08:32.963670
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 14:08:32] [INFO] [Generate Page Framework] 🏗️ Generating page framework for online_bookstore_website...
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] Design image path is required for framework generation
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] Exception in TDD Generation: Design image path is required for framework generation
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] Stack Trace:
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] Traceback (most recent call last):
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 804, in generate
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     backend_result, frontend_result = asyncio.run(run_parallel_pipelines())
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\.conda\envs\infiniteweb\lib\asyncio\runners.py", line 44, in run
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     return loop.run_until_complete(main)
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\.conda\envs\infiniteweb\lib\asyncio\base_events.py", line 649, in run_until_complete
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     return future.result()
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 801, in run_parallel_pipelines
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     backend_result, frontend_result = await asyncio.gather(backend_task, frontend_task)
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 473, in _run_frontend_pipeline
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     page_framework = await self.framework_generator.generate_framework(
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_page_framework_generator.py", line 69, in generate_framework
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework]     raise ValueError(error_msg)
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] ValueError: Design image path is required for framework generation
+[2026-03-28 14:08:32] [ERROR] [Generate Page Framework] 
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 15:06:17.957195
+================================================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Start Time: 2026-03-28 15:06:17.957195
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 🏗️ Generating page framework with header/footer...
+Stage: Generate Page Framework
+Category: frontend
+Started: 2026-03-28 15:06:17.962199
+================================================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Stage Started: Generate Page Framework (frontend)
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Start Time: 2026-03-28 15:06:17.962199
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 🏗️ Generating page framework for online_bookstore_website...
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 📝 No design image — generating framework from text prompt only
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ============================================================
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] API Call: Generate Page Framework (Text)
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Prompt:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] You are a senior web developer. Analyze the provided design image and generate a complete HTML framework with header and footer that matches the visual style, along with comprehensive CSS styling.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Website Type: online_bookstore_website
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Header Navigation Links (must include these):
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] [
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Home",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Homepage"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Books",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "category.html?categoryId=books",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "All books"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Children's Books",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "category.html?categoryId=children",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Children's books category"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Science Fiction",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "category.html?categoryId=science_fiction",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Science fiction category"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Mystery & Thriller",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "category.html?categoryId=mystery_thriller",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Mystery and thriller category"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Cart",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "cart.html",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "View cart"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   }
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ]
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Footer Links (must include these):
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] [
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "About",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html#about",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "About the bookstore"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Shipping & Returns",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html#shipping_returns",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Shipping speeds, free shipping, and return policy"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Help / Contact",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html#help",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Customer support and contact info"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Privacy Policy",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html#privacy_policy",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Data and privacy practices"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   },
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "text": "Terms of Service",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "url": "index.html#terms",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "description": "Website terms and conditions"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]   }
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ]
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Design Analysis Context:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Requirements:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 1. ANALYZE THE DESIGN IMAGE to extract:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Visual style and aesthetics
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Color palette (exact colors from the image)
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Typography choices
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Layout patterns
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Spacing and sizing
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Header/footer design patterns
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 2. Create a complete HTML framework matching the design:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Do NOT include any page-specific content, this is a reusable framework for all pages in the website
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Only include header, footer, and (optional) global navigation sidebar if and only if it is a persistent site-wide element in the design.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Header that matches the design's header style
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Footer that matches the design's footer style
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Use the exact navigation links provided above
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Main content area with id="content"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Modern, semantic HTML5 structure
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 3. Header Requirements:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Match the header layout from the design
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Include all provided header_links
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - If Special Access Pages are provided, add a user avatar/icon in the top right corner with a dropdown menu containing links to those pages
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 4. Footer Requirements:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Match the footer layout from the design
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Include all provided footer_links
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Maintain the design's visual style
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 5. CSS Requirements:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Extract exact colors from the design image
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Match typography from the design
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Replicate spacing and sizing
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Create CSS variables for the design system
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - Ensure pixel-perfect alignment with design
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]    - If user avatar dropdown is added, include CSS for the dropdown menu (hidden by default, shown on hover/click)
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] Return JSON format:
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] {
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "framework_html": "Complete HTML with header/footer matching the design",
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework]     "framework_css": "CSS that replicates the design's visual style"
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] }
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] **CRITICAL**
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] - Language: Use English only, even though the design image may be in another language.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] - Do NOT include any button or interactive elements that do not have corresponding links provided in header_links, footer_links, or special_access_pages.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] - svg file is not allowed in the framework.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] IMPORTANT: The framework must visually match the provided design image while using the exact navigation links specified above.
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] 
+[2026-03-28 15:06:17] [INFO] [Generate Page Framework] ----------------------------------------
+[2026-03-28 15:06:26] [INFO] [Generate Page Framework] ✅ Success - API Response: Generate Page Framework
+[2026-03-28 15:06:26] [INFO] [Generate Page Framework] Call ID: call_001
+[2026-03-28 15:06:26] [INFO] [Generate Page Framework] Token Usage: {"total_tokens": 1214, "prompt_tokens": 894, "completion_tokens": 320}
+[2026-03-28 15:06:26] [DEBUG] [Generate Page Framework] Response Content:
+[2026-03-28 15:06:26] [DEBUG] [Generate Page Framework] ----------------------------------------
+[2026-03-28 15:06:26] [DEBUG] [Generate Page Framework] {"error": "design_image_missing", "message": "Please upload or attach the design image (screenshot or mockup) so I can extract the exact colors, typography, spacing, and layout. Also let me know if the design includes a persistent global sidebar or any special access pages (e.g., Account, Admin) that should appear in a user avatar dropdown. If a logo image is part of the header, please provide it as well or confirm if a text-based logo should be used."}
+[2026-03-28 15:06:26] [DEBUG] [Generate Page Framework] ----------------------------------------
+[2026-03-28 15:06:26] [INFO] [Generate Page Framework] ✅ Successfully generated page framework
+
+Completed: 2026-03-28 15:06:26.113824
+Duration: 8.15 seconds
+[2026-03-28 15:06:26] [INFO] [Generate Page Framework] ✅ Successfully generated page framework
+
+Completed: 2026-03-28 15:06:26.117021
+Duration: 8.16 seconds

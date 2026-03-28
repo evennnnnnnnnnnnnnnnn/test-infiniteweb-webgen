@@ -1,0 +1,80 @@
+[2026-03-28 15:06:17] LLM Call Output
+================================================================================
+{
+  "interpreted_layout_strategy": {
+    "content_arrangement": "Use a clear, top-down hierarchy: global header at the very top, the checkout stepper just below as the contextual anchor, then a two-column main area where the active step content sits on the left and the live order summary sits on the right. On small screens, collapse to a single column with the summary placed after the main content and a compact sticky subtotal bar for quick reference.",
+    "space_allocation": "Center a 12-column content container with a max width around 1200–1280px. On desktop: left column spans 8/12 (approx. 66%) for active step forms and selectors; right column spans 4/12 (approx. 34%) for the order summary. On tablet: left 7/12, right 5/12. On mobile: single column at 100% width with generous edge padding to maintain readability.",
+    "content_density": "Spacious macro-spacing between major blocks (header, stepper, panels) to reduce friction, with moderately dense micro-spacing inside forms for efficient data entry. Panels use card-like containers with ample internal padding and clear section dividers, keeping the interface modern and uncluttered.",
+    "visual_flow": "Left-to-right, top-to-bottom flow: header establishes context, stepper communicates position, the eye moves to the primary left column for action, while peripheral attention can check the right column summary. Progression flows sequentially through steps. Sticky behaviors (stepper and order summary) maintain orientation and key totals during scroll."
+  },
+  "overall_layout_description": "The checkout page presents a clean, modern flow. A slim, full-width header with categories anchors the top, with the cart summary aligned to the right. Directly beneath, a centered, full-width stepper visually maps progress across the checkout stages. The main content area is a balanced two-column grid: on the left, large card-like panels present the active step (guest start, shipping info, shipping method, or payment) with generous padding and clear groupings; on the right, a compact yet prominent order summary card remains in view as you scroll, updating instantly with shipping and totals. On smaller screens, the layout collapses into a single, vertically stacked column with comfortable spacing, placing the stepper above the active panel and the summary below it, with a small sticky subtotal bar for quick reference. Occasional toasts slide in at the top-right to notify errors without disrupting the flow.",
+  "component_layouts": [
+    {
+      "id": "header-top-categories",
+      "layout_narrative": "Placed at the very top, spanning the full viewport width across all 12 columns. Content is centered within the max-width container, with category links laid out horizontally. Height is compact (about 56–64px) to maintain a modern, unobtrusive header. On mobile, categories condense with horizontal scroll if needed. A subtle bottom divider or shadow separates the header from the stepper below.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Fixed at the top only if the site’s global header is fixed; otherwise static. Always full-width."
+    },
+    {
+      "id": "header-cart-summary",
+      "layout_narrative": "Lives in the right side of the top header row, aligned to the right edge of the 12-column container. Occupies minimal width (roughly 2–3 columns worth of space visually) with an icon and count; remains vertically centered within the header height. On mobile, it sits to the far right of the header bar for quick access.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static within the header; may open an overlay/dropdown when interacted with, but does not affect page layout."
+    },
+    {
+      "id": "checkout-state-guard",
+      "layout_narrative": "Non-visual component. Sits logically above the stepper and main content to control routing and step access. Occupies no space and does not render UI.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "No spatial presence; purely functional."
+    },
+    {
+      "id": "checkout-stepper",
+      "layout_narrative": "Positioned directly beneath the header, centered within the 12-column container. Spans the content width (approximately 10–12 columns depending on breakpoint) with evenly distributed steps. Vertical spacing: generous top margin from the header (24–32px) and bottom margin (24px) before the main content. On mobile, steps compress to icons/short labels and may horizontally scroll with clear current-step emphasis.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky within the main content region: remains pinned near the top of the viewport once scrolled into place (offset below the header by ~8–16px) to preserve orientation."
+    },
+    {
+      "id": "guest-start-panel",
+      "layout_narrative": "Appears as the first active panel in the left column. On desktop, it occupies 8/12 columns (left side), rendered as a card with ample padding and a vertical stack of actions (continue as guest, optional sign-in). It sits 24px below the stepper. On tablet, it spans 7/12; on mobile, it spans 100% width and stacks directly under the stepper with generous side padding. A subtle shadow and rounded corners separate it from the background.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the left column; replaced by subsequent step panels as the user progresses."
+    },
+    {
+      "id": "shipping-info-form",
+      "layout_narrative": "Occupies the left column (8/12 desktop, 7/12 tablet, 100% mobile) as a primary form card with clear section headings (Contact, Shipping Address). Internally, form fields align to an internal two-column micro-grid on desktop (e.g., first/last name side by side) and stack on mobile. Positioned 24px below the stepper (or below any summary strip if present). A prominent continue button anchors at the bottom of the card with extra vertical spacing to signal the next action.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the left column; height grows with content; scrolls normally beneath the sticky stepper."
+    },
+    {
+      "id": "shipping-address-summary",
+      "layout_narrative": "A compact, single-row summary card that appears in the left column once the shipping address is captured. It spans the full width of the left column and sits immediately below the stepper and above the next active panel. Height is modest (roughly 72–96px) with the address on the left and an Edit action aligned to the right. On mobile, the Edit action sits on a second line or as a right-aligned link below the address.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static, inline summary; collapses or hides when the shipping step is active and expands when it’s completed."
+    },
+    {
+      "id": "shipping-method-selector",
+      "layout_narrative": "Displayed in the left column beneath the shipping address summary. It uses a vertical list of card-like radio options with carriers, delivery estimates, and prices aligned to the right. Spans 8/12 columns on desktop (7/12 tablet, 100% mobile). Each option has balanced vertical padding for easy tap targets. Adequate separation (16–20px) between options ensures clarity while maintaining a tidy, modern look.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the left column; list height can grow; scrolls beneath the sticky stepper."
+    },
+    {
+      "id": "order-summary",
+      "layout_narrative": "Anchored in the right column: 4/12 columns on desktop, 5/12 on tablet, and below the main content on mobile. Rendered as a concise card with a clear hierarchy: items subtotal, shipping (updates live), taxes, and order total emphasized. On desktop/tablet, it begins aligned with the top of the left column’s active panel and remains visible as the user scrolls, with a small gap (24px) from the stepper above. On mobile, it sits after the active panel with an additional compact sticky subtotal bar appearing at the bottom of the viewport for quick totals glance.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Sticky on desktop/tablet within the right column (sticks ~24px below the stepper or header). On mobile, non-sticky for the full card, but a minimal sticky subtotal bar can stay fixed at the bottom."
+    },
+    {
+      "id": "payment-step-panel",
+      "layout_narrative": "Appears in the left column as the final primary card when the user reaches payment. Same width as other left-column panels (8/12 desktop, 7/12 tablet, full-width mobile). Internally, it provides a clean container for payment methods and inputs (e.g., card entry or redirect buttons), with a strong visual emphasis on the final total in coordination with the order summary. Generous bottom spacing separates it from any footer content.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the left column; height grows with payment method content; scrolls under the sticky stepper."
+    },
+    {
+      "id": "global-error-toast",
+      "layout_narrative": "Overlays above page content at the top-right corner of the viewport, offset by roughly 24px from the top and right edges. Max width around 320–360px. Multiple toasts stack downward with small gaps. They briefly occupy attention without shifting the underlying layout or masking the stepper.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Fixed position overlay; auto-dismiss or dismissible by user; does not affect document flow."
+    }
+  ]
+}
+================================================================================

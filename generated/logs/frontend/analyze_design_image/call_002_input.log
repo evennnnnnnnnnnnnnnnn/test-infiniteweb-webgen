@@ -1,0 +1,21 @@
+[2026-03-28 00:53:30] LLM Call Input
+================================================================================
+Generate data for Layer 2/4.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+Team (storage_key: "teams", generation_type: "many")
+  Description: Football team with basic information and recent matches
+  Fields:
+    - id: string (primary_key) 
+    - name: string (required) 
+    - logo: string 
+    - stadium: string 
+    - founded: number 
+    - website: string 
+  Dependencies: references data from Match
+  NOTE: The following fields are DERIVED and should NOT be generated (they will be computed later):
+    - recent_matches
+
+Return JSON with keys: teams
+================================================================================

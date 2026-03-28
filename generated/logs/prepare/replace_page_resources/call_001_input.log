@@ -1,0 +1,442 @@
+[2026-03-28 15:17:45] LLM Call Input
+================================================================================
+Analyze this HTML page (index.html) and identify ONLY STATIC resources that need replacement.
+
+RESOURCE TYPES TO IDENTIFY:
+1. IMAGES: static image link, like "https://placeholder.com/1200x400"
+2. AUDIO: static audio link, like "audio/background.mp3"
+3. VIDEO: static video link in <video> tags, <source> tags with video types (mp4, webm) - use type "video"
+4. IFRAME_VIDEO: static video link in <iframe> tags with YouTube/Vimeo URLs - use type "iframe_video"
+5. FILES: static file links (only with type of pdf, doc, xls) - use type "file"
+
+**CRITICAL**:
+1. Identify ONLY STATIC resources links that can be replaced with real content.
+2. File Type should Exclude business_logic.js , css files, font links(e.g., "https://fonts.gstatic.com"), html files, svg files .
+
+EXCLUDE these resources:
+- Resources with dynamic data binding (${...}, template syntax)
+- Resources inside loops or data templates
+- Resources with empty src/href (will be filled by JS)
+- Resources referencing variables or properties
+
+For each static resource:
+1. Identify the type (image/audio/video/iframe_video/file)
+2. Extract the complete URL (src, href, etc.)
+3. Generate a descriptive search query based on context
+4. For images: include width/height if available
+5. IMPORTANT: Distinguish between:
+   - "video": <video> tags needing direct MP4 links (stock footage, backgrounds)
+   - "iframe_video": <iframe> tags needing YouTube embeds (tutorials, demonstrations)
+
+IMAGE SIZE CATEGORY (for images only):
+For each image, determine its size_category:
+- "large": ONLY full-width background images, hero banners that span the entire viewport width, or page-level decorative backgrounds
+- "small": ALL other images - product images, thumbnails, avatars, icons, logos, cover images, card images, list images, profile pictures, etc.
+
+Return JSON format:
+{
+    "resources": [
+        {"src": "https://placeholder.com/1920x800", "type": "image", "description": "hero background cityscape", "width": 1920, "height": 800, "size_category": "large"},
+        {"src": "https://placeholder.com/400x300", "type": "image", "description": "product card image laptop", "width": 400, "height": 300, "size_category": "small"},
+        {"src": "audio/background.mp3", "type": "audio", "description": "ambient background music relaxing"},
+        {"src": "videos/background.mp4", "type": "video", "description": "nature landscape background video"},
+        {"src": "https://www.youtube.com/embed/dQw4w9WgXcQ", "type": "iframe_video", "description": "tutorial product demonstration"},
+        {"src": "docs/guide.pdf", "type": "file", "description": "user guide manual pdf"}
+    ]
+}
+
+HTML to analyze:
+<link rel="stylesheet" href="index.css">
+<script src="business_logic.js"></script>
+
+<section id="search-header" class="search-header container sticky" aria-label="Global search and cart">
+  <div class="search-header__inner">
+    <form id="globalSearchForm" class="global-search" role="search" data-component="header-search-form">
+      <label for="globalSearchInput" class="visually-hidden">Search for books</label>
+      <input id="globalSearchInput" name="q" type="search" inputmode="search" autocomplete="off" placeholder="Search books, authors, or ISBN" aria-label="Search books, authors, or ISBN" data-action="search-input" />
+      <button type="submit" class="btn btn-primary" data-action="search-submit" aria-label="Search">Search</button>
+    </form>
+
+    <div id="cartSummaryMount" class="header-cart" data-component="header-cart-summary" data-populate="getCartSummary" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav id="categoriesStripe" class="categories-stripe sticky" aria-label="Top categories">
+  <ul id="topCategories" class="chip-row" data-component="top-categories-menu" data-populate="getTopCategories" aria-live="polite"></ul>
+</nav>
+
+<section class="hero container">
+  <div class="hero__media">
+    <img src="https://picsum.photos/1200/420" alt="Stack of colorful books on a shelf" loading="lazy" />
+  </div>
+  <div class="hero__content">
+    <h1>Read more. Discover more.</h1>
+    <p>Find your next favorite book across fiction, kids, sci‑fi, and more. Free shipping offers and great deals await.</p>
+  </div>
+</section>
+
+<div data-component="hash-anchor-handler" aria-hidden="true"></div>
+
+<section id="about" class="info-section container narrow" tabindex="-1" aria-labelledby="about_heading">
+  <h2 id="about_heading">About Our Bookstore</h2>
+  <p>We are an independent online bookstore dedicated to helping readers discover stories they love. From bestsellers to hidden gems, we curate a diverse catalog across genres and ages.</p>
+  <p>Our mission is simple: make reading more accessible and enjoyable, with fair prices, transparent shipping, and friendly support.</p>
+</section>
+
+<section id="shipping_returns" class="info-section container narrow" tabindex="-1" aria-labelledby="shipping_returns_heading">
+  <h2 id="shipping_returns_heading">Shipping & Returns</h2>
+  <p>We ship nationwide with multiple speed options. Standard shipping is affordable and reliable, while expedited options get books to you faster.</p>
+  <ul>
+    <li>Standard: 4–8 business days</li>
+    <li>Expedited: 2–4 business days</li>
+    <li>Two‑Day: 2 business days</li>
+  </ul>
+  <p>If something isn’t right, you can return eligible items within 30 days in their original condition. Pre‑orders ship as soon as they’re released.</p>
+</section>
+
+<section id="help" class="info-section container narrow" tabindex="-1" aria-labelledby="help_heading">
+  <h2 id="help_heading">Help / Contact</h2>
+  <p>Questions about an order or need a recommendation? We’re here to help.</p>
+  <dl class="faq">
+    <dt>Where is my order?</dt>
+    <dd>Check your order confirmation email for tracking. If you need more help, reach out to support and we’ll investigate.</dd>
+    <dt>How do I change or cancel an order?</dt>
+    <dd>Contact us as soon as possible. We’ll try to adjust your order before it ships.</dd>
+    <dt>Do you offer gift messages?</dt>
+    <dd>Yes! Add a gift note during checkout and we’ll include it at no extra cost.</dd>
+  </dl>
+</section>
+
+<section id="privacy_policy" class="info-section container narrow" tabindex="-1" aria-labelledby="privacy_policy_heading">
+  <h2 id="privacy_policy_heading">Privacy Policy</h2>
+  <p>Your privacy matters. We collect only what we need to process orders, improve our store, and provide support.</p>
+  <h3>Data We Collect</h3>
+  <p>Order details, contact information, and site usage analytics. We do not sell personal data.</p>
+  <h3>How We Use It</h3>
+  <p>To fulfill orders, communicate about purchases, and improve our services. You can request data access or deletion at any time.</p>
+</section>
+
+<section id="terms" class="info-section container narrow" tabindex="-1" aria-labelledby="terms_heading">
+  <h2 id="terms_heading">Terms of Service</h2>
+  <p>By using our website, you agree to these terms. We may update them as our services evolve. Continued use constitutes acceptance of changes.</p>
+  <h3>Use of Site</h3>
+  <p>Please shop responsibly, respect intellectual property, and follow applicable laws.</p>
+  <h3>Orders & Availability</h3>
+  <p>All orders are subject to availability and confirmation of payment. Prices are subject to change.</p>
+</section>
+
+<nav id="footerAnchorNav" class="footer-anchor-nav container" data-component="footer-anchor-nav" aria-label="Page sections">
+  <ul class="footer-anchor-nav__list" role="list">
+    <li><a href="#about" data-action="anchor-link" data-target="#about">About</a></li>
+    <li><a href="#shipping_returns" data-action="anchor-link" data-target="#shipping_returns">Shipping & Returns</a></li>
+    <li><a href="#help" data-action="anchor-link" data-target="#help">Help / Contact</a></li>
+    <li><a href="#privacy_policy" data-action="anchor-link" data-target="#privacy_policy">Privacy Policy</a></li>
+    <li><a href="#terms" data-action="anchor-link" data-target="#terms">Terms of Service</a></li>
+  </ul>
+</nav>
+
+<script>
+(function() {
+  'use strict';
+
+  const VALID_HASHES = new Set(['#about', '#shipping_returns', '#help', '#privacy_policy', '#terms']);
+
+  function formatCurrency(value) {
+    try {
+      return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(value || 0));
+    } catch (e) {
+      return '$' + (Number(value || 0).toFixed(2));
+    }
+  }
+
+  function getStickyOffset() {
+    const header = document.getElementById('search-header');
+    const stripe = document.getElementById('categoriesStripe');
+    const h = header ? header.getBoundingClientRect().height : 0;
+    const s = stripe ? stripe.getBoundingClientRect().height : 0;
+    // Add a small margin for breathing room
+    return Math.round(h + s + 8);
+  }
+
+  function scrollToHashTarget(hash, behavior) {
+    if (!hash || !VALID_HASHES.has(hash)) return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    const offset = getStickyOffset();
+    const top = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - offset);
+    window.scrollTo({ top, behavior: behavior || 'smooth' });
+    // Focus the section heading for accessibility
+    const heading = el.querySelector('h1, h2, h3, [role="heading"]');
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    } else {
+      // Fallback: focus the section itself
+      el.focus({ preventScroll: true });
+    }
+    setActiveAnchorNav(hash);
+  }
+
+  function setActiveAnchorNav(hash) {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    const links = nav.querySelectorAll('[data-action="anchor-link"]');
+    links.forEach(a => {
+      const target = a.getAttribute('data-target');
+      if (target === hash) {
+        a.setAttribute('aria-current', 'true');
+        a.classList.add('is-active');
+      } else {
+        a.removeAttribute('aria-current');
+        a.classList.remove('is-active');
+      }
+    });
+  }
+
+  function renderTopCategories(container, categories) {
+    container.innerHTML = '';
+    container.setAttribute('role', 'list');
+    if (!Array.isArray(categories) || categories.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'chip chip--disabled';
+      li.textContent = 'Categories unavailable';
+      container.appendChild(li);
+      container.dataset.error = 'true';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    categories.forEach(cat => {
+      const li = document.createElement('li');
+      li.className = 'chip';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip__btn';
+      btn.textContent = cat && cat.name ? cat.name : String(cat.code || 'Category');
+      btn.setAttribute('data-action', 'click-category');
+      btn.setAttribute('data-category-code', String(cat.code));
+      btn.setAttribute('aria-label', 'Browse ' + (cat && cat.name ? cat.name : 'category'));
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    container.appendChild(frag);
+  }
+
+  function renderCartSummary(container, summary) {
+    const count = summary && typeof summary.item_count === 'number' ? summary.item_count : 0;
+    const subtotal = summary && typeof summary.subtotal === 'number' ? summary.subtotal : 0;
+    const shipping = summary && typeof summary.shipping_total === 'number' ? summary.shipping_total : 0;
+    const grand = summary && typeof summary.grand_total === 'number' ? summary.grand_total : 0;
+
+    const hasItems = count > 0;
+
+    container.innerHTML = `
+      <div class="cart-wrap ${hasItems ? 'has-items' : 'empty'}" data-state="${hasItems ? 'has-items' : 'empty'}">
+        <button type="button" class="cart-button" data-action="click-cart" aria-label="View cart" aria-haspopup="dialog" aria-expanded="false">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-count ${hasItems ? '' : 'is-hidden'}" data-field="item_count">${count}</span>
+        </button>
+        <div class="mini-cart" role="dialog" aria-label="Cart summary" hidden>
+          ${hasItems ? `
+            <div class="mini-cart__rows">
+              <div class="row"><span>Items</span><span>${count}</span></div>
+              <div class="row"><span>Subtotal</span><span>${formatCurrency(subtotal)}</span></div>
+              <div class="row"><span>Shipping</span><span>${formatCurrency(shipping)}</span></div>
+              <div class="row total"><span>Total</span><span>${formatCurrency(grand)}</span></div>
+            </div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">Go to cart</button>
+            </div>
+          ` : `
+            <div class="mini-cart__empty">Your cart is empty.</div>
+            <div class="mini-cart__actions">
+              <button type="button" class="btn btn-secondary" data-action="click-cart">View cart</button>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindCartSummaryInteractions(container) {
+    if (container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+
+    const openPanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      container.classList.add('open');
+    };
+
+    const closePanel = () => {
+      const btn = container.querySelector('.cart-button');
+      const panel = container.querySelector('.mini-cart');
+      if (!btn || !panel) return;
+      btn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      container.classList.remove('open');
+    };
+
+    let hoverTimer = null;
+
+    container.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('mouseleave', () => {
+      hoverTimer = setTimeout(closePanel, 120);
+    });
+
+    container.addEventListener('focusin', () => {
+      clearTimeout(hoverTimer);
+      openPanel();
+    });
+    container.addEventListener('focusout', (e) => {
+      // If focus leaves the container, close after a tick
+      hoverTimer = setTimeout(() => {
+        if (!container.contains(document.activeElement)) closePanel();
+      }, 120);
+    });
+
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        closePanel();
+      }
+    });
+
+    // Click to go to cart
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const actionEl = t.closest('[data-action="click-cart"]');
+      if (actionEl) {
+        window.location.href = 'cart.html';
+      }
+    });
+
+    // Refresh on visibility change
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        try {
+          const summary = WebsiteSDK.getCartSummary();
+          renderCartSummary(container, summary);
+          // keep container-level listeners; no rebinding necessary
+        } catch (err) {
+          // On error, keep existing UI and do nothing
+        }
+      }
+    });
+  }
+
+  function initSearch() {
+    const form = document.getElementById('globalSearchForm');
+    const input = document.getElementById('globalSearchInput');
+    if (!form || !input) return;
+
+    let currentValue = '';
+
+    input.addEventListener('input', () => {
+      currentValue = input.value || '';
+      form.dataset.hasValue = String(currentValue.trim().length > 0);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = (input.value || '').trim();
+      if (!value) {
+        input.focus();
+        return;
+      }
+      const url = 'category.html?q=' + encodeURIComponent(value) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCategories() {
+    const container = document.querySelector('[data-component="top-categories-menu"][data-populate="getTopCategories"]');
+    if (!container) return;
+    try {
+      const categories = WebsiteSDK.getTopCategories();
+      renderTopCategories(container, categories);
+    } catch (err) {
+      renderTopCategories(container, []);
+    }
+
+    // Delegate clicks
+    container.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const btn = t.closest('[data-action="click-category"]');
+      if (!btn) return;
+      const code = btn.getAttribute('data-category-code');
+      if (!code) return;
+      // Navigate with required params
+      const url = 'category.html?categoryId=' + encodeURIComponent(code) + '&sort=relevance&page=1';
+      window.location.href = url;
+    });
+  }
+
+  function initCartSummary() {
+    const mount = document.getElementById('cartSummaryMount');
+    if (!mount) return;
+    try {
+      const summary = WebsiteSDK.getCartSummary();
+      renderCartSummary(mount, summary);
+    } catch (err) {
+      renderCartSummary(mount, { item_count: 0, subtotal: 0, shipping_total: 0, grand_total: 0 });
+    }
+    bindCartSummaryInteractions(mount);
+  }
+
+  function initFooterAnchorNav() {
+    const nav = document.getElementById('footerAnchorNav');
+    if (!nav) return;
+    nav.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const link = t.closest('[data-action="anchor-link"]');
+      if (!link) return;
+      const target = link.getAttribute('data-target');
+      if (!target || !VALID_HASHES.has(target)) return;
+      e.preventDefault();
+      // Update the hash without triggering native jump; then smooth scroll
+      try {
+        history.pushState(null, '', target);
+      } catch (_) {
+        // Fallback
+        window.location.hash = target;
+      }
+      scrollToHashTarget(target, 'smooth');
+    });
+  }
+
+  function initHashRouter() {
+    // On load: if a valid hash exists, scroll/focus it
+    if (VALID_HASHES.has(window.location.hash)) {
+      // Use a timeout to ensure layout settled
+      setTimeout(() => scrollToHashTarget(window.location.hash, 'smooth'), 0);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (VALID_HASHES.has(hash)) {
+        scrollToHashTarget(hash, 'smooth');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize components
+    initSearch();
+    initCategories();
+    initCartSummary();
+    initFooterAnchorNav();
+    initHashRouter();
+  });
+})();
+</script>
+
+================================================================================

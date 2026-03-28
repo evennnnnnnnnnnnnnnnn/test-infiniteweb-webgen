@@ -1,0 +1,609 @@
+{
+  "entities": [
+    {
+      "name": "Author",
+      "storage_key": "authors",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sort_name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "bio",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "many",
+      "description": "Book author. Used to attribute books like 'The Hobbit' to J.R.R. Tolkien."
+    },
+    {
+      "name": "Category",
+      "storage_key": "categories",
+      "fields": [
+        {
+          "name": "code",
+          "type": "enum",
+          "values": [
+            "books",
+            "children",
+            "science_fiction",
+            "mystery_thriller"
+          ],
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "parent_code",
+          "type": "enum",
+          "values": [
+            "books",
+            "children",
+            "science_fiction",
+            "mystery_thriller"
+          ],
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "few",
+      "description": "Top-level site categories aligned with header links and URL params."
+    },
+    {
+      "name": "Book",
+      "storage_key": "books",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "authorId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "format",
+          "type": "enum",
+          "values": [
+            "paperback",
+            "hardcover",
+            "board_book"
+          ],
+          "required": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "availability",
+          "type": "enum",
+          "values": [
+            "in_stock",
+            "pre_order",
+            "out_of_stock"
+          ],
+          "required": true
+        },
+        {
+          "name": "publication_date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "is_free_shipping_eligible",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "average_rating",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "review_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "age_range",
+          "type": "enum",
+          "values": [
+            "ages_0_2",
+            "ages_3_5",
+            "ages_6_8",
+            "ages_9_12",
+            "teens",
+            "adults"
+          ],
+          "required": false
+        },
+        {
+          "name": "children_subcategories",
+          "type": "array",
+          "required": false,
+          "description": "Array of children subcategory enums (if applicable). Values: picture_books, board_books"
+        },
+        {
+          "name": "isbn_13",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "many",
+      "description": "Sellable book variant (per title/format) shown in search and product pages."
+    },
+    {
+      "name": "BookCategoryMap",
+      "storage_key": "book_category_maps",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "categoryCode",
+          "type": "enum",
+          "values": [
+            "books",
+            "children",
+            "science_fiction",
+            "mystery_thriller"
+          ],
+          "required": true
+        }
+      ],
+      "data_pre_generation_num": "many",
+      "description": "Join mapping to associate books to one or more top-level categories (e.g., science_fiction, mystery_thriller, children)."
+    },
+    {
+      "name": "Seller",
+      "storage_key": "sellers",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rating",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "ratings_count",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "few",
+      "description": "Third-party seller for marketplace (used/new) offers."
+    },
+    {
+      "name": "MarketplaceOffer",
+      "storage_key": "marketplace_offers",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sellerId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "type": "enum",
+          "values": [
+            "new",
+            "like_new",
+            "very_good",
+            "good",
+            "acceptable"
+          ],
+          "required": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "shipping_price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "total_price",
+          "type": "number",
+          "required": true,
+          "description": "Derived convenience field = price + shipping_price"
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "many",
+      "description": "Per-book offer list for Used & New panel; sortable by total price (item + shipping)."
+    },
+    {
+      "name": "Cart",
+      "storage_key": "carts",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "updatedAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "subtotal",
+          "type": "number",
+          "required": false,
+          "description": "Sum of line_subtotal across items (excludes shipping)"
+        },
+        {
+          "name": "shipping_total",
+          "type": "number",
+          "required": false,
+          "description": "Sum of line_shipping_total across items"
+        },
+        {
+          "name": "grand_total",
+          "type": "number",
+          "required": false,
+          "description": "subtotal + shipping_total"
+        }
+      ],
+      "data_pre_generation_num": "none",
+      "description": "Shopping cart for the single-agent session."
+    },
+    {
+      "name": "CartItem",
+      "storage_key": "cart_items",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "cartId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "offerId",
+          "type": "string",
+          "required": false,
+          "description": "If present, item comes from a marketplace offer (e.g., used)"
+        },
+        {
+          "name": "unit_price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "unit_shipping_price",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "line_subtotal",
+          "type": "number",
+          "required": true,
+          "description": "unit_price * quantity"
+        },
+        {
+          "name": "line_shipping_total",
+          "type": "number",
+          "required": true,
+          "description": "unit_shipping_price * quantity"
+        },
+        {
+          "name": "is_preorder",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "data_pre_generation_num": "none",
+      "description": "Line items within the cart; supports both new (direct book) and used (offer-based) adds."
+    },
+    {
+      "name": "ShippingMethod",
+      "storage_key": "shipping_methods",
+      "fields": [
+        {
+          "name": "code",
+          "type": "enum",
+          "values": [
+            "standard",
+            "expedited",
+            "two_day"
+          ],
+          "primary_key": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "estimated_days_min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "estimated_days_max",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "few",
+      "description": "Selectable shipping methods in checkout (must include Standard Shipping)."
+    },
+    {
+      "name": "Order",
+      "storage_key": "orders",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "primary_key": true
+        },
+        {
+          "name": "cartId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "values": [
+            "checkout_started",
+            "shipping_info_provided",
+            "shipping_selected",
+            "payment_pending",
+            "completed",
+            "cancelled"
+          ],
+          "required": true
+        },
+        {
+          "name": "checkout_mode",
+          "type": "enum",
+          "values": [
+            "guest"
+          ],
+          "required": true
+        },
+        {
+          "name": "shipping_first_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_last_name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_address1",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_address2",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "shipping_city",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_state",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_postal_code",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "shipping_method_code",
+          "type": "enum",
+          "values": [
+            "standard",
+            "expedited",
+            "two_day"
+          ],
+          "required": false
+        },
+        {
+          "name": "subtotal",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "shipping_total",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "grand_total",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "createdAt",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "name": "updatedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "data_pre_generation_num": "none",
+      "description": "Guest checkout record capturing shipping info and selected shipping method."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Book",
+      "to": "Author",
+      "type": "belongs_to",
+      "field": "authorId"
+    },
+    {
+      "from": "BookCategoryMap",
+      "to": "Book",
+      "type": "belongs_to",
+      "field": "bookId"
+    },
+    {
+      "from": "BookCategoryMap",
+      "to": "Category",
+      "type": "belongs_to",
+      "field": "categoryCode"
+    },
+    {
+      "from": "MarketplaceOffer",
+      "to": "Book",
+      "type": "belongs_to",
+      "field": "bookId"
+    },
+    {
+      "from": "MarketplaceOffer",
+      "to": "Seller",
+      "type": "belongs_to",
+      "field": "sellerId"
+    },
+    {
+      "from": "CartItem",
+      "to": "Cart",
+      "type": "belongs_to",
+      "field": "cartId"
+    },
+    {
+      "from": "CartItem",
+      "to": "Book",
+      "type": "belongs_to",
+      "field": "bookId"
+    },
+    {
+      "from": "CartItem",
+      "to": "MarketplaceOffer",
+      "type": "belongs_to",
+      "field": "offerId"
+    },
+    {
+      "from": "Order",
+      "to": "Cart",
+      "type": "belongs_to",
+      "field": "cartId"
+    },
+    {
+      "from": "Order",
+      "to": "ShippingMethod",
+      "type": "belongs_to",
+      "field": "shipping_method_code"
+    },
+    {
+      "from": "Category",
+      "to": "Category",
+      "type": "belongs_to",
+      "field": "parent_code"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[2026-03-28 15:18:13] LLM Call Output
+================================================================================
+{
+  "resources": [
+    {
+      "src": "https://picsum.photos/320/480",
+      "type": "image",
+      "description": "book cover product image placeholder",
+      "width": 320,
+      "height": 480,
+      "size_category": "small"
+    }
+  ]
+}
+================================================================================

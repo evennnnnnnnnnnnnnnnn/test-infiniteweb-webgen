@@ -1,0 +1,29 @@
+Stage: Inject Data
+Category: frontend
+Started: 2026-03-28 15:18:30.510767
+================================================================================
+[2026-03-28 15:18:30] [INFO] [Inject Data] ============================================================
+[2026-03-28 15:18:30] [INFO] [Inject Data] Stage Started: Inject Data (frontend)
+[2026-03-28 15:18:30] [INFO] [Inject Data] Start Time: 2026-03-28 15:18:30.510767
+[2026-03-28 15:18:30] [INFO] [Inject Data] ============================================================
+[2026-03-28 15:18:30] [INFO] [Inject Data] 💉 Injecting data initialization script to index.html...
+[2026-03-28 15:18:30] [WARNING] [Inject Data] Could not find </title> tag in HTML, trying to inject after <head>
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Could not find </head> tag either
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Failed to inject data script into index.html
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Exception in TDD Generation: Failed to inject data script into index.html
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Stack Trace:
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Traceback (most recent call last):
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 804, in generate
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     backend_result, frontend_result = asyncio.run(run_parallel_pipelines())
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\.conda\envs\infiniteweb\lib\asyncio\runners.py", line 44, in run
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     return loop.run_until_complete(main)
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\.conda\envs\infiniteweb\lib\asyncio\base_events.py", line 649, in run_until_complete
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     return future.result()
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 801, in run_parallel_pipelines
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     backend_result, frontend_result = await asyncio.gather(backend_task, frontend_task)
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_generator.py", line 609, in _run_frontend_pipeline
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     final_html_pages = self.data_injector.inject_data_to_index(
+[2026-03-28 15:18:30] [ERROR] [Inject Data]   File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_data_injector.py", line 67, in inject_data_to_index
+[2026-03-28 15:18:30] [ERROR] [Inject Data]     raise Exception(error_msg)
+[2026-03-28 15:18:30] [ERROR] [Inject Data] Exception: Failed to inject data script into index.html
+[2026-03-28 15:18:30] [ERROR] [Inject Data] 

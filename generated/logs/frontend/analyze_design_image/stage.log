@@ -1,0 +1,1307 @@
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-27 23:34:16.243112
+================================================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ============================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Start Time: 2026-03-27 23:34:16.243112
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ============================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-27 23:34:16.250621
+================================================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ============================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Start Time: 2026-03-27 23:34:16.250621
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ============================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Analyzing design image: resource/music.png
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ============================================================
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] API Call: Analyze Design Image
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Additional Args: {
+  "image_path": "resource/music.png"
+}
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Prompt:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] You are a senior UI/UX design analyst. Analyze the provided design image in detail to extract all visual characteristics, design patterns, and layout principles.
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Website Type: football-league-browsing/info-page
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] **ANALYSIS TASKS:**
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 1. **Visual Features Analysis**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Identify the overall visual style (modern, minimalist, vibrant, corporate, etc.)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Describe visual hierarchy and focal points
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Note use of whitespace and visual breathing room
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Identify any unique visual elements or patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 2. **Color Scheme Extraction**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Primary colors (main brand colors)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Secondary colors (supporting colors)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Accent colors (for CTAs, highlights)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Neutral colors (backgrounds, text, borders)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Semantic colors (success, error, warning, info)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Provide exact color values if possible
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 3. **Layout Characteristics**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Grid system (12-column, custom, etc.)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Layout patterns (sidebar, centered, full-width)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Section organization and flow
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Responsive design hints
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Alignment principles used
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - **Content Arrangement**: Describe in detail how content blocks are arranged (e.g., "linear top-to-bottom flow with alternating full-width and two-column sections")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - **Space Allocation**: How space is distributed among elements (e.g., "main content area occupies top 60% of viewport, followed by evenly distributed card grid")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - **Content Density**: Visual density and whitespace usage (e.g., "spacious layout with generous padding between sections" or "compact information-dense design")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - **Visual Flow**: How the eye moves through the design (e.g., "Z-pattern starting from logo, across navigation, down to main content")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 4. **UI Patterns Identification** (describe BOTH visual appearance AND structural patterns):
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - For each UI component type, describe:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]      a. Visual appearance in detail (specific shapes, shadows, borders, spacing - not just "rounded" but "rounded with 4px radius")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]      b. Structural HTML patterns you would expect (e.g., "buttons as styled links", "cards with header bars")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Button styles: shape with specific details, typical structure
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Card/container styles: shadow/border treatment, internal organization
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Form element designs: input styling, label placement, grouping patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Navigation patterns: orientation, structure, active state treatment
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - List patterns: item density, separator style, thumbnail placement
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 5. **Typography Analysis**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Font visual characteristics observed in design (e.g., "geometric sans-serif with high x-height", "elegant serif with thin strokes", "bold condensed display font")
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Recommended Google Fonts that match the observed style (prefer diverse, distinctive fonts over common ones like Montserrat, Open Sans, Roboto, Arial)
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Font size hierarchy
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Font weights used
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Line height patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Text alignment preferences
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 6. **Spacing System**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Base spacing unit
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Padding patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Margin patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Component spacing
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Section spacing
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 7. **Interaction Hints**:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Hover state indicators
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Active/selected states
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Transition/animation suggestions
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]    - Micro-interaction patterns
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Return your analysis in JSON format:
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "success": "#hex9",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "error": "#hex10",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "warning": "#hex11",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "info": "#hex12"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         }
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed description of how content blocks are arranged in the design. Be specific - describe the actual visual structure observed, such as 'linear top-to-bottom flow with alternating full-width and two-column content sections' or 'asymmetric layout with dominant left sidebar and stacked content cards on right'",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed among visual elements. Describe proportions and relationships, such as 'header and main content area occupy top portion of viewport with minimal padding, followed by dense grid of equally-sized product cards' or 'generous 40% whitespace margins framing centered content column'",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "content_density": "Description of visual density and whitespace usage. Be specific about the observed density level, such as 'spacious editorial layout with ample breathing room between sections and large margins' or 'compact information-dense interface maximizing content per viewport'",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "visual_flow": "How the eye naturally moves through the design. Describe the visual path created by the layout, such as 'Z-pattern starting from logo, across main navigation, down to primary content area, then scanning feature cards left-to-right' or 'strong vertical flow with centered focal points drawing eye downward'"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "pattern_type": "button",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "visual_description": "Describe the button's complete visual appearance: shape (e.g., 'rounded rectangle with 4px radius', 'pill-shaped with full rounding', 'sharp rectangular corners'), typical sizes, border treatment, and any skeuomorphic or flat design characteristics",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "structural_pattern": "Describe how buttons are typically structured in the HTML (e.g., 'simple <button> with icon + text', 'link styled as button', 'button inside wrapper div')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "pattern_type": "card",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "visual_description": "Describe the card's visual treatment: shadow style (e.g., 'no shadow, border-based separation', 'subtle drop shadow', 'prominent elevation'), border characteristics, corner treatment, and padding approach",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "structural_pattern": "Describe typical card structure (e.g., 'header bar + content area', 'image-first with text overlay', 'bordered box with title strip')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "pattern_type": "form",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "visual_description": "Describe form element styling: input field appearance, label positioning (above/inline/floating), validation feedback style, and overall form density",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "structural_pattern": "Describe form layout patterns (e.g., 'stacked labels with full-width inputs', 'inline label-input pairs', 'fieldset-grouped sections')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "pattern_type": "navigation",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "visual_description": "Describe navigation visual style: orientation, spacing, active state indicators, and overall design character",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "structural_pattern": "Describe navigation HTML patterns (e.g., 'simple ul/li list', 'tab-bar with buttons', 'dropdown-based menu')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "pattern_type": "list",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "visual_description": "Describe list item styling: density, separator style, thumbnail/icon treatment, and visual hierarchy within items",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "structural_pattern": "Describe list HTML patterns (e.g., 'table-based rows', 'flexbox media objects', 'grid cards')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         }
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     ],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "heading": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "visual_style": "Describe the visual characteristics of heading fonts observed in the design (e.g., 'bold geometric sans-serif', 'elegant high-contrast serif', 'playful rounded display')",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "recommended": "A specific Google Font that matches this style (avoid overused fonts like Montserrat, Open Sans, Roboto, Arial - prefer distinctive alternatives like Poppins, Playfair Display, Space Grotesk, Lora, Raleway, Merriweather, DM Sans, Libre Franklin, etc.)",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "fallback": "Web-safe fallback font (e.g., 'Georgia, serif' or 'Helvetica, sans-serif')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "body": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "visual_style": "Describe body text font characteristics observed (e.g., 'clean humanist sans-serif', 'readable transitional serif', 'neutral grotesque')",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "recommended": "A specific Google Font for body text (avoid overused fonts - prefer distinctive options like Source Sans 3, Nunito, Libre Baskerville, Work Sans, IBM Plex Sans, Karla, etc.)",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]                 "fallback": "Web-safe fallback font"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "code": "Font family for code if any (e.g., 'JetBrains Mono', 'Fira Code', 'Source Code Pro')"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "font_sizes": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "h1": "size",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "h2": "size",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "h3": "size",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "body": "size",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "small": "size"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "font_weights": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "light": "300",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "regular": "400",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "medium": "500",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "semibold": "600",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "bold": "700"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "line_heights": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "tight": "1.2",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "normal": "1.5",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]             "relaxed": "1.75"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         }
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "component_padding": "Common padding for components",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "section_margin": "Common margin between sections"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     },
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     "interaction_hints": [
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "Hover effects observed",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "Transition patterns",
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]         "Animation suggestions"
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image]     ]
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] }
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] 
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] ✅ Success - API Response: Analyze Design Image
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-27 23:34:16] [ERROR] [Analyze Design Image] Failed to analyze design image: 'NoneType' object has no attribute 'get'
+[2026-03-27 23:34:16] [ERROR] [Analyze Design Image] Stack trace:
+Traceback (most recent call last):
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_design_analyzer.py", line 275, in analyze_design
+    visual_features=analysis_data.get("visual_features", {}),
+AttributeError: 'NoneType' object has no attribute 'get'
+
+[2026-03-27 23:34:16] [ERROR] [Analyze Design Image] ❌ Failed - API Response: Analyze Design Image
+[2026-03-27 23:34:16] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-27 23:34:16] [ERROR] [Analyze Design Image] Error: 'NoneType' object has no attribute 'get'
+
+Completed: 2026-03-27 23:34:16.366006
+Duration: 0.12 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 00:13:27.306218
+================================================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Start Time: 2026-03-28 00:13:27.306218
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 00:13:27.312217
+================================================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Start Time: 2026-03-28 00:13:27.312217
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] No design image provided - using text-based analysis
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] API Call: Generate Default Design Analysis
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Additional Args: {
+  "website_type": "football-league-browsing/info-page"
+}
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] You are a senior UI/UX designer. Create a modern, professional design specification for a football-league-browsing/info-page.
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Choose an appropriate visual style, color scheme, typography, and layout that would work well for this type of website.
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Be creative and specific with colors and fonts - don't use generic defaults.
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] 
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] Return your design in JSON format:
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "success": "#hex",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "error": "#hex",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "warning": "#hex",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "info": "#hex"
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         }
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed content block arrangement",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "content_density": "Visual density description",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "visual_flow": "How the eye moves through the design"
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         {"pattern_type": "button", "visual_description": "Button appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         {"pattern_type": "card", "visual_description": "Card appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         {"pattern_type": "form", "visual_description": "Form element styling", "structural_pattern": "Form layout pattern"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         {"pattern_type": "navigation", "visual_description": "Nav visual style", "structural_pattern": "Nav HTML pattern"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         {"pattern_type": "list", "visual_description": "List item styling", "structural_pattern": "List HTML pattern"}
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     ],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "heading": {"visual_style": "Heading font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "body": {"visual_style": "Body font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "font_sizes": {"h1": "size", "h2": "size", "h3": "size", "body": "size", "small": "size"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "component_padding": "Common padding",
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]         "section_margin": "Common margin"
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image]     "interaction_hints": ["Hover effects", "Transition patterns", "Animation suggestions"]
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] }
+[2026-03-28 00:13:27] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] ✅ Success - API Response: Generate Default Design Analysis
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] Token Usage: {"total_tokens": 2134, "prompt_tokens": 784, "completion_tokens": 1350}
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image] Response Content:
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image] {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "visual_features": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "overall_style": "Modern, sleek, and dynamic with a focus on high contrast and bold typography to enhance readability and user engagement.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "visual_hierarchy": "Established through size, color, and placement of elements, ensuring important information stands out while maintaining a clean interface.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "whitespace_usage": "Generous use of whitespace to create a balanced and uncluttered design, improving readability and user experience.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "unique_elements": ["Dynamic background gradients that change based on the team or league selected", "Interactive hover effects on cards and buttons", "Custom icons for different types of content (e.g., match results, news, stats)"]
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "primary": ["#0A192F", "#1E2D4C"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "secondary": ["#64FFDA", "#B4F8C8"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "accent": ["#FF6B6B"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "neutral": ["#F1F1F1", "#E0E0E0", "#D1D1D1"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "semantic": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "success": "#34C759",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "error": "#FF3B30",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "warning": "#FFCC00",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "info": "#5856D6"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         }
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "grid_system": "12-column flexible grid system",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "layout_pattern": "Fluid layout with a fixed header and footer, and a main content area that adapts to screen sizes",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "section_organization": "Top-level navigation, followed by featured content, league tables, recent matches, and news updates",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "alignment": "Center-aligned for text and left-aligned for lists and tables",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "responsive_hints": ["Header and footer remain fixed on all devices", "Content blocks stack vertically on mobile devices", "Navigation menu collapses into a hamburger icon on smaller screens"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "content_arrangement": "Hero banner at the top, followed by a grid of league cards, then a list of recent matches, and a news feed at the bottom",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "space_allocation": "Header: 10%, Main Content: 75%, Footer: 15%",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "content_density": "Moderate, with enough space between elements to avoid clutter but not so much that it feels sparse",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "visual_flow": "From top to bottom, with the most important information at the top and less critical information as the user scrolls down"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "pattern_type": "button",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "visual_description": "Rounded corners, gradient background, and shadow effect. Primary buttons have a solid color, while secondary buttons are outlined.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "structural_pattern": "<button class='btn btn-primary'>Primary</button> <button class='btn btn-secondary'>Secondary</button>"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "pattern_type": "card",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "visual_description": "Rectangular shape with a slight shadow, rounded corners, and a hover effect that enlarges the card slightly. Contains a thumbnail image, title, and brief description.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "structural_pattern": "<div class='card'><img src='image.jpg' alt='Card Image'><div class='card-content'><h3>Title</h3><p>Description</p></div></div>"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "pattern_type": "form",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "visual_description": "Clean and minimalistic with input fields having a subtle border and a focus state that changes the border color. Labels are placed above the input fields.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "structural_pattern": "<form><label for='name'>Name:</label><input type='text' id='name' name='name'><button type='submit'>Submit</button></form>"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "pattern_type": "navigation",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "visual_description": "Horizontal bar with a dark background and light text. Links have a hover effect that changes the text color and adds a subtle underline.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "structural_pattern": "<nav><ul><li><a href='#'>Home</a></li><li><a href='#'>Leagues</a></li><li><a href='#'>Teams</a></li><li><a href='#'>News</a></li></ul></nav>"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "pattern_type": "list",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "visual_description": "Simple and clean with items separated by a thin line. Each item has a consistent height and padding. Icons are used to denote different types of content.",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "structural_pattern": "<ul><li><span class='icon'></span><span class='text'>Item 1</span></li><li><span class='icon'></span><span class='text'>Item 2</span></li></ul>"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         }
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     ],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "typography": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "font_families": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "heading": {"visual_style": "Bold and modern with a slightly condensed form to save space", "recommended": "Poppins", "fallback": "Arial, sans-serif"},
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "body": {"visual_style": "Clean and readable with a neutral tone", "recommended": "Inter", "fallback": "Helvetica, sans-serif"},
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "font_sizes": {"h1": "36px", "h2": "28px", "h3": "22px", "body": "16px", "small": "14px"},
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "component_padding": "16px",
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]         "section_margin": "32px"
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image]     "interaction_hints": ["Buttons and cards have a smooth hover effect that changes the background color or adds a shadow", "Navigation links change color and add an underline on hover", "Scrolling animations are smooth and subtle, enhancing the user experience without being distracting"]
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image] }
+[2026-03-28 00:14:42] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] Successfully generated default design analysis
+
+Completed: 2026-03-28 00:14:42.078561
+Duration: 74.77 seconds
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] 
+=== Design Analysis Summary ===
+
+Visual Features:
+  Style: Modern, sleek, and dynamic with a focus on high contrast and bold typography to enhance readability and user engagement.
+  Hierarchy: Established through size, color, and placement of elements, ensuring important information stands out while maintaining a clean interface.
+
+Color Scheme:
+  Primary: #0A192F, #1E2D4C
+  Secondary: #64FFDA, #B4F8C8
+  Accent: #FF6B6B
+  Neutral: #F1F1F1, #E0E0E0, #D1D1D1
+  Semantic: 4 colors defined
+
+Layout Characteristics:
+  Grid: 12-column flexible grid system
+  Pattern: Fluid layout with a fixed header and footer, and a main content area that adapts to screen sizes
+
+UI Patterns: 5 patterns identified
+  - button
+  - card
+  - form
+
+Typography:
+  Heading Font: {'visual_style': 'Bold and modern with a slightly condensed form to save space', 'recommended': 'Poppins', 'fallback': 'Arial, sans-serif'}
+  Body Font: {'visual_style': 'Clean and readable with a neutral tone', 'recommended': 'Inter', 'fallback': 'Helvetica, sans-serif'}
+
+Spacing System:
+  Base Unit: 8px
+  Scale: 4px, 8px, 16px, 24px, 32px
+
+Interaction Hints: 3 patterns
+  - Buttons and cards have a smooth hover effect that changes the background color or adds a shadow
+  - Navigation links change color and add an underline on hover
+  - Scrolling animations are smooth and subtle, enhancing the user experience without being distracting
+[2026-03-28 00:14:42] [INFO] [Analyze Design Image] ✅ Successfully analyzed design image
+
+Completed: 2026-03-28 00:14:42.082562
+Duration: 74.78 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 00:53:18.818437
+================================================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Start Time: 2026-03-28 00:53:18.818437
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 00:53:18.825254
+================================================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Start Time: 2026-03-28 00:53:18.825254
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] No design image provided - using text-based analysis
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] API Call: Generate Default Design Analysis
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Additional Args: {
+  "website_type": "football-league-browsing/info-page"
+}
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] You are a senior UI/UX designer. Create a modern, professional design specification for a football-league-browsing/info-page.
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Choose an appropriate visual style, color scheme, typography, and layout that would work well for this type of website.
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Be creative and specific with colors and fonts - don't use generic defaults.
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] 
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] Return your design in JSON format:
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "success": "#hex",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "error": "#hex",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "warning": "#hex",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "info": "#hex"
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         }
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed content block arrangement",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "content_density": "Visual density description",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "visual_flow": "How the eye moves through the design"
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         {"pattern_type": "button", "visual_description": "Button appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         {"pattern_type": "card", "visual_description": "Card appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         {"pattern_type": "form", "visual_description": "Form element styling", "structural_pattern": "Form layout pattern"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         {"pattern_type": "navigation", "visual_description": "Nav visual style", "structural_pattern": "Nav HTML pattern"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         {"pattern_type": "list", "visual_description": "List item styling", "structural_pattern": "List HTML pattern"}
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     ],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "heading": {"visual_style": "Heading font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "body": {"visual_style": "Body font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "font_sizes": {"h1": "size", "h2": "size", "h3": "size", "body": "size", "small": "size"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "component_padding": "Common padding",
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]         "section_margin": "Common margin"
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     },
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image]     "interaction_hints": ["Hover effects", "Transition patterns", "Animation suggestions"]
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] }
+[2026-03-28 00:53:18] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     tickets: 20 items
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]   Generating layer 1: Team...
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] API Call: Generate Data Layer 1
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Call ID: call_002
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Additional Args: {
+  "layer": 1,
+  "entities": [
+    "Team"
+  ]
+}
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Generate data for Layer 2/4.
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Previously generated data is in the conversation above — reference those IDs.
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Team (storage_key: "teams", generation_type: "many")
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]   Description: Football team with basic information and recent matches
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]   Fields:
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - id: string (primary_key) 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - name: string (required) 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - logo: string 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - stadium: string 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - founded: number 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - website: string 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]   Dependencies: references data from Match
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]   NOTE: The following fields are DERIVED and should NOT be generated (they will be computed later):
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image]     - recent_matches
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] 
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] Return JSON with keys: teams
+[2026-03-28 00:53:30] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] ✅ Success - API Response: Generate Default Design Analysis
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] Token Usage: {"total_tokens": 2055, "prompt_tokens": 784, "completion_tokens": 1271}
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image] Response Content:
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image] {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "visual_features": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "overall_style": "Modern, sleek, and dynamic with a focus on readability and user engagement. The design emphasizes clean lines, vibrant colors, and interactive elements to enhance the user experience.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "visual_hierarchy": "Established through size, color, and placement. Key information such as match results and upcoming games are prominently displayed, while less critical details are more subtle.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "whitespace_usage": "Generous use of whitespace to create a clean and uncluttered interface, enhancing readability and making the content easier to navigate.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "unique_elements": ["Interactive match timelines", "Dynamic player cards with hover effects", "Customizable league tables"]
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "primary": ["#0057B8", "#00AEEF"],  "Secondary": ["#FDB813", "#FFD700"],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "accent": ["#E74C3C"],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "neutral": ["#343A40", "#6C757D", "#FFFFFF"],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "semantic": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "success": "#28A745",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "error": "#DC3545",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "warning": "#FFC107",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "info": "#17A2B8"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         }
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "grid_system": "12-column responsive grid system",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "layout_pattern": "Fluid and adaptive, with a focus on mobile-first design",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "section_organization": "Organized into clear sections: Header, Hero, League Tables, Match Results, Upcoming Matches, Player Profiles, and Footer",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "alignment": "Centered alignment for most elements, with left-aligned text for better readability",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "responsive_hints": ["Flexible grid that adjusts to different screen sizes", "Stacked layouts on smaller screens", "Hidden navigation on mobile with a hamburger menu"],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "content_arrangement": "Hero section at the top with a large banner image, followed by a sticky navigation bar. Below are the main content blocks, each with a clear heading and relevant data.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "space_allocation": "Balanced distribution of space, with more emphasis on key sections like match results and player profiles",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "content_density": "Moderate density to ensure readability without overwhelming the user",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "visual_flow": "Top-to-bottom flow, with a natural progression from general information to detailed data"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "pattern_type": "button",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "visual_description": "Rounded corners, gradient background, and shadow for depth. Primary buttons have a bold color, while secondary buttons are outlined.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "structural_pattern": "<button class='btn btn-primary'>Primary</button> <button class='btn btn-secondary'>Secondary</button>"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "pattern_type": "card",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "visual_description": "Clean, bordered cards with a subtle drop shadow. Cards can be used for match results, player profiles, and league tables. Hover effects include a slight scale increase and a color overlay.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "structural_pattern": "<div class='card'><div class='card-header'>Header</div><div class='card-body'>Content</div></div>"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "pattern_type": "form",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "visual_description": "Minimalist form elements with clear labels and placeholders. Input fields have a border that changes color on focus. Submit buttons follow the button pattern.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "structural_pattern": "<form><label for='name'>Name:</label><input type='text' id='name'><button type='submit'>Submit</button></form>"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "pattern_type": "navigation",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "visual_description": "Sticky navigation bar with a dark background and light text. Links have hover effects and active state indicators. Mobile version uses a hamburger menu.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "structural_pattern": "<nav class='navbar'><a href='#'>Home</a><a href='#'>Leagues</a><a href='#'>Players</a><a href='#'>Contact</a></nav>"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "pattern_type": "list",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "visual_description": "List items with icons for quick identification. Each item has a hover effect that highlights the background. Lists are used for match schedules and player stats.",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "structural_pattern": "<ul><li><span class='icon'></span>Item 1</li><li><span class='icon'></span>Item 2</li></ul>"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         }
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     ],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "typography": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "font_families": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "heading": {"visual_style": "Bold and modern, with a slight italic for emphasis", "recommended": "Poppins", "fallback": "Arial, sans-serif"},
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "body": {"visual_style": "Clean and readable, with good line spacing", "recommended": "Roboto", "fallback": "Helvetica, sans-serif"},
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "font_sizes": {"h1": "32px", "h2": "28px", "h3": "24px", "body": "16px", "small": "14px"},
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "component_padding": "16px",
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]         "section_margin": "32px"
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image]     "interaction_hints": ["Subtle hover effects on buttons and cards", "Smooth transitions for navigation and form elements", "Simple animations for loading states and feedback"]
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image] }
+[2026-03-28 00:54:31] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] Successfully generated default design analysis
+
+Completed: 2026-03-28 00:54:31.310653
+Duration: 72.49 seconds
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] 
+=== Design Analysis Summary ===
+
+Visual Features:
+  Style: Modern, sleek, and dynamic with a focus on readability and user engagement. The design emphasizes clean lines, vibrant colors, and interactive elements to enhance the user experience.
+  Hierarchy: Established through size, color, and placement. Key information such as match results and upcoming games are prominently displayed, while less critical details are more subtle.
+
+Color Scheme:
+  Primary: #0057B8, #00AEEF
+  Secondary: #FDB813, #FFD700
+  Accent: #E74C3C
+  Neutral: #343A40, #6C757D, #FFFFFF
+  Semantic: 4 colors defined
+
+Layout Characteristics:
+  Grid: 12-column responsive grid system
+  Pattern: Fluid and adaptive, with a focus on mobile-first design
+
+UI Patterns: 5 patterns identified
+  - button
+  - card
+  - form
+
+Typography:
+  Heading Font: {'visual_style': 'Bold and modern, with a slight italic for emphasis', 'recommended': 'Poppins', 'fallback': 'Arial, sans-serif'}
+  Body Font: {'visual_style': 'Clean and readable, with good line spacing', 'recommended': 'Roboto', 'fallback': 'Helvetica, sans-serif'}
+
+Spacing System:
+  Base Unit: 8px
+  Scale: 4px, 8px, 16px, 24px, 32px
+
+Interaction Hints: 3 patterns
+  - Subtle hover effects on buttons and cards
+  - Smooth transitions for navigation and form elements
+  - Simple animations for loading states and feedback
+[2026-03-28 00:54:31] [INFO] [Analyze Design Image] ✅ Successfully analyzed design image
+
+Completed: 2026-03-28 00:54:31.315158
+Duration: 72.50 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 10:58:34.022752
+================================================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Start Time: 2026-03-28 10:58:34.022752
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 10:58:34.028265
+================================================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Start Time: 2026-03-28 10:58:34.028265
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] No design image provided - using text-based analysis
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] API Call: Generate Default Design Analysis
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Additional Args: {
+  "website_type": "online_bookstore_website"
+}
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] You are a senior UI/UX designer. Create a modern, professional design specification for a online_bookstore_website.
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Choose an appropriate visual style, color scheme, typography, and layout that would work well for this type of website.
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Be creative and specific with colors and fonts - don't use generic defaults.
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] 
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] Return your design in JSON format:
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "success": "#hex",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "error": "#hex",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "warning": "#hex",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "info": "#hex"
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         }
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed content block arrangement",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "content_density": "Visual density description",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "visual_flow": "How the eye moves through the design"
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         {"pattern_type": "button", "visual_description": "Button appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         {"pattern_type": "card", "visual_description": "Card appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         {"pattern_type": "form", "visual_description": "Form element styling", "structural_pattern": "Form layout pattern"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         {"pattern_type": "navigation", "visual_description": "Nav visual style", "structural_pattern": "Nav HTML pattern"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         {"pattern_type": "list", "visual_description": "List item styling", "structural_pattern": "List HTML pattern"}
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     ],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "heading": {"visual_style": "Heading font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "body": {"visual_style": "Body font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "font_sizes": {"h1": "size", "h2": "size", "h3": "size", "body": "size", "small": "size"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "component_padding": "Common padding",
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]         "section_margin": "Common margin"
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     },
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image]     "interaction_hints": ["Hover effects", "Transition patterns", "Animation suggestions"]
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] }
+[2026-03-28 10:58:34] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] ✅ Success - API Response: Generate Default Design Analysis
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] Token Usage: {"total_tokens": 4542, "prompt_tokens": 874, "completion_tokens": 3668}
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image] Response Content:
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image] {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "visual_features": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "overall_style": "Warm literary modernism — a sophisticated blend of editorial publishing aesthetics and clean digital design. The style evokes the tactile warmth of physical bookstores through rich cream backgrounds, deep ink-navy typography, and amber-gold accents, while maintaining crisp modern usability. Think of a well-curated independent bookshop translated into pixels: inviting, intellectual, and trustworthy.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "visual_hierarchy": "Hierarchy established through a strong typographic scale using a high-contrast serif heading font paired with a humanist sans-serif body. Featured content uses full-bleed editorial imagery with overlaid text. Section importance communicated via background warmth — hero sections use deep navy, feature sections use warm cream, secondary sections use soft ivory. Size contrast is dramatic (h1 at 64px vs body at 16px) to guide attention clearly.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "whitespace_usage": "Generous whitespace creates a gallery-like reading experience. Card grids use 32px gutters. Section padding is 96px vertical. Book covers breathe within their containers with 24px padding. White space is not empty — it signals quality and editorial curation, preventing the visual clutter common in marketplace-style sites.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "unique_elements": [
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Ink-blot decorative dividers between sections using SVG organic shapes in amber-gold",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Book spine-inspired vertical text labels for genre categories",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Floating reading progress indicator on book detail pages",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Hand-illustrated open-book watermark subtly visible in hero backgrounds",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Torn-paper edge texture separating the hero section from content below",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Typographic quote callouts styled as pull quotes from featured books",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Animated page-turn micro-interaction on book card hover",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Badge ribbons on bestseller cards styled like vintage library stickers"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     ]
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "color_scheme": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "primary": ["#1B2B4B", "#2E4472"],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "secondary": ["#F5EFE0", "#EDE4CC"],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "accent": ["#C8843A"],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "neutral": ["#6B7A99", "#B8C4D8", "#F9F7F2"],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "semantic": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "success": "#3A7D5C",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "error": "#C0392B",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "warning": "#E8A020",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "info": "#2E6DA4"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     }
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "layout_characteristics": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "grid_system": "12-column CSS Grid with a max-width container of 1280px, auto-centering with 24px gutters on desktop. Switches to 8-column at 1024px, 4-column at 768px, and single-column at 480px. Book grids specifically use CSS Grid auto-fill with minmax(220px, 1fr) for fluid responsiveness without breakpoint juggling.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "layout_pattern": "Editorial Z-pattern on homepage with alternating content blocks. Hero is full-width cinematic with left-aligned text. Below the fold, content alternates between left-heavy text with right image and right-heavy featured book grids. Product listing pages use an F-pattern with left sidebar filters and a dominant right content grid.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "section_organization": "Sections flow: (1) Sticky top navigation bar, (2) Full-bleed editorial hero with featured book, (3) Horizontal scrollable genre category strip, (4) Featured books 4-column grid, (5) Editorial 'Staff Picks' alternating layout, (6) Promotional banner with amber gradient, (7) New releases 3-column grid, (8) Author spotlight split-screen section, (9) Newsletter subscription with warm background, (10) Rich footer with 5-column link matrix.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "alignment": "Left-aligned text throughout body and cards for readability. Center-aligned only for hero headlines, promotional banners, and empty-state messages. Numbers and prices are right-aligned in tables. Book titles in cards are left-aligned bottom of card. All interactive elements use consistent 8px border-radius.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "responsive_hints": [
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Hero text stack collapses from 64px to 40px at tablet and 32px at mobile",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "4-column book grid reduces to 3 → 2 → 1 column across breakpoints",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Left sidebar filters collapse into a slide-over drawer at tablet width",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Horizontal genre strip becomes a 2-row wrapping tag cloud on mobile",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Navigation mega-menu transforms to full-screen hamburger overlay on mobile",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Book card cover image aspect ratio maintained at 3:4 across all breakpoints",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "Footer 5-column layout collapses to 2-column on tablet and accordion on mobile"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     ],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "content_arrangement": "Each book card contains: cover image (60% of card height), title in semibold serif (2 lines max with ellipsis), author in muted regular weight, star rating with review count, price with optional strikethrough original price, and an 'Add to Cart' ghost button that fills on hover. Detail pages use a sticky sidebar layout: 40% left column for cover image, 60% right for metadata, description, and purchase options.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "space_allocation": "Hero section takes 85vh minimum. Featured grids receive equal column width. Sidebar on listing pages is fixed at 280px. Content area occupies remaining fluid width. Vertical rhythm maintained strictly at 8px multiples. Section separators use 64px top and bottom padding on desktop, 48px on tablet, 32px on mobile.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "content_density": "Medium density — designed for browsing and discovery rather than data scanning. Book cards are spacious at minimum 220px width. Text never competes with imagery. Maximum 4 books per row prevents overwhelm. Listing pages can display up to 24 books per page with clear load-more pagination.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "visual_flow": "Eye enters hero at top-left on the dramatic headline, sweeps right to the featured book cover, drops down through the amber CTA button, flows horizontally across the genre strip, then zigzags through the 4-column book grid. Editorial alternating sections create a deliberate slow-scroll rhythm that encourages reading rather than skimming, mimicking the pace of browsing a physical bookstore."
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "ui_patterns": [
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "pattern_type": "button",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "visual_description": "Primary buttons: filled amber-gold (#C8843A) with white text, 8px border-radius, 44px height, 24px horizontal padding, semibold 15px text with 0.5px letter-spacing. Hover state: darkens to #A66C2A with a 3px upward translateY. Secondary/ghost buttons: transparent with 1.5px navy border (#1B2B4B), navy text, same dimensions. On hover, fills with navy. Destructive buttons in #C0392B. All buttons include a subtle box-shadow on hover: 0 4px 12px rgba(200,132,58,0.3) for amber variant.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "structural_pattern": "<button class='btn btn-primary'><span class='btn-icon'>icon</span><span class='btn-label'>Add to Cart</span></button>"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "pattern_type": "card",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "visual_description": "Book cards have a white background (#FFFFFF) with a 1px border (#EDE4CC), 12px border-radius, and a bottom box-shadow of 0 2px 8px rgba(27,43,75,0.08). On hover, shadow elevates to 0 8px 24px rgba(27,43,75,0.14) and the card lifts 4px via translateY. Cover image fills the top 60% with object-fit: cover. A genre badge (amber pill label) overlays the top-right corner. The bottom content area has 16px padding. Price displays in bold navy with a sale price in amber and original crossed out in muted gray.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "structural_pattern": "<article class='book-card'><div class='book-card__cover'><img/><span class='badge'>Genre</span></div><div class='book-card__body'><h3 class='book-card__title'/><p class='book-card__author'/><div class='book-card__rating'/><div class='book-card__price'/><button class='btn btn-secondary btn-sm'/></div></article>"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "pattern_type": "form",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "visual_description": "Input fields use a warm cream background (#F5EFE0) with a 1.5px border in #B8C4D8, transitioning to a 2px amber border (#C8843A) on focus with a soft amber glow box-shadow (0 0 0 3px rgba(200,132,58,0.15)). Labels float above fields in small semibold navy text at 12px. Error states turn the border to #C0392B with an inline error message in red below. All inputs are 48px tall with 16px horizontal padding and 6px border-radius. Checkboxes and radio buttons use custom styling with amber fill when checked.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "structural_pattern": "<div class='form-field'><label class='form-label'>Label</label><input class='form-input' type='text'/><span class='form-error'>Error message</span></div>"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "pattern_type": "navigation",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "visual_description": "Sticky top nav with white background and a bottom border of 1px #EDE4CC, elevating to a shadow (0 2px 16px rgba(27,43,75,0.1)) on scroll. Left: wordmark logo in Playfair Display at 22px navy. Center: primary navigation links in 14px semibold with 32px spacing, navy color, underline animation on hover using an amber #C8843A sliding line from left. Right: search icon, wishlist heart counter, cart icon with badge, and sign-in. A secondary strip below nav shows genre categories in smaller 12px medium text on cream background.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "structural_pattern": "<header class='navbar'><nav class='navbar__inner'><a class='navbar__logo'/><ul class='navbar__links'><li><a class='navbar__link'/></li></ul><div class='navbar__actions'><button class='icon-btn search'/><button class='icon-btn wishlist'/><button class='icon-btn cart'><span class='badge'/></button><a class='btn btn-primary btn-sm'>Sign In</a></div></nav></header>"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "pattern_type": "list",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "visual_description": "Search results and author bibliography lists use a horizontal card layout: 80x110px book thumbnail on the left, metadata on the right. Each row is 88px tall with a bottom border in #EDE4CC. Hover background changes to cream #F5EFE0. Genre category lists in the sidebar use a simple vertical stack with 8px vertical spacing, 14px regular body text, and a leading amber dot indicator for selected state. Bestseller lists show rank numbers in large muted 32px light-weight navy as a decorative left element.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "structural_pattern": "<ul class='book-list'><li class='book-list__item'><img class='book-list__thumb'/><div class='book-list__meta'><h4 class='book-list__title'/><p class='book-list__author'/><span class='book-list__price'/></div><button class='btn btn-secondary btn-sm'/></li></ul>"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     }
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   ],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "typography": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "font_families": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "heading": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "visual_style": "Classic literary serif with elegant contrast between thick and thin strokes. Conveys authority, heritage, and intellectual prestige. Ideal for book titles, hero headlines, and section headers. Slightly condensed letterforms add editorial gravitas.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "recommended": "Playfair Display",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "fallback": "Georgia, 'Times New Roman', serif"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "body": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "visual_style": "Warm humanist sans-serif with open apertures and generous x-height for optimal readability in long-form book descriptions and UI text. Friendly yet professional — approachable without being juvenile. Excellent legibility at small sizes for metadata like author names and prices.",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "recommended": "Source Sans 3",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]         "fallback": "'Helvetica Neue', Arial, sans-serif"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "code": "'Fira Code', 'Courier New', monospace"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "font_sizes": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "h1": "64px",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "h2": "42px",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "h3": "28px",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "body": "16px",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "small": "13px"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "font_weights": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "light": "300",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "regular": "400",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "medium": "500",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "semibold": "600",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "bold": "700"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "line_heights": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "tight": "1.2",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "normal": "1.5",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]       "relaxed": "1.75"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     }
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "spacing_system": {
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "base_unit": "8px",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px", "96px"],
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "component_padding": "16px horizontal and 12px vertical for most components; 24px for cards; 48px for section containers on desktop",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "section_margin": "96px top and bottom on desktop, 64px on tablet, 48px on mobile"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   },
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   "interaction_hints": [
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Book card hover: 300ms ease-out transform translateY(-4px) with shadow elevation — creates a physical 'picking up a book' sensation",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Add to Cart button: brief scale(0.96) press animation followed by a cart icon shake and counter increment with a +1 fade-up micro-animation",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Navigation underline: amber line slides from left on hover using CSS transform scaleX from 0 to 1, 200ms ease",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Page transitions: subtle fade-in opacity 0 to 1 over 250ms when navigating between pages",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Image lazy load: books fade in from a warm skeleton shimmer (#EDE4CC animated gradient) to preserve layout during load",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Search: expanding search bar animates width from 40px icon to full 320px input with a simultaneous opacity fade, 350ms cubic-bezier",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Filter sidebar: smooth slide-in drawer on mobile with 400ms ease-in-out and a 40% opacity backdrop overlay",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Star rating on hover: stars fill sequentially left to right with a 50ms stagger delay each, amber fill color",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Wishlist heart: filled heart icon animates with a quick scale(1.3) bounce on toggle with a particle burst effect in amber",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Scroll behavior: smooth scroll-snap on the genre category strip; parallax depth at 0.3x rate on hero background illustration",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Toast notifications: slide in from top-right with ease-out 300ms, auto-dismiss after 4 seconds with a progress bar in amber",
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]     "Accordion FAQ sections on About/Help pages: smooth max-height transition at 400ms ease"
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image]   ]
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image] }
+[2026-03-28 10:59:54] [DEBUG] [Analyze Design Image] ----------------------------------------
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] Successfully generated default design analysis
+
+Completed: 2026-03-28 10:59:54.496549
+Duration: 80.47 seconds
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] 
+=== Design Analysis Summary ===
+
+Visual Features:
+  Style: Warm literary modernism — a sophisticated blend of editorial publishing aesthetics and clean digital design. The style evokes the tactile warmth of physical bookstores through rich cream backgrounds, deep ink-navy typography, and amber-gold accents, while maintaining crisp modern usability. Think of a well-curated independent bookshop translated into pixels: inviting, intellectual, and trustworthy.
+  Hierarchy: Hierarchy established through a strong typographic scale using a high-contrast serif heading font paired with a humanist sans-serif body. Featured content uses full-bleed editorial imagery with overlaid text. Section importance communicated via background warmth — hero sections use deep navy, feature sections use warm cream, secondary sections use soft ivory. Size contrast is dramatic (h1 at 64px vs body at 16px) to guide attention clearly.
+
+Color Scheme:
+  Primary: #1B2B4B, #2E4472
+  Secondary: #F5EFE0, #EDE4CC
+  Accent: #C8843A
+  Neutral: #6B7A99, #B8C4D8, #F9F7F2
+  Semantic: 4 colors defined
+
+Layout Characteristics:
+  Grid: 12-column CSS Grid with a max-width container of 1280px, auto-centering with 24px gutters on desktop. Switches to 8-column at 1024px, 4-column at 768px, and single-column at 480px. Book grids specifically use CSS Grid auto-fill with minmax(220px, 1fr) for fluid responsiveness without breakpoint juggling.
+  Pattern: Editorial Z-pattern on homepage with alternating content blocks. Hero is full-width cinematic with left-aligned text. Below the fold, content alternates between left-heavy text with right image and right-heavy featured book grids. Product listing pages use an F-pattern with left sidebar filters and a dominant right content grid.
+
+UI Patterns: 5 patterns identified
+  - button
+  - card
+  - form
+
+Typography:
+  Heading Font: {'visual_style': 'Classic literary serif with elegant contrast between thick and thin strokes. Conveys authority, heritage, and intellectual prestige. Ideal for book titles, hero headlines, and section headers. Slightly condensed letterforms add editorial gravitas.', 'recommended': 'Playfair Display', 'fallback': "Georgia, 'Times New Roman', serif"}
+  Body Font: {'visual_style': 'Warm humanist sans-serif with open apertures and generous x-height for optimal readability in long-form book descriptions and UI text. Friendly yet professional — approachable without being juvenile. Excellent legibility at small sizes for metadata like author names and prices.', 'recommended': 'Source Sans 3', 'fallback': "'Helvetica Neue', Arial, sans-serif"}
+
+Spacing System:
+  Base Unit: 8px
+  Scale: 4px, 8px, 16px, 24px, 32px
+
+Interaction Hints: 12 patterns
+  - Book card hover: 300ms ease-out transform translateY(-4px) with shadow elevation — creates a physical 'picking up a book' sensation
+  - Add to Cart button: brief scale(0.96) press animation followed by a cart icon shake and counter increment with a +1 fade-up micro-animation
+  - Navigation underline: amber line slides from left on hover using CSS transform scaleX from 0 to 1, 200ms ease
+[2026-03-28 10:59:54] [INFO] [Analyze Design Image] ✅ Successfully analyzed design image
+
+Completed: 2026-03-28 10:59:54.501724
+Duration: 80.48 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 12:12:40.577842
+================================================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Start Time: 2026-03-28 12:12:40.577842
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 12:12:40.582845
+================================================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Start Time: 2026-03-28 12:12:40.582845
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] No design image provided - using text-based analysis
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] API Call: Generate Default Design Analysis
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Additional Args: {
+  "website_type": "online_bookstore_website"
+}
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] You are a senior UI/UX designer. Create a modern, professional design specification for a online_bookstore_website.
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Choose an appropriate visual style, color scheme, typography, and layout that would work well for this type of website.
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Be creative and specific with colors and fonts - don't use generic defaults.
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] 
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] Return your design in JSON format:
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "success": "#hex",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "error": "#hex",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "warning": "#hex",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "info": "#hex"
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         }
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed content block arrangement",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "content_density": "Visual density description",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "visual_flow": "How the eye moves through the design"
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         {"pattern_type": "button", "visual_description": "Button appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         {"pattern_type": "card", "visual_description": "Card appearance details", "structural_pattern": "HTML structure"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         {"pattern_type": "form", "visual_description": "Form element styling", "structural_pattern": "Form layout pattern"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         {"pattern_type": "navigation", "visual_description": "Nav visual style", "structural_pattern": "Nav HTML pattern"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         {"pattern_type": "list", "visual_description": "List item styling", "structural_pattern": "List HTML pattern"}
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     ],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "heading": {"visual_style": "Heading font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "body": {"visual_style": "Body font description", "recommended": "Google Font name", "fallback": "Fallback font"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]             "code": "Monospace font"
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "font_sizes": {"h1": "size", "h2": "size", "h3": "size", "body": "size", "small": "size"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "font_weights": {"light": "300", "regular": "400", "medium": "500", "semibold": "600", "bold": "700"},
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "line_heights": {"tight": "1.2", "normal": "1.5", "relaxed": "1.75"}
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "component_padding": "Common padding",
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]         "section_margin": "Common margin"
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     },
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image]     "interaction_hints": ["Hover effects", "Transition patterns", "Animation suggestions"]
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] }
+[2026-03-28 12:12:40] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 12:12:42] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover The Silent Patient psychological thriller mystery': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:42] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1544947950-fa07a... (search failed, keeping original)
+[2026-03-28 12:12:45] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover In the Woods dark atmospheric mystery novel': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:45] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1512820790803-83... (search failed, keeping original)
+[2026-03-28 12:12:47] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover Gone Girl thriller suspense novel': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:47] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1543002588-bfa74... (search failed, keeping original)
+[2026-03-28 12:12:49] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover The Girl with the Dragon Tattoo crime thriller': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:49] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1589829085413-56... (search failed, keeping original)
+[2026-03-28 12:12:52] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover Big Little Lies mystery novel': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:52] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1495640388908-05... (search failed, keeping original)
+[2026-03-28 12:12:54] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover Dune science fiction desert planet': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:54] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1462275646964-a0... (search failed, keeping original)
+[2026-03-28 12:12:56] [WARNING] [Analyze Design Image]   ⚠️ Error searching local service for 'book cover Project Hail Mary science fiction space astronaut': Cannot connect to host localhost:8001 ssl:default [The remote computer refused the network connection]
+[2026-03-28 12:12:56] [WARNING] [Analyze Design Image]   Skipped image: https://images.unsplash.com/photo-1614728894747-a8... (search failed, keeping original)
+[2026-03-28 12:12:57] [ERROR] [Analyze Design Image] Failed to generate default design analysis: All 5 API attempts failed (model: claude-sonnet-4-6): Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Schemas contains too many optional parameters (42), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24).'}, 'request_id': 'req_011CZUbBWK1Ys7KWCNx4ctMn'}
+[2026-03-28 12:12:57] [ERROR] [Analyze Design Image] Stack trace:
+Traceback (most recent call last):
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\llm_caller.py", line 480, in _execute_anthropic_with_retry_async
+    response = await client.messages.create(**request_params)
+  File "C:\Users\Even\.conda\envs\infiniteweb\lib\site-packages\anthropic\resources\messages\messages.py", line 2443, in create
+    return await self._post(
+  File "C:\Users\Even\.conda\envs\infiniteweb\lib\site-packages\anthropic\_base_client.py", line 1992, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "C:\Users\Even\.conda\envs\infiniteweb\lib\site-packages\anthropic\_base_client.py", line 1777, in request
+    raise self._make_status_error_from_response(err.response) from None
+anthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Schemas contains too many optional parameters (42), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24).'}, 'request_id': 'req_011CZUbBWK1Ys7KWCNx4ctMn'}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_design_analyzer.py", line 389, in _generate_default_analysis
+    result, usage_info = await call_openai_api_json_async(
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\llm_caller.py", line 911, in call_openai_api_json_async
+    return await call_openai_api_async(messages, max_tokens, max_retries, response_format={"type": "json_object"}, reasoning_effort=reasoning_effort, model=model, stage=stage, json_schema=json_schema)
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\llm_caller.py", line 881, in call_openai_api_async
+    return await _execute_anthropic_with_retry_async(client, request_params, deployment, max_retries, stage, validate_json=needs_json_validation)
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\llm_caller.py", line 516, in _execute_anthropic_with_retry_async
+    raise Exception(f"All {max_retries} API attempts failed (model: {deployment}): {e}")
+Exception: All 5 API attempts failed (model: claude-sonnet-4-6): Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Schemas contains too many optional parameters (42), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24).'}, 'request_id': 'req_011CZUbBWK1Ys7KWCNx4ctMn'}
+
+[2026-03-28 12:12:57] [ERROR] [Analyze Design Image] ❌ Failed - API Response: Generate Default Design Analysis
+[2026-03-28 12:12:57] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 12:12:57] [ERROR] [Analyze Design Image] Error: All 5 API attempts failed (model: claude-sonnet-4-6): Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Schemas contains too many optional parameters (42), which would make grammar compilation inefficient. Reduce the number of optional parameters in your tool schemas (limit: 24).'}, 'request_id': 'req_011CZUbBWK1Ys7KWCNx4ctMn'}
+
+Completed: 2026-03-28 12:12:57.148278
+Duration: 16.57 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 13:12:29.241623
+================================================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Start Time: 2026-03-28 13:12:29.241623
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 🖼️ Analyzing design image for visual characteristics...
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 13:12:29.247299
+================================================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Start Time: 2026-03-28 13:12:29.247299
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 🖼️ Analyzing design image: resource/music.png
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] API Call: Analyze Design Image
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Additional Args: {
+  "image_path": "resource/music.png"
+}
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Prompt:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] You are a senior UI/UX design analyst. Analyze the provided design image in detail to extract all visual characteristics, design patterns, and layout principles.
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Website Type: online_bookstore_website
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] **ANALYSIS TASKS:**
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 1. **Visual Features Analysis**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Identify the overall visual style (modern, minimalist, vibrant, corporate, etc.)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Describe visual hierarchy and focal points
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Note use of whitespace and visual breathing room
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Identify any unique visual elements or patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 2. **Color Scheme Extraction**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Primary colors (main brand colors)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Secondary colors (supporting colors)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Accent colors (for CTAs, highlights)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Neutral colors (backgrounds, text, borders)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Semantic colors (success, error, warning, info)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Provide exact color values if possible
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 3. **Layout Characteristics**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Grid system (12-column, custom, etc.)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Layout patterns (sidebar, centered, full-width)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Section organization and flow
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Responsive design hints
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Alignment principles used
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - **Content Arrangement**: Describe in detail how content blocks are arranged (e.g., "linear top-to-bottom flow with alternating full-width and two-column sections")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - **Space Allocation**: How space is distributed among elements (e.g., "main content area occupies top 60% of viewport, followed by evenly distributed card grid")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - **Content Density**: Visual density and whitespace usage (e.g., "spacious layout with generous padding between sections" or "compact information-dense design")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - **Visual Flow**: How the eye moves through the design (e.g., "Z-pattern starting from logo, across navigation, down to main content")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 4. **UI Patterns Identification** (describe BOTH visual appearance AND structural patterns):
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - For each UI component type, describe:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]      a. Visual appearance in detail (specific shapes, shadows, borders, spacing - not just "rounded" but "rounded with 4px radius")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]      b. Structural HTML patterns you would expect (e.g., "buttons as styled links", "cards with header bars")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Button styles: shape with specific details, typical structure
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Card/container styles: shadow/border treatment, internal organization
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Form element designs: input styling, label placement, grouping patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Navigation patterns: orientation, structure, active state treatment
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - List patterns: item density, separator style, thumbnail placement
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 5. **Typography Analysis**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Font visual characteristics observed in design (e.g., "geometric sans-serif with high x-height", "elegant serif with thin strokes", "bold condensed display font")
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Recommended Google Fonts that match the observed style (prefer diverse, distinctive fonts over common ones like Montserrat, Open Sans, Roboto, Arial)
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Font size hierarchy
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Font weights used
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Line height patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Text alignment preferences
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 6. **Spacing System**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Base spacing unit
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Padding patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Margin patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Component spacing
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Section spacing
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 7. **Interaction Hints**:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Hover state indicators
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Active/selected states
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Transition/animation suggestions
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]    - Micro-interaction patterns
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Return your analysis in JSON format:
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "visual_features": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "overall_style": "Description of the overall visual style",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "visual_hierarchy": "How visual hierarchy is established",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "whitespace_usage": "How whitespace is used",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "unique_elements": ["List of unique visual elements"]
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "color_scheme": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "primary": ["#hex1", "#hex2"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "secondary": ["#hex3", "#hex4"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "accent": ["#hex5"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "neutral": ["#hex6", "#hex7", "#hex8"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "semantic": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "success": "#hex9",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "error": "#hex10",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "warning": "#hex11",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "info": "#hex12"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         }
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "layout_characteristics": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "grid_system": "Type of grid system",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "layout_pattern": "Main layout pattern",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "section_organization": "How sections are organized",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "alignment": "Alignment principles",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "responsive_hints": ["Responsive design observations"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "content_arrangement": "Detailed description of how content blocks are arranged in the design. Be specific - describe the actual visual structure observed, such as 'linear top-to-bottom flow with alternating full-width and two-column content sections' or 'asymmetric layout with dominant left sidebar and stacked content cards on right'",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "space_allocation": "How space is distributed among visual elements. Describe proportions and relationships, such as 'header and main content area occupy top portion of viewport with minimal padding, followed by dense grid of equally-sized product cards' or 'generous 40% whitespace margins framing centered content column'",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "content_density": "Description of visual density and whitespace usage. Be specific about the observed density level, such as 'spacious editorial layout with ample breathing room between sections and large margins' or 'compact information-dense interface maximizing content per viewport'",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "visual_flow": "How the eye naturally moves through the design. Describe the visual path created by the layout, such as 'Z-pattern starting from logo, across main navigation, down to primary content area, then scanning feature cards left-to-right' or 'strong vertical flow with centered focal points drawing eye downward'"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "ui_patterns": [
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "pattern_type": "button",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "visual_description": "Describe the button's complete visual appearance: shape (e.g., 'rounded rectangle with 4px radius', 'pill-shaped with full rounding', 'sharp rectangular corners'), typical sizes, border treatment, and any skeuomorphic or flat design characteristics",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "structural_pattern": "Describe how buttons are typically structured in the HTML (e.g., 'simple <button> with icon + text', 'link styled as button', 'button inside wrapper div')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "pattern_type": "card",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "visual_description": "Describe the card's visual treatment: shadow style (e.g., 'no shadow, border-based separation', 'subtle drop shadow', 'prominent elevation'), border characteristics, corner treatment, and padding approach",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "structural_pattern": "Describe typical card structure (e.g., 'header bar + content area', 'image-first with text overlay', 'bordered box with title strip')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "pattern_type": "form",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "visual_description": "Describe form element styling: input field appearance, label positioning (above/inline/floating), validation feedback style, and overall form density",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "structural_pattern": "Describe form layout patterns (e.g., 'stacked labels with full-width inputs', 'inline label-input pairs', 'fieldset-grouped sections')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "pattern_type": "navigation",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "visual_description": "Describe navigation visual style: orientation, spacing, active state indicators, and overall design character",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "structural_pattern": "Describe navigation HTML patterns (e.g., 'simple ul/li list', 'tab-bar with buttons', 'dropdown-based menu')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "pattern_type": "list",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "visual_description": "Describe list item styling: density, separator style, thumbnail/icon treatment, and visual hierarchy within items",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "structural_pattern": "Describe list HTML patterns (e.g., 'table-based rows', 'flexbox media objects', 'grid cards')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         }
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     ],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "typography": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "font_families": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "heading": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "visual_style": "Describe the visual characteristics of heading fonts observed in the design (e.g., 'bold geometric sans-serif', 'elegant high-contrast serif', 'playful rounded display')",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "recommended": "A specific Google Font that matches this style (avoid overused fonts like Montserrat, Open Sans, Roboto, Arial - prefer distinctive alternatives like Poppins, Playfair Display, Space Grotesk, Lora, Raleway, Merriweather, DM Sans, Libre Franklin, etc.)",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "fallback": "Web-safe fallback font (e.g., 'Georgia, serif' or 'Helvetica, sans-serif')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "body": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "visual_style": "Describe body text font characteristics observed (e.g., 'clean humanist sans-serif', 'readable transitional serif', 'neutral grotesque')",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "recommended": "A specific Google Font for body text (avoid overused fonts - prefer distinctive options like Source Sans 3, Nunito, Libre Baskerville, Work Sans, IBM Plex Sans, Karla, etc.)",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]                 "fallback": "Web-safe fallback font"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "code": "Font family for code if any (e.g., 'JetBrains Mono', 'Fira Code', 'Source Code Pro')"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "font_sizes": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "h1": "size",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "h2": "size",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "h3": "size",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "body": "size",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "small": "size"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "font_weights": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "light": "300",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "regular": "400",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "medium": "500",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "semibold": "600",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "bold": "700"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "line_heights": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "tight": "1.2",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "normal": "1.5",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]             "relaxed": "1.75"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         }
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "spacing_system": {
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "base_unit": "8px",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "scale": ["4px", "8px", "16px", "24px", "32px", "48px", "64px"],
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "component_padding": "Common padding for components",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "section_margin": "Common margin between sections"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     },
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     "interaction_hints": [
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "Hover effects observed",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "Transition patterns",
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]         "Animation suggestions"
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image]     ]
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] }
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] 
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ----------------------------------------
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] ✅ Success - API Response: Analyze Design Image
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 13:12:29] [ERROR] [Analyze Design Image] Failed to analyze design image: 'NoneType' object has no attribute 'get'
+[2026-03-28 13:12:29] [ERROR] [Analyze Design Image] Stack trace:
+Traceback (most recent call last):
+  File "C:\Users\Even\Unimelb\(Flint) Infinite-web\Workspace\Repositories\infinite-web\InfiniteWeb\src\tdd_design_analyzer.py", line 273, in analyze_design
+    visual_features=analysis_data.get("visual_features", {}),
+AttributeError: 'NoneType' object has no attribute 'get'
+
+[2026-03-28 13:12:29] [ERROR] [Analyze Design Image] ❌ Failed - API Response: Analyze Design Image
+[2026-03-28 13:12:29] [INFO] [Analyze Design Image] Call ID: call_001
+[2026-03-28 13:12:29] [ERROR] [Analyze Design Image] Error: 'NoneType' object has no attribute 'get'
+
+Completed: 2026-03-28 13:12:29.393230
+Duration: 0.15 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 14:05:33.890360
+================================================================================
+[2026-03-28 14:05:33] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 14:05:33] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 14:05:33] [INFO] [Analyze Design Image] Start Time: 2026-03-28 14:05:33.890360
+[2026-03-28 14:05:33] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 14:05:33] [INFO] [Analyze Design Image] ⏭️ No design image provided — skipping visual analysis, using defaults
+
+Completed: 2026-03-28 14:05:33.898094
+Duration: 0.01 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 14:40:38.384985
+================================================================================
+[2026-03-28 14:40:38] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 14:40:38] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 14:40:38] [INFO] [Analyze Design Image] Start Time: 2026-03-28 14:40:38.384985
+[2026-03-28 14:40:38] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 14:40:38] [INFO] [Analyze Design Image] ⏭️ No design image provided — skipping visual analysis, using defaults
+
+Completed: 2026-03-28 14:40:38.390995
+Duration: 0.01 seconds
+Stage: Analyze Design Image
+Category: frontend
+Started: 2026-03-28 15:03:20.095023
+================================================================================
+[2026-03-28 15:03:20] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 15:03:20] [INFO] [Analyze Design Image] Stage Started: Analyze Design Image (frontend)
+[2026-03-28 15:03:20] [INFO] [Analyze Design Image] Start Time: 2026-03-28 15:03:20.095023
+[2026-03-28 15:03:20] [INFO] [Analyze Design Image] ============================================================
+[2026-03-28 15:03:20] [INFO] [Analyze Design Image] ⏭️ No design image provided — skipping visual analysis, using defaults
+
+Completed: 2026-03-28 15:03:20.100080
+Duration: 0.01 seconds

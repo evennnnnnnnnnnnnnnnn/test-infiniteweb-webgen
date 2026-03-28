@@ -1,0 +1,237 @@
+Timing Log for Parallel Execution Verification
+Started at 2026-03-27 21:40:49.392201
+================================================================================
+[2026-03-27 21:40:49.398] [PREPARE] [START] Generate Tasks
+[2026-03-27 21:41:27.566] [PREPARE] [END] Generate Tasks
+[2026-03-27 21:41:27.567] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 21:51:13.238] [PREPARE] [START] Generate Tasks
+[2026-03-27 21:51:55.899] [PREPARE] [END] Generate Tasks
+[2026-03-27 21:51:55.900] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 21:53:14.175] [PREPARE] [END] Design Primary Architecture
+[2026-03-27 21:53:14.175] [PREPARE] [START] Extract Data Models
+[2026-03-27 22:01:48.467] [PREPARE] [START] Generate Tasks
+[2026-03-27 22:02:32.934] [PREPARE] [END] Generate Tasks
+[2026-03-27 22:02:32.935] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 22:03:21.529] [PREPARE] [END] Design Primary Architecture
+[2026-03-27 22:03:21.530] [PREPARE] [START] Extract Data Models
+[2026-03-27 22:04:08.855] [PREPARE] [END] Extract Data Models
+[2026-03-27 22:04:08.856] [PREPARE] [START] Design Interfaces
+[2026-03-27 22:05:57.731] [PREPARE] [END] Design Interfaces
+[2026-03-27 22:05:57.734] [BACKEND] [START] Generate Website Data
+[2026-03-27 22:05:58.011] [FRONTEND] [START] Design Complete Architecture
+[2026-03-27 22:07:55.432] [FRONTEND] [END] Design Complete Architecture
+[2026-03-27 22:07:55.433] [FRONTEND] [START] Design Page Functionality
+[2026-03-27 22:15:47.422] [PREPARE] [START] Generate Tasks
+[2026-03-27 22:16:26.079] [PREPARE] [END] Generate Tasks
+[2026-03-27 22:16:26.080] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 22:17:01.511] [PREPARE] [END] Design Primary Architecture
+[2026-03-27 22:17:01.512] [PREPARE] [START] Extract Data Models
+[2026-03-27 22:17:39.481] [PREPARE] [END] Extract Data Models
+[2026-03-27 22:17:39.482] [PREPARE] [START] Design Interfaces
+[2026-03-27 22:19:17.321] [PREPARE] [END] Design Interfaces
+[2026-03-27 22:19:17.353] [BACKEND] [START] Generate Website Data
+[2026-03-27 22:19:17.576] [FRONTEND] [START] Design Complete Architecture
+[2026-03-27 22:20:58.593] [FRONTEND] [END] Design Complete Architecture
+[2026-03-27 22:20:58.594] [FRONTEND] [START] Design Page Functionality
+[2026-03-27 23:17:02.130] [PREPARE] [START] Generate Tasks
+[2026-03-27 23:18:10.797] [PREPARE] [START] Generate Tasks
+[2026-03-27 23:19:50.080] [PREPARE] [START] Generate Tasks
+[2026-03-27 23:21:40.525] [PREPARE] [START] Generate Tasks
+[2026-03-27 23:22:42.887] [PREPARE] [END] Generate Tasks
+[2026-03-27 23:22:42.888] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 23:23:23.814] [PREPARE] [END] Design Primary Architecture
+[2026-03-27 23:23:23.814] [PREPARE] [START] Extract Data Models
+[2026-03-27 23:24:36.819] [PREPARE] [END] Extract Data Models
+[2026-03-27 23:24:36.820] [PREPARE] [START] Design Interfaces
+[2026-03-27 23:30:48.639] [PREPARE] [END] Design Interfaces
+[2026-03-27 23:30:48.642] [BACKEND] [START] Generate Website Data
+[2026-03-27 23:30:48.765] [FRONTEND] [START] Design Complete Architecture
+[2026-03-27 23:32:40.708] [FRONTEND] [END] Design Complete Architecture
+[2026-03-27 23:32:40.708] [FRONTEND] [START] Design Page Functionality
+[2026-03-27 23:34:16.241] [FRONTEND] [END] Design Page Functionality
+[2026-03-27 23:34:16.242] [FRONTEND] [START] Analyze Design Image
+[2026-03-27 23:53:19.599] [PREPARE] [START] Generate Tasks
+[2026-03-27 23:54:16.102] [PREPARE] [END] Generate Tasks
+[2026-03-27 23:54:16.103] [PREPARE] [START] Design Primary Architecture
+[2026-03-27 23:55:00.202] [PREPARE] [END] Design Primary Architecture
+[2026-03-27 23:55:00.202] [PREPARE] [START] Extract Data Models
+[2026-03-28 00:04:07.483] [PREPARE] [START] Generate Tasks
+[2026-03-28 00:05:01.428] [PREPARE] [END] Generate Tasks
+[2026-03-28 00:05:01.429] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 00:05:42.275] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 00:05:42.276] [PREPARE] [START] Extract Data Models
+[2026-03-28 00:07:38.605] [PREPARE] [END] Extract Data Models
+[2026-03-28 00:07:38.606] [PREPARE] [START] Design Interfaces
+[2026-03-28 00:09:37.827] [PREPARE] [END] Design Interfaces
+[2026-03-28 00:09:37.831] [BACKEND] [START] Generate Website Data
+[2026-03-28 00:09:38.052] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 00:11:42.554] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 00:11:42.555] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 00:13:27.304] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 00:13:27.305] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 00:14:42.084] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 00:14:42.085] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 00:16:46.102] [FRONTEND] [END] Design Page Layouts
+[2026-03-28 00:16:46.103] [FRONTEND] [START] Generate Page Framework
+[2026-03-28 00:20:17.836] [BACKEND] [END] Generate Website Data
+[2026-03-28 00:20:17.837] [BACKEND] [START] Replace Data Resources
+[2026-03-28 00:21:42.228] [FRONTEND] [END] Generate Page Framework
+[2026-03-28 00:21:42.229] [FRONTEND] [START] Generate Pages
+[2026-03-28 00:22:19.302] [BACKEND] [END] Replace Data Resources
+[2026-03-28 00:22:19.302] [BACKEND] [START] Parallel Generation
+[2026-03-28 00:41:01.590] [PREPARE] [START] Generate Tasks
+[2026-03-28 00:42:02.341] [PREPARE] [END] Generate Tasks
+[2026-03-28 00:42:02.342] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 00:42:44.609] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 00:42:44.609] [PREPARE] [START] Extract Data Models
+[2026-03-28 00:44:00.639] [PREPARE] [END] Extract Data Models
+[2026-03-28 00:44:00.640] [PREPARE] [START] Design Interfaces
+[2026-03-28 00:50:18.132] [PREPARE] [END] Design Interfaces
+[2026-03-28 00:50:18.137] [BACKEND] [START] Generate Website Data
+[2026-03-28 00:50:18.305] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 00:51:57.365] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 00:51:57.366] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 00:53:18.817] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 00:53:18.818] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 00:54:31.317] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 00:54:31.318] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 00:56:23.233] [FRONTEND] [END] Design Page Layouts
+[2026-03-28 00:56:23.233] [FRONTEND] [START] Generate Page Framework
+[2026-03-28 00:58:01.492] [FRONTEND] [END] Generate Page Framework
+[2026-03-28 00:58:01.493] [FRONTEND] [START] Generate Pages
+[2026-03-28 10:53:59.412] [PREPARE] [START] Generate Tasks
+[2026-03-28 10:54:13.697] [PREPARE] [END] Generate Tasks
+[2026-03-28 10:54:13.697] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 10:54:32.976] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 10:54:32.977] [PREPARE] [START] Extract Data Models
+[2026-03-28 10:55:02.362] [PREPARE] [END] Extract Data Models
+[2026-03-28 10:55:02.363] [PREPARE] [START] Design Interfaces
+[2026-03-28 10:56:00.189] [PREPARE] [END] Design Interfaces
+[2026-03-28 10:56:00.194] [BACKEND] [START] Generate Website Data
+[2026-03-28 10:56:00.427] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 10:56:39.500] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 10:56:39.500] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 10:57:13.366] [BACKEND] [END] Generate Website Data
+[2026-03-28 10:57:13.367] [BACKEND] [START] Replace Data Resources
+[2026-03-28 10:57:59.673] [BACKEND] [END] Replace Data Resources
+[2026-03-28 10:57:59.673] [BACKEND] [START] Parallel Generation
+[2026-03-28 10:58:34.021] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 10:58:34.022] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 10:59:54.503] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 10:59:54.504] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 11:28:34.888] [PREPARE] [START] Generate Tasks
+[2026-03-28 11:36:41.853] [PREPARE] [START] Generate Tasks
+[2026-03-28 11:36:56.955] [PREPARE] [END] Generate Tasks
+[2026-03-28 11:36:56.956] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 11:37:15.672] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 11:37:15.673] [PREPARE] [START] Extract Data Models
+[2026-03-28 11:37:38.752] [PREPARE] [END] Extract Data Models
+[2026-03-28 11:37:38.753] [PREPARE] [START] Design Interfaces
+[2026-03-28 12:08:53.885] [PREPARE] [START] Generate Tasks
+[2026-03-28 12:09:05.677] [PREPARE] [END] Generate Tasks
+[2026-03-28 12:09:05.677] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 12:09:20.340] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 12:09:20.341] [PREPARE] [START] Extract Data Models
+[2026-03-28 12:09:33.095] [PREPARE] [END] Extract Data Models
+[2026-03-28 12:09:33.095] [PREPARE] [START] Design Interfaces
+[2026-03-28 12:10:27.588] [PREPARE] [END] Design Interfaces
+[2026-03-28 12:10:27.592] [BACKEND] [START] Generate Website Data
+[2026-03-28 12:10:27.739] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 12:11:05.126] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 12:11:05.126] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 12:12:17.510] [BACKEND] [END] Generate Website Data
+[2026-03-28 12:12:17.510] [BACKEND] [START] Replace Data Resources
+[2026-03-28 12:12:40.576] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 12:12:40.577] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 12:57:43.434] [PREPARE] [START] Generate Tasks
+[2026-03-28 12:58:43.075] [PREPARE] [END] Generate Tasks
+[2026-03-28 12:58:43.075] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 13:00:12.814] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 13:00:12.815] [PREPARE] [START] Extract Data Models
+[2026-03-28 13:02:06.225] [PREPARE] [END] Extract Data Models
+[2026-03-28 13:02:06.226] [PREPARE] [START] Design Interfaces
+[2026-03-28 13:05:52.356] [PREPARE] [END] Design Interfaces
+[2026-03-28 13:05:52.360] [BACKEND] [START] Generate Website Data
+[2026-03-28 13:05:52.586] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 13:08:38.380] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 13:08:38.381] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 13:09:11.494] [BACKEND] [END] Generate Website Data
+[2026-03-28 13:09:11.495] [BACKEND] [START] Replace Data Resources
+[2026-03-28 13:10:59.940] [BACKEND] [END] Replace Data Resources
+[2026-03-28 13:10:59.941] [BACKEND] [START] Parallel Generation
+[2026-03-28 13:12:29.240] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 13:12:29.241] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 13:48:48.158] [PREPARE] [START] Generate Tasks
+[2026-03-28 13:50:20.099] [PREPARE] [END] Generate Tasks
+[2026-03-28 13:50:20.101] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 13:52:46.799] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 13:52:46.800] [PREPARE] [START] Extract Data Models
+[2026-03-28 13:54:40.266] [PREPARE] [END] Extract Data Models
+[2026-03-28 13:54:40.266] [PREPARE] [START] Design Interfaces
+[2026-03-28 13:58:12.079] [PREPARE] [END] Design Interfaces
+[2026-03-28 13:58:12.084] [BACKEND] [START] Generate Website Data
+[2026-03-28 13:58:12.293] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 14:00:52.166] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 14:00:52.168] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 14:05:33.889] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 14:05:33.890] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 14:05:33.900] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 14:05:33.901] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 14:06:49.602] [BACKEND] [END] Generate Website Data
+[2026-03-28 14:06:49.603] [BACKEND] [START] Replace Data Resources
+[2026-03-28 14:07:41.531] [BACKEND] [END] Replace Data Resources
+[2026-03-28 14:07:41.534] [BACKEND] [START] Parallel Generation
+[2026-03-28 14:08:32.952] [FRONTEND] [END] Design Page Layouts
+[2026-03-28 14:08:32.953] [FRONTEND] [START] Generate Page Framework
+[2026-03-28 14:22:48.618] [PREPARE] [START] Generate Tasks
+[2026-03-28 14:25:36.601] [PREPARE] [START] Generate Tasks
+[2026-03-28 14:27:28.580] [PREPARE] [END] Generate Tasks
+[2026-03-28 14:27:28.580] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 14:29:19.478] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 14:29:19.478] [PREPARE] [START] Extract Data Models
+[2026-03-28 14:30:59.577] [PREPARE] [END] Extract Data Models
+[2026-03-28 14:30:59.578] [PREPARE] [START] Design Interfaces
+[2026-03-28 14:34:03.850] [PREPARE] [END] Design Interfaces
+[2026-03-28 14:34:03.854] [BACKEND] [START] Generate Website Data
+[2026-03-28 14:34:04.030] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 14:36:52.719] [BACKEND] [END] Generate Website Data
+[2026-03-28 14:36:52.720] [BACKEND] [START] Replace Data Resources
+[2026-03-28 14:37:09.055] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 14:37:09.055] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 14:37:32.162] [BACKEND] [END] Replace Data Resources
+[2026-03-28 14:37:32.163] [BACKEND] [START] Parallel Generation
+[2026-03-28 14:40:38.383] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 14:40:38.384] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 14:40:38.398] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 14:40:38.399] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 14:49:27.494] [PREPARE] [START] Generate Tasks
+[2026-03-28 14:50:42.481] [PREPARE] [END] Generate Tasks
+[2026-03-28 14:50:42.482] [PREPARE] [START] Design Primary Architecture
+[2026-03-28 14:52:37.079] [PREPARE] [END] Design Primary Architecture
+[2026-03-28 14:52:37.081] [PREPARE] [START] Extract Data Models
+[2026-03-28 14:54:16.489] [PREPARE] [END] Extract Data Models
+[2026-03-28 14:54:16.490] [PREPARE] [START] Design Interfaces
+[2026-03-28 14:58:17.690] [PREPARE] [END] Design Interfaces
+[2026-03-28 14:58:17.694] [BACKEND] [START] Generate Website Data
+[2026-03-28 14:58:17.893] [FRONTEND] [START] Design Complete Architecture
+[2026-03-28 15:00:13.840] [FRONTEND] [END] Design Complete Architecture
+[2026-03-28 15:00:13.841] [FRONTEND] [START] Design Page Functionality
+[2026-03-28 15:00:43.303] [BACKEND] [END] Generate Website Data
+[2026-03-28 15:00:43.304] [BACKEND] [START] Replace Data Resources
+[2026-03-28 15:01:38.099] [BACKEND] [END] Replace Data Resources
+[2026-03-28 15:01:38.100] [BACKEND] [START] Parallel Generation
+[2026-03-28 15:03:20.092] [FRONTEND] [END] Design Page Functionality
+[2026-03-28 15:03:20.093] [FRONTEND] [START] Analyze Design Image
+[2026-03-28 15:03:20.101] [FRONTEND] [END] Analyze Design Image
+[2026-03-28 15:03:20.102] [FRONTEND] [START] Design Page Layouts
+[2026-03-28 15:05:00.608] [BACKEND] [END] Parallel Generation
+[2026-03-28 15:05:00.608] [BACKEND] [START] Validate and Fix
+[2026-03-28 15:06:17.955] [FRONTEND] [END] Design Page Layouts
+[2026-03-28 15:06:17.955] [FRONTEND] [START] Generate Page Framework
+[2026-03-28 15:06:26.119] [FRONTEND] [END] Generate Page Framework
+[2026-03-28 15:06:26.120] [FRONTEND] [START] Generate Pages
+[2026-03-28 15:06:31.305] [BACKEND] [END] Validate and Fix
+[2026-03-28 15:17:45.067] [FRONTEND] [END] Generate Pages
+[2026-03-28 15:17:45.067] [FRONTEND] [START] Replace Page Resources
+[2026-03-28 15:18:30.508] [FRONTEND] [END] Replace Page Resources
+[2026-03-28 15:18:30.509] [FRONTEND] [START] Inject Data

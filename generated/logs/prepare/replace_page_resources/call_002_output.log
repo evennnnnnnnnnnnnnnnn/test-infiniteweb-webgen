@@ -1,0 +1,15 @@
+[2026-03-28 15:18:03] LLM Call Output
+================================================================================
+{
+  "resources": [
+    {
+      "src": "https://picsum.photos/800/180",
+      "type": "image",
+      "description": "empty state illustration books no results",
+      "width": 800,
+      "height": 180,
+      "size_category": "small"
+    }
+  ]
+}
+================================================================================

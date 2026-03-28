@@ -1,0 +1,4 @@
+[2026-03-28 15:06:26] LLM Call Output
+================================================================================
+{"error": "design_image_missing", "message": "Please upload or attach the design image (screenshot or mockup) so I can extract the exact colors, typography, spacing, and layout. Also let me know if the design includes a persistent global sidebar or any special access pages (e.g., Account, Admin) that should appear in a user avatar dropdown. If a logo image is part of the header, please provide it as well or confirm if a text-based logo should be used."}
+================================================================================

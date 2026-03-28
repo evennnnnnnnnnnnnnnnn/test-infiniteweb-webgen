@@ -1,0 +1,787 @@
+[2026-03-28 15:18:21] LLM Call Input
+================================================================================
+Analyze this HTML page (checkout.html) and identify ONLY STATIC resources that need replacement.
+
+RESOURCE TYPES TO IDENTIFY:
+1. IMAGES: static image link, like "https://placeholder.com/1200x400"
+2. AUDIO: static audio link, like "audio/background.mp3"
+3. VIDEO: static video link in <video> tags, <source> tags with video types (mp4, webm) - use type "video"
+4. IFRAME_VIDEO: static video link in <iframe> tags with YouTube/Vimeo URLs - use type "iframe_video"
+5. FILES: static file links (only with type of pdf, doc, xls) - use type "file"
+
+**CRITICAL**:
+1. Identify ONLY STATIC resources links that can be replaced with real content.
+2. File Type should Exclude business_logic.js , css files, font links(e.g., "https://fonts.gstatic.com"), html files, svg files .
+
+EXCLUDE these resources:
+- Resources with dynamic data binding (${...}, template syntax)
+- Resources inside loops or data templates
+- Resources with empty src/href (will be filled by JS)
+- Resources referencing variables or properties
+
+For each static resource:
+1. Identify the type (image/audio/video/iframe_video/file)
+2. Extract the complete URL (src, href, etc.)
+3. Generate a descriptive search query based on context
+4. For images: include width/height if available
+5. IMPORTANT: Distinguish between:
+   - "video": <video> tags needing direct MP4 links (stock footage, backgrounds)
+   - "iframe_video": <iframe> tags needing YouTube embeds (tutorials, demonstrations)
+
+IMAGE SIZE CATEGORY (for images only):
+For each image, determine its size_category:
+- "large": ONLY full-width background images, hero banners that span the entire viewport width, or page-level decorative backgrounds
+- "small": ALL other images - product images, thumbnails, avatars, icons, logos, cover images, card images, list images, profile pictures, etc.
+
+Return JSON format:
+{
+    "resources": [
+        {"src": "https://placeholder.com/1920x800", "type": "image", "description": "hero background cityscape", "width": 1920, "height": 800, "size_category": "large"},
+        {"src": "https://placeholder.com/400x300", "type": "image", "description": "product card image laptop", "width": 400, "height": 300, "size_category": "small"},
+        {"src": "audio/background.mp3", "type": "audio", "description": "ambient background music relaxing"},
+        {"src": "videos/background.mp4", "type": "video", "description": "nature landscape background video"},
+        {"src": "https://www.youtube.com/embed/dQw4w9WgXcQ", "type": "iframe_video", "description": "tutorial product demonstration"},
+        {"src": "docs/guide.pdf", "type": "file", "description": "user guide manual pdf"}
+    ]
+}
+
+HTML to analyze:
+<link rel="stylesheet" href="checkout.css">
+<script src="business_logic.js"></script>
+
+<section class="checkout-context" aria-label="Checkout Progress">
+  <nav class="stepper" data-component="checkout-stepper" role="tablist" aria-label="Checkout steps">
+    <!-- Rendered by JS -->
+  </nav>
+</section>
+
+<section class="checkout-main container" style="padding-top:24px;">
+  <div class="grid grid-12 gap-24">
+    <!-- Left Column -->
+    <div class="col col-12 col-md-7 col-lg-8">
+      <!-- Guest Start Panel -->
+      <section class="card panel" data-component="guest-start-panel" aria-labelledby="guestStartHeading" hidden>
+        <header class="panel-header">
+          <h1 id="guestStartHeading">Checkout</h1>
+          <p class="muted">You can complete your purchase without creating an account.</p>
+        </header>
+        <div class="panel-body">
+          <button class="btn btn-primary" data-action="start-guest-checkout">Checkout as Guest</button>
+          <div class="panel-actions" style="margin-top:12px;">
+            <a href="javascript:void(0)" class="link" data-action="back-to-cart">Back to Cart</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shipping Info Form -->
+      <section class="card panel" data-component="shipping-info-form" aria-labelledby="shippingInfoHeading" hidden>
+        <header class="panel-header">
+          <h2 id="shippingInfoHeading">Shipping & Contact Information</h2>
+        </header>
+        <div class="panel-body">
+          <form id="shippingForm" novalidate>
+            <fieldset class="fieldset">
+              <legend>Contact</legend>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="emailInput">Email</label>
+                  <input id="emailInput" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                  <label for="phoneInput">Phone</label>
+                  <input id="phoneInput" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Shipping Address</legend>
+              <div class="form-grid two-col">
+                <div class="form-field">
+                  <label for="firstNameInput">First name</label>
+                  <input id="firstNameInput" name="first_name" type="text" autocomplete="given-name" required>
+                </div>
+                <div class="form-field">
+                  <label for="lastNameInput">Last name</label>
+                  <input id="lastNameInput" name="last_name" type="text" autocomplete="family-name" required>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="address1Input">Address line 1</label>
+                  <input id="address1Input" name="address1" type="text" autocomplete="address-line1" required>
+                </div>
+                <div class="form-field">
+                  <label for="address2Input">Address line 2 (optional)</label>
+                  <input id="address2Input" name="address2" type="text" autocomplete="address-line2">
+                </div>
+              </div>
+              <div class="form-grid three-col">
+                <div class="form-field">
+                  <label for="cityInput">City</label>
+                  <input id="cityInput" name="city" type="text" autocomplete="address-level2" required>
+                </div>
+                <div class="form-field">
+                  <label for="stateInput">State</label>
+                  <input id="stateInput" name="state" type="text" maxlength="2" placeholder="CA" autocomplete="address-level1" required>
+                </div>
+                <div class="form-field">
+                  <label for="postalInput">Postal code</label>
+                  <input id="postalInput" name="postal_code" type="text" autocomplete="postal-code" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-action="submit-shipping-form">Continue to Shipping Method</button>
+              <a href="javascript:void(0)" class="link" data-action="back-to-cart" style="margin-left:12px;">Back to Cart</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Shipping Address Summary (read-only with edit) -->
+      <section class="card inline-summary" data-component="shipping-address-summary" aria-live="polite" hidden>
+        <div class="summary-content">
+          <div class="summary-lines" data-slot="addressText"><!-- filled by JS --></div>
+          <div class="summary-actions">
+            <button class="link" data-action="edit-shipping">Edit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shipping Method Selector -->
+      <section class="card panel" data-component="shipping-method-selector" aria-labelledby="shippingMethodHeading" hidden>
+        <header class="panel-header">
+          <h2 id="shippingMethodHeading">Choose a Shipping Method</h2>
+        </header>
+        <div class="panel-body">
+          <form id="shippingMethodForm">
+            <div class="shipping-methods" data-slot="methodsList">
+              <!-- Methods rendered here -->
+            </div>
+            <div class="form-actions" style="margin-top:16px;">
+              <button type="button" class="btn btn-primary" data-action="continue-to-payment" disabled>Continue to Payment</button>
+              <button type="button" class="btn btn-ghost" data-action="edit-shipping" style="margin-left:8px;">Edit Shipping Info</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Payment Step Panel -->
+      <section class="card panel" data-component="payment-step-panel" aria-labelledby="paymentStepHeading" hidden>
+        <header class="panel-header">
+          <h2 id="paymentStepHeading">Payment</h2>
+        </header>
+        <div class="panel-body">
+          <p>Your order is ready for payment. This demo page does not capture payment. Proceed in your integration to add a payment form or redirect.</p>
+          <div class="info-list" style="margin:16px 0;">
+            <div><strong>Selected Shipping:</strong> <span data-slot="selectedShippingSummary">—</span></div>
+            <div><strong>Order Status:</strong> <span data-slot="orderStatusText">payment_pending</span></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-action="back-to-shipping-method">Back to Shipping Method</button>
+            <a href="javascript:void(0)" class="link" data-action="back-to-cart" style="margin-left:12px;">Back to Cart</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <aside class="col col-12 col-md-5 col-lg-4">
+      <section class="card summary" data-component="order-summary" aria-labelledby="orderSummaryHeading">
+        <header class="panel-header">
+          <h2 id="orderSummaryHeading">Order Summary</h2>
+        </header>
+        <div class="panel-body">
+          <div class="summary-row">
+            <span>Items Subtotal</span>
+            <strong data-slot="subtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong data-slot="shipping">$0.00</strong>
+          </div>
+          <hr class="divider">
+          <div class="summary-row total">
+            <span>Order Total</span>
+            <strong data-slot="grandTotal">$0.00</strong>
+          </div>
+          <div class="muted" style="margin-top:8px;">
+            <small>Items in cart: <span data-slot="itemCount">0</span></small>
+          </div>
+          <div class="panel-actions" style="margin-top:16px;">
+            <a href="javascript:void(0)" class="link" data-action="back-to-cart">Back to Cart</a>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<!-- Mobile sticky subtotal bar -->
+<div class="mobile-subtotal-bar" data-component="mobile-subtotal-bar" aria-live="polite">
+  <div class="bar-content">
+    <span>Total:</span>
+    <strong data-slot="mobileGrandTotal">$0.00</strong>
+  </div>
+</div>
+
+<!-- Global Error Toasts -->
+<div class="toast-container" data-component="global-error-toast" aria-live="assertive" aria-atomic="true">
+  <!-- Toasts injected here -->
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // State
+  const state = {
+    step: 'start',
+    order: null,
+    cartSummary: null,
+    shippingMethods: [],
+    selectedShippingCode: ''
+  };
+
+  // DOM Helpers
+  const qs = (sel, root = document) => root.querySelector(sel);
+  const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const show = (el, shouldShow) => { if (!el) return; el.hidden = !shouldShow; };
+  const money = (n) => {
+    const num = Number(n || 0);
+    return num.toLocaleString(undefined, { style: 'currency', currency: 'USD' });
+  };
+
+  // Step utilities
+  const stepOrder = ['start', 'shipping_info', 'shipping_method', 'payment'];
+  const stepToIndex = (s) => Math.max(0, stepOrder.indexOf(s));
+  const maxStepForStatus = (status) => {
+    switch (status) {
+      case 'checkout_started': return 'shipping_info';
+      case 'shipping_info_provided': return 'shipping_method';
+      case 'shipping_selected': return 'payment';
+      case 'payment_pending': return 'payment';
+      default: return 'start';
+    }
+  };
+
+  const getURLStep = () => {
+    const url = new URL(window.location.href);
+    const s = url.searchParams.get('step');
+    return stepOrder.includes(s) ? s : 'start';
+  };
+
+  const setURLStep = (step, replace = false) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('step', step);
+    const target = url.pathname + '?' + url.searchParams.toString();
+    if (replace) {
+      window.history.replaceState({ step }, '', target);
+    } else {
+      window.history.pushState({ step }, '', target);
+    }
+  };
+
+  const navigateToStep = (requestedStep, useHistoryReplace = false) => {
+    // Guard against forward-only navigation
+    let finalStep = requestedStep;
+    if (!state.order) {
+      finalStep = 'start';
+    } else {
+      const maxStep = maxStepForStatus(state.order.status);
+      if (stepToIndex(requestedStep) > stepToIndex(maxStep)) {
+        finalStep = maxStep;
+      }
+    }
+    state.step = finalStep;
+    setURLStep(finalStep, useHistoryReplace);
+    // Load step-specific data lazily
+    if (finalStep === 'shipping_method') {
+      try {
+        state.shippingMethods = WebsiteSDK.getAvailableShippingMethods() || [];
+      } catch (e) {
+        showErrorToast('Failed to load shipping methods. Please try again.');
+      }
+      // Preselect from order if present
+      if (state.order && state.order.shipping_method_code) {
+        state.selectedShippingCode = state.order.shipping_method_code;
+      }
+    }
+    render();
+  };
+
+  // Rendering
+  function render() {
+    renderStepper(qs('[data-component="checkout-stepper"]'));
+    renderPanels();
+    renderOrderSummary(qs('[data-component="order-summary"]'));
+    renderMobileSubtotalBar(qs('[data-component="mobile-subtotal-bar"]'));
+    // Also update header elements if present
+    populateHeader();
+  }
+
+  function renderStepper(container) {
+    if (!container) return;
+    const steps = [
+      { key: 'start', label: 'Start' },
+      { key: 'shipping_info', label: 'Shipping Info' },
+      { key: 'shipping_method', label: 'Shipping Method' },
+      { key: 'payment', label: 'Payment' }
+    ];
+    let maxAllowed = 'start';
+    if (state.order) {
+      maxAllowed = maxStepForStatus(state.order.status);
+    }
+    const maxIdx = stepToIndex(maxAllowed);
+    const currentIdx = stepToIndex(state.step);
+
+    container.innerHTML = `
+      <ol class="stepper-list">
+        ${steps.map((st, idx) => {
+          const isActive = idx === currentIdx;
+          const isAllowed = idx <= maxIdx;
+          return `
+            <li class="step ${isActive ? 'is-active' : ''} ${isAllowed ? 'is-allowed' : 'is-disabled'}" role="tab" aria-selected="${isActive}" aria-current="${isActive ? 'step' : 'false'}">
+              <button type="button" class="step-button" data-action="goto-step" data-step="${st.key}" ${isAllowed ? '' : 'disabled'}>
+                <span class="step-index">${idx + 1}</span>
+                <span class="step-label">${st.label}</span>
+              </button>
+            </li>`;
+        }).join('')}
+      </ol>
+    `;
+  }
+
+  function renderPanels() {
+    const startPanel = qs('[data-component="guest-start-panel"]');
+    const shipFormPanel = qs('[data-component="shipping-info-form"]');
+    const shipSummary = qs('[data-component="shipping-address-summary"]');
+    const methodPanel = qs('[data-component="shipping-method-selector"]');
+    const paymentPanel = qs('[data-component="payment-step-panel"]');
+
+    const hasOrder = !!state.order;
+    const step = state.step;
+
+    show(startPanel, step === 'start' && !hasOrder);
+    show(shipFormPanel, step === 'shipping_info' && hasOrder);
+    show(shipSummary, hasOrder && (step === 'shipping_method' || step === 'payment'));
+    show(methodPanel, step === 'shipping_method' && hasOrder);
+    show(paymentPanel, step === 'payment' && hasOrder);
+
+    // Prefill shipping form if we have data
+    if (shipFormPanel && shipFormPanel.hidden === false && state.order) {
+      prefillShippingForm(shipFormPanel, state.order);
+    }
+
+    // Render shipping summary text
+    if (shipSummary && !shipSummary.hidden && state.order) {
+      const lines = [];
+      const o = state.order;
+      const name = [o.shipping_first_name, o.shipping_last_name].filter(Boolean).join(' ');
+      const addr1 = o.shipping_address1 || '';
+      const addr2 = o.shipping_address2 || '';
+      const cityStateZip = [o.shipping_city, o.shipping_state, o.shipping_postal_code].filter(Boolean).join(', ');
+      const contact = [o.email, o.phone].filter(Boolean).join(' · ');
+      lines.push(name);
+      lines.push(addr1);
+      if (addr2) lines.push(addr2);
+      lines.push(cityStateZip);
+      if (contact) lines.push(contact);
+      const target = qs('[data-slot="addressText"]', shipSummary);
+      if (target) {
+        target.innerHTML = lines.map(l => `<div>${escapeHTML(l)}</div>`).join('');
+      }
+    }
+
+    // Render shipping methods
+    if (methodPanel && !methodPanel.hidden) {
+      const list = qs('[data-slot="methodsList"]', methodPanel);
+      if (list) {
+        list.innerHTML = state.shippingMethods.map((m) => {
+          const est = (m.estimated_days_min && m.estimated_days_max)
+            ? `${m.estimated_days_min}-${m.estimated_days_max} days`
+            : (m.estimated_days_min ? `${m.estimated_days_min} days` : '');
+          const checked = state.selectedShippingCode === m.code ? 'checked' : '';
+          return `
+            <label class="ship-option">
+              <input type="radio" name="shipping_method" value="${m.code}" data-action="select-shipping-method" ${checked}>
+              <span class="ship-details">
+                <span class="ship-name">${escapeHTML(m.name)}</span>
+                <span class="ship-estimate">${escapeHTML(est)}</span>
+              </span>
+              <span class="ship-price">${money(m.cost)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+      const continueBtn = qs('[data-action="continue-to-payment"]', methodPanel);
+      if (continueBtn) continueBtn.disabled = !state.selectedShippingCode;
+    }
+
+    // Render payment panel details
+    if (paymentPanel && !paymentPanel.hidden) {
+      const shipSpan = qs('[data-slot="selectedShippingSummary"]', paymentPanel);
+      const statusSpan = qs('[data-slot="orderStatusText"]', paymentPanel);
+      if (shipSpan) {
+        const code = state.order && state.order.shipping_method_code;
+        const method = (state.shippingMethods || []).find(m => m.code === code);
+        shipSpan.textContent = method ? `${method.name} (${money(method.cost)})` : (code || '—');
+      }
+      if (statusSpan && state.order) statusSpan.textContent = state.order.status;
+    }
+  }
+
+  function renderOrderSummary(container) {
+    if (!container) return;
+    const subtotalEl = qs('[data-slot="subtotal"]', container);
+    const shippingEl = qs('[data-slot="shipping"]', container);
+    const totalEl = qs('[data-slot="grandTotal"]', container);
+    const countEl = qs('[data-slot="itemCount"]', container);
+
+    let subtotal = 0, shipping = 0, total = 0, count = 0;
+    if (state.order && typeof state.order.subtotal === 'number') {
+      subtotal = state.order.subtotal || 0;
+      shipping = state.order.shipping_total || 0;
+      total = state.order.grand_total || (subtotal + shipping);
+    } else if (state.cartSummary) {
+      subtotal = state.cartSummary.subtotal || 0;
+      shipping = state.cartSummary.shipping_total || 0;
+      total = state.cartSummary.grand_total || (subtotal + shipping);
+      count = state.cartSummary.item_count || 0;
+    }
+
+    if (subtotalEl) subtotalEl.textContent = money(subtotal);
+    if (shippingEl) shippingEl.textContent = money(shipping);
+    if (totalEl) totalEl.textContent = money(total);
+    if (countEl) countEl.textContent = String(count);
+  }
+
+  function renderMobileSubtotalBar(container) {
+    if (!container) return;
+    const totalEl = qs('[data-slot="mobileGrandTotal"]', container);
+    let total = 0;
+    if (state.order && typeof state.order.grand_total === 'number') {
+      total = state.order.grand_total || 0;
+    } else if (state.cartSummary) {
+      total = state.cartSummary.grand_total || 0;
+    }
+    if (totalEl) totalEl.textContent = money(total);
+  }
+
+  function prefillShippingForm(panel, order) {
+    const map = [
+      ['email', 'email'],
+      ['phone', 'phone'],
+      ['first_name', 'shipping_first_name'],
+      ['last_name', 'shipping_last_name'],
+      ['address1', 'shipping_address1'],
+      ['address2', 'shipping_address2'],
+      ['city', 'shipping_city'],
+      ['state', 'shipping_state'],
+      ['postal_code', 'shipping_postal_code']
+    ];
+    map.forEach(([formName, orderKey]) => {
+      const input = panel.querySelector(`[name="${formName}"]`);
+      if (input && order && order[orderKey] != null) {
+        input.value = order[orderKey] || '';
+      }
+    });
+  }
+
+  // Header population (if header has these containers)
+  function populateHeader() {
+    try {
+      const catContainer = qs('[data-component="header-top-categories"]');
+      if (catContainer && !catContainer.dataset.bound) {
+        const cats = WebsiteSDK.getTopCategories() || [];
+        renderTopCategories(catContainer, cats);
+        catContainer.dataset.bound = 'true';
+      }
+    } catch (e) { /* silent */ }
+
+    try {
+      const miniCart = qs('[data-component="header-cart-summary"]');
+      if (miniCart) {
+        const summary = WebsiteSDK.getCartSummary() || null;
+        renderHeaderCart(miniCart, summary);
+      }
+    } catch (e) { /* silent */ }
+  }
+
+  function renderTopCategories(container, categories) {
+    container.innerHTML = '';
+    const ul = document.createElement('ul');
+    ul.className = 'header-cats';
+    categories.forEach(cat => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = 'category.html?code=' + encodeURIComponent(cat.code);
+      a.textContent = cat.name;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function renderHeaderCart(container, summary) {
+    container.innerHTML = '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini-cart';
+    const count = summary ? (summary.item_count || 0) : 0;
+    const total = summary ? money(summary.grand_total || 0) : money(0);
+    btn.innerHTML = `<span class="icon-bag" aria-hidden="true"></span><span class="sr-only">Cart</span><span class="count">${count}</span><span class="total">${escapeHTML(total)}</span>`;
+    container.appendChild(btn);
+  }
+
+  // Error toast
+  function showErrorToast(message) {
+    const container = qs('[data-component="global-error-toast"]');
+    if (!container) return;
+    const id = 'toast_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const toast = document.createElement('div');
+    toast.className = 'toast error';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <div class="toast-body">${escapeHTML(message || 'Something went wrong.')}</div>
+      <button class="toast-close" data-action="dismiss-toast" data-toast-id="${id}" aria-label="Dismiss">&times;</button>
+    `;
+    toast.dataset.toastId = id;
+    container.appendChild(toast);
+    // Auto-dismiss after 6s
+    setTimeout(() => {
+      if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 6000);
+  }
+
+  // Escape helper
+  function escapeHTML(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  // Event binding (delegated)
+  function bindEvents() {
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+
+      if (action === 'start-guest-checkout') {
+        e.preventDefault();
+        handleStartGuestCheckout(btn);
+      }
+
+      if (action === 'back-to-cart') {
+        e.preventDefault();
+        window.location.href = 'cart.html';
+      }
+
+      if (action === 'goto-step') {
+        e.preventDefault();
+        const step = btn.getAttribute('data-step');
+        const max = state.order ? maxStepForStatus(state.order.status) : 'start';
+        if (stepToIndex(step) <= stepToIndex(max)) {
+          navigateToStep(step, false);
+        }
+      }
+
+      if (action === 'edit-shipping') {
+        e.preventDefault();
+        navigateToStep('shipping_info', false);
+      }
+
+      if (action === 'continue-to-payment') {
+        e.preventDefault();
+        handleContinueToPayment(btn);
+      }
+
+      if (action === 'back-to-shipping-method') {
+        e.preventDefault();
+        navigateToStep('shipping_method', false);
+      }
+
+      if (action === 'dismiss-toast') {
+        e.preventDefault();
+        const id = btn.getAttribute('data-toast-id');
+        const container = qs('[data-component="global-error-toast"]');
+        if (!container) return;
+        const toast = qsa('.toast', container).find(t => t.dataset.toastId === id);
+        if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+      }
+    });
+
+    // Shipping methods selection (delegated change)
+    document.addEventListener('change', function(e) {
+      const input = e.target.closest('input[name="shipping_method"]');
+      if (!input) return;
+      state.selectedShippingCode = input.value;
+      const continueBtn = qs('[data-component="shipping-method-selector"] [data-action="continue-to-payment"]');
+      if (continueBtn) continueBtn.disabled = !state.selectedShippingCode;
+    });
+
+    // Shipping form submit
+    const shipForm = qs('#shippingForm');
+    if (shipForm) {
+      shipForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        handleSubmitShippingForm(shipForm);
+      });
+    }
+
+    // Popstate (back/forward)
+    window.addEventListener('popstate', function() {
+      // Re-evaluate step guard on history navigation
+      const requested = getURLStep();
+      const coerced = coerceRequestedStep(requested);
+      state.step = coerced;
+      render();
+    });
+  }
+
+  function coerceRequestedStep(requestedStep) {
+    if (!state.order) return 'start';
+    const max = maxStepForStatus(state.order.status);
+    return stepToIndex(requestedStep) <= stepToIndex(max) ? requestedStep : max;
+  }
+
+  // Handlers
+  function handleStartGuestCheckout(btn) {
+    const prevHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Starting...';
+    try {
+      const resp = WebsiteSDK.startGuestCheckout();
+      if (resp && resp.order) {
+        state.order = resp.order;
+        // Refresh cart summary as totals may change server-side
+        try { state.cartSummary = WebsiteSDK.getCartSummary(); } catch (e) {}
+        navigateToStep('shipping_info', false);
+      } else {
+        showErrorToast('Unable to start checkout.');
+      }
+    } catch (e) {
+      showErrorToast(e && e.message ? e.message : 'Failed to start checkout.');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = prevHTML;
+    }
+  }
+
+  function handleSubmitShippingForm(form) {
+    // Simple validation
+    const requiredNames = ['email','phone','first_name','last_name','address1','city','state','postal_code'];
+    const missing = requiredNames.filter(n => !(form.elements[n] && form.elements[n].value.trim()))
+    if (missing.length) {
+      showErrorToast('Please complete all required fields.');
+      return;
+    }
+    const shipping = {
+      first_name: form.elements['first_name'].value.trim(),
+      last_name: form.elements['last_name'].value.trim(),
+      address1: form.elements['address1'].value.trim(),
+      address2: (form.elements['address2'].value || '').trim(),
+      city: form.elements['city'].value.trim(),
+      state: form.elements['state'].value.trim(),
+      postal_code: form.elements['postal_code'].value.trim(),
+      email: form.elements['email'].value.trim(),
+      phone: form.elements['phone'].value.trim()
+    };
+
+    const submitBtn = qs('[data-action="submit-shipping-form"]', form) || qs('[type="submit"]', form);
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Saving...'; }
+
+    try {
+      const resp = WebsiteSDK.submitShippingInfo(shipping);
+      if (resp && resp.order) {
+        state.order = resp.order;
+        // After shipping info saved, go to shipping method
+        navigateToStep('shipping_method', false);
+      } else {
+        showErrorToast('Could not save shipping information.');
+      }
+    } catch (e) {
+      showErrorToast(e && e.message ? e.message : 'Failed to save shipping information.');
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Continue to Shipping Method'; }
+    }
+  }
+
+  function handleContinueToPayment(btn) {
+    if (!state.selectedShippingCode) {
+      showErrorToast('Please select a shipping method.');
+      return;
+    }
+    const originalText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Updating...';
+    try {
+      // 1) Select shipping method
+      const selResp = WebsiteSDK.selectShippingMethod(state.selectedShippingCode);
+      if (selResp && selResp.order) {
+        state.order = selResp.order;
+      } else {
+        throw new Error('Failed to set shipping method.');
+      }
+      // 2) Continue to payment
+      const contResp = WebsiteSDK.continueToPayment();
+      if (contResp && contResp.order) {
+        state.order = contResp.order;
+        navigateToStep('payment', false);
+      } else {
+        throw new Error('Unable to continue to payment.');
+      }
+    } catch (e) {
+      showErrorToast(e && e.message ? e.message : 'Could not continue to payment.');
+    } finally {
+      btn.disabled = false; btn.textContent = originalText;
+    }
+  }
+
+  // Initialization
+  function init() {
+    // Load header mini cart initial
+    try { state.cartSummary = WebsiteSDK.getCartSummary(); } catch (e) { /* ignore */ }
+
+    // Load checkout state
+    try {
+      const resp = WebsiteSDK.getCheckoutState();
+      if (resp && resp.order && resp.order.status) {
+        state.order = resp.order;
+      }
+    } catch (e) {
+      // We'll still allow start step fallback
+    }
+
+    // Router guard
+    const requested = getURLStep();
+    if (!state.order) {
+      // No order: force start step
+      state.step = 'start';
+      if (requested !== 'start') setURLStep('start', true);
+    } else {
+      // Existing order: completed/cancelled redirect to cart
+      if (state.order.status === 'completed' || state.order.status === 'cancelled') {
+        window.location.href = 'cart.html';
+        return;
+      }
+      const max = maxStepForStatus(state.order.status);
+      const coerced = stepToIndex(requested) <= stepToIndex(max) ? requested : max;
+      state.step = coerced === 'start' ? max : coerced; // If requested start but order exists, move forward
+      setURLStep(state.step, true);
+    }
+
+    bindEvents();
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+================================================================================

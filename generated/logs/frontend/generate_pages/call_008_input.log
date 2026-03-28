@@ -1,0 +1,1002 @@
+[2026-03-28 15:12:11] LLM Call Input
+================================================================================
+You are a senior web developer. Generate CSS styles for the page based on its HTML structure.
+
+Page Design:
+{
+  "name": "Cart",
+  "filename": "cart.html",
+  "title": "Cart",
+  "description": "Shows all items currently in the cart (store and marketplace offers), lets users adjust quantities or remove items, displays per-line shipping for offers and cart totals, and provides a Proceed to Checkout action.",
+  "page_functionality": {
+    "core_features": [
+      "Load and display top navigation categories using getTopCategories for consistent site navigation.",
+      "Show header mini-cart summary (item count and totals) using getCartSummary and keep it in sync after cart changes.",
+      "Render the full cart with line items (store-sold and marketplace offers) using getCart, including title, author, format, condition (if an offer), preorder status, unit price, unit shipping, quantity, line subtotal, and line shipping total.",
+      "Provide per-item quantity adjustment with validation (minimum 1) using updateCartItemQuantity; refresh cart and header summary on success.",
+      "Provide per-item removal using removeCartItem; refresh cart and header summary on success.",
+      "Display live-calculated cart totals (subtotal, shipping_total, grand_total) from getCart; no client-side recompute.",
+      "Support an empty-cart state when item_count is 0; encourage navigation via top categories.",
+      "Proceed to checkout via navigation to checkout.html?step=start."
+    ],
+    "user_workflows": [
+      "Page load: Fetch getTopCategories (for header navigation), getCart (for items and totals), and getCartSummary (for header cart icon) in parallel. If getCart.item_count is 0, show the empty-cart state; otherwise, show items and totals.",
+      "Adjust quantity: User clicks +/\u2212 or edits the quantity input, then clicks Update. The page calls updateCartItemQuantity(cartItemId, quantity). On success, re-fetch getCart and getCartSummary and update the UI. If a URL param highlightItem is present or set by this action, scroll to and highlight that item row.",
+      "Remove item: User clicks Remove on a line item, confirms the action, and the page calls removeCartItem(cartItemId). On success, re-fetch getCart and getCartSummary and update the UI. If the last item is removed, switch to the empty-cart state.",
+      "Proceed to Checkout: User clicks Proceed to Checkout. Navigate to checkout.html?step=start.",
+      "Return from add-to-cart: If navigated with a ref=add_to_cart URL param and optional highlightItem=<cart_item_id>, the page shows a transient success banner and scrolls to/highlights the specified item row."
+    ],
+    "interactions": [
+      "Click top navigation category: Navigates to category listings (e.g., category.html?code={category.code}); categories are sourced from getTopCategories.",
+      "Edit quantity field: User types an integer >= 1; invalid entries disable the Update button and show inline validation.",
+      "Click +/\u2212 buttons: Immediately updates the quantity field; clicking Update triggers updateCartItemQuantity.",
+      "Submit quantity update (onSubmit or Enter key): Calls updateCartItemQuantity(cartItemId, quantity), disables controls while pending, then refreshes data and shows a success or error message based on the response.",
+      "Click Remove: Opens a confirm prompt; on confirm, calls removeCartItem(cartItemId), disables controls while pending, then refreshes data and shows a success or error message.",
+      "Click book title or image: Navigates to product.html?id={book_id} for product details.",
+      "Click Proceed to Checkout: Navigates to checkout.html?step=start."
+    ],
+    "state_logic": "The page does not require incoming params to load; however, optional URL parameters control transient state. highlightItem=<cart_item_id>: on load or after actions, the matching row is scrolled into view and visually highlighted; removing or changing this param removes the highlight. ref=add_to_cart: shows a transient 'Added to cart' message on load. action=qty_updated|removed with item=<cart_item_id>: set by the page after successful updates/removals to drive inline notifications and restore focus; cleared on dismiss or after a short timeout. No cart data is stored in localStorage; state is driven by URL parameters and live API calls. After any cart mutation, the page re-fetches getCart and getCartSummary to ensure authoritative pricing and counts."
+  },
+  "components": [
+    {
+      "id": "top-categories-nav",
+      "type": "category-nav",
+      "functionality": "Renders top-level site categories in the header for navigation.",
+      "data_binding": [
+        "Category via getTopCategories"
+      ],
+      "event_handlers": [
+        "onLoad: call getTopCategories() and render category links",
+        "onClick(category): navigate to category.html?code={category.code}"
+      ]
+    },
+    {
+      "id": "header-mini-cart-summary",
+      "type": "mini-cart-summary",
+      "functionality": "Displays a compact cart summary in the header (item count and totals). Keeps in sync after cart updates/removals.",
+      "data_binding": [
+        "Cart via getCartSummary"
+      ],
+      "event_handlers": [
+        "onLoad: call getCartSummary() and render item_count and totals",
+        "onCartChanged: re-call getCartSummary() after any cart mutation to refresh"
+      ]
+    },
+    {
+      "id": "cart-container",
+      "type": "data-container",
+      "functionality": "Orchestrates loading and rendering of the cart view including items, totals, and empty state.",
+      "data_binding": [
+        "Cart, CartItem via getCart"
+      ],
+      "event_handlers": [
+        "onLoad: call getCart(); if item_count == 0, render empty state; else render items and totals",
+        "onCartChanged: re-call getCart() to refresh items and totals after quantity updates/removals",
+        "onParamChange(highlightItem|ref|action|item): apply highlight, banners, or focus to the relevant row"
+      ]
+    },
+    {
+      "id": "cart-line-items",
+      "type": "cart-line-items",
+      "functionality": "Lists all cart items, including store and marketplace offer lines, showing unit price, unit shipping, quantity, line subtotal, and line shipping total.",
+      "data_binding": [
+        "CartItem from getCart.items",
+        "Book fields exposed by getCart (title, author_name, format)",
+        "MarketplaceOffer fields exposed by getCart (offer_condition)"
+      ],
+      "event_handlers": [
+        "onMount: read URL param highlightItem and apply row highlight if matched",
+        "onClickTitle(book_id): navigate to product.html?id={book_id}",
+        "onItemFocus(cart_item_id): update URL param highlightItem={cart_item_id}"
+      ]
+    },
+    {
+      "id": "cart-item-row",
+      "type": "cart-item",
+      "functionality": "Represents a single cart line item with marketplace labeling when applicable and preorder status.",
+      "data_binding": [
+        "CartItem fields: cart_item_id, is_preorder, quantity, unit_price, unit_shipping_price, line_subtotal, line_shipping_total",
+        "Offer fields (if is_marketplace_offer): offer_id, offer_condition"
+      ],
+      "event_handlers": [
+        "onRender: conditionally show 'Marketplace' and condition if is_marketplace_offer is true",
+        "onRender: conditionally show 'Pre-order' badge if is_preorder is true"
+      ]
+    },
+    {
+      "id": "quantity-update-form",
+      "type": "update-quantity-form",
+      "functionality": "Lets the user change the quantity for a cart item, validating input and submitting updates.",
+      "data_binding": [
+        "CartItem.quantity from getCart.items",
+        "Cart.totals via re-fetch after update"
+      ],
+      "event_handlers": [
+        "onChange(quantityInput): validate integer >= 1; enable Update button only if valid and different from current",
+        "onClickIncrement: increase quantity input by 1",
+        "onClickDecrement: decrease quantity input by 1 (not below 1)",
+        "onSubmit: call updateCartItemQuantity(cartItemId, quantity); while pending disable controls",
+        "onSuccess(response): if response.success, dispatch onCartChanged (refresh getCart and getCartSummary), update URL params action=qty_updated&item={cartItemId}&highlightItem={cartItemId}",
+        "onError(response): show response.message; keep previous quantity value; re-enable controls"
+      ]
+    },
+    {
+      "id": "remove-item-button",
+      "type": "remove-item-action",
+      "functionality": "Removes a cart item entirely from the cart.",
+      "data_binding": [
+        "CartItem.id from getCart.items"
+      ],
+      "event_handlers": [
+        "onClick: show confirm dialog",
+        "onConfirm: call removeCartItem(cartItemId); disable controls while pending",
+        "onSuccess(response): if response.success, dispatch onCartChanged (refresh getCart and getCartSummary), update URL params action=removed&item={cartItemId}",
+        "onError(response): show response.message; re-enable controls"
+      ]
+    },
+    {
+      "id": "cart-totals-panel",
+      "type": "cart-totals",
+      "functionality": "Displays subtotal, shipping_total, and grand_total as returned by getCart.",
+      "data_binding": [
+        "Cart.totals.subtotal",
+        "Cart.totals.shipping_total",
+        "Cart.totals.grand_total from getCart"
+      ],
+      "event_handlers": [
+        "onLoad: render totals from getCart.totals",
+        "onCartChanged: re-render totals from refreshed getCart.totals"
+      ]
+    },
+    {
+      "id": "checkout-button",
+      "type": "navigation-cta",
+      "functionality": "Starts the checkout process.",
+      "data_binding": [
+        "Cart.item_count from getCart to disable CTA if empty"
+      ],
+      "event_handlers": [
+        "onClick: navigate to checkout.html?step=start"
+      ]
+    },
+    {
+      "id": "empty-cart-state",
+      "type": "empty-state",
+      "functionality": "Shown when the cart has no items; prompts the user to continue shopping using categories.",
+      "data_binding": [
+        "Cart.item_count from getCart",
+        "Category via getTopCategories for navigation links"
+      ],
+      "event_handlers": [
+        "onLoad: if getCart.item_count == 0, display empty state",
+        "onClickCategory(category): navigate to category.html?code={category.code}"
+      ]
+    },
+    {
+      "id": "sticky-totals-footer",
+      "type": "sticky-summary",
+      "functionality": "On small screens, persistently displays cart grand total and a Proceed to Checkout CTA.",
+      "data_binding": [
+        "Cart.totals.grand_total from getCart",
+        "Cart.item_count from getCart"
+      ],
+      "event_handlers": [
+        "onCartChanged: refresh grand total",
+        "onClick: navigate to checkout.html?step=start"
+      ]
+    },
+    {
+      "id": "action-notification",
+      "type": "inline-banner",
+      "functionality": "Shows transient success or error messages after quantity updates, removals, or when arriving from add-to-cart.",
+      "data_binding": [
+        "Messages from updateCartItemQuantity/removeCartItem responses",
+        "URL params: ref, action, item"
+      ],
+      "event_handlers": [
+        "onLoad: if ref=add_to_cart or action present, show contextual banner",
+        "onDismiss: remove action-related URL params and hide banner"
+      ]
+    }
+  ],
+  "assigned_interfaces": [
+    "getTopCategories",
+    "getCartSummary",
+    "getCart",
+    "updateCartItemQuantity",
+    "removeCartItem"
+  ],
+  "layout": {
+    "grid_system": "12-column",
+    "spacing_rules": {
+      "section_padding": "64px",
+      "component_gap": "24px",
+      "content_margin": "16px"
+    },
+    "layout_pattern": "Use a clean, modern two-column canvas on desktop: a left rail (primary) for cart line items and a right rail (supporting) for the totals and checkout. Place global navigation at the very top, then a compact mini-cart summary aligned to the right just above the cart. Inline notifications sit full-width at the top of the cart content to confirm updates. On tablet, panels stack into a single column with totals following items. On mobile, totals compress into a sticky footer while the item list flows vertically.",
+    "visual_hierarchy": [],
+    "responsive_breakpoints": {
+      "mobile": "768px",
+      "tablet": "1024px",
+      "desktop": "1440px"
+    },
+    "layout_strategies": {
+      "content_arrangement": "Use a clean, modern two-column canvas on desktop: a left rail (primary) for cart line items and a right rail (supporting) for the totals and checkout. Place global navigation at the very top, then a compact mini-cart summary aligned to the right just above the cart. Inline notifications sit full-width at the top of the cart content to confirm updates. On tablet, panels stack into a single column with totals following items. On mobile, totals compress into a sticky footer while the item list flows vertically.",
+      "space_allocation": "12-column responsive grid with a centered max-width container (~1200\u20131280px). Desktop: items span 8/12 columns (\u224866%), totals span 4/12 columns (\u224834%). Tablet (\u2265768px and <1024px): single column, items then totals each at 12/12. Mobile (<768px): items at 12/12; the totals panel is replaced by a sticky subtotal+CTA footer. Gutter between columns ~24\u201332px; section vertical spacing ~24\u201340px depending on breakpoint.",
+      "content_density": "Medium density to support scannability: generous outer whitespace, clear section separation, and card-like item rows with comfortable padding (16\u201324px). Within rows, controls are compact and aligned, while typographic hierarchy (title > price > metadata) ensures quick parsing without clutter.",
+      "visual_flow": "Top-down and left-to-right Z-pattern: users glance from the category nav to the mini-cart summary, then drop into the item list on the left while maintaining peripheral awareness of the sticky totals on the right. Each line item reads from cover image (left) to details (center) to price/quantity (right), with per-line shipping immediately below price. The checkout CTA anchors at the lower-right in the totals panel, or as a persistent bottom sticky action on mobile."
+    },
+    "overall_description": "A centered, airy cart page uses a 12-column grid with a distinct two-column composition on desktop: the left two-thirds present a vertical stack of card-like line items; the right third holds a tall, sticky totals card with a full-width checkout button. A slim category nav runs full-width at the very top, and a compact mini-cart summary tucks to the top-right above the main content. If any action occurs (quantity update, item removed), an inline confirmation banner appears across the full content width before the items list. Each line item aligns its cover on the far left, book and offer details in the middle, and price/quantity/remove controls on the right with per-line shipping shown directly beneath the price for immediate cost clarity. On tablet, items and totals stack with clear separation and ample spacing. On mobile, the totals card collapses into a sticky bottom bar showing the subtotal and a prominent checkout button, keeping the primary action constantly accessible while users scroll through the items.",
+    "component_layouts": [
+      {
+        "id": "top-categories-nav",
+        "layout_narrative": "A full-width horizontal strip pinned to the very top of the page content. Inside the centered max-width container, it spans all 12 columns with category chips aligned from left to right. Height is slim (about 56px) with a subtle bottom border to separate it from the cart content. On mobile, the chip row becomes horizontally scrollable while maintaining left alignment and 16px side padding.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Static at the top of the page content; remains visible as users scroll past it (non-sticky)."
+      },
+      {
+        "id": "header-mini-cart-summary",
+        "layout_narrative": "Positioned directly below the top categories nav, right-aligned within the max-width container. It occupies the top-right corner above the cart grid, spanning roughly 3/12 columns worth of horizontal space but visually compact (single line of text with icon). It sits with ~16\u201324px vertical margin below the nav, creating a light utility header feel.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "Static within the normal page flow; does not stick."
+      },
+      {
+        "id": "cart-container",
+        "layout_narrative": "A centered max-width wrapper (\u22481200\u20131280px) with 24\u201332px side gutters. It introduces the 12-column grid for the main cart. Top padding/margin of ~24\u201332px separates it from the header elements. On desktop, it defines the two-column structure (8/12 items left, 4/12 totals right) with a 24\u201332px inter-column gutter.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Structural container; static. Houses all cart-related content and grid."
+      },
+      {
+        "id": "action-notification",
+        "layout_narrative": "Sits at the very top inside the cart-container, spanning all 12 columns. It appears as a slim, full-width inline banner with subtle background and icon, with 12\u201316px vertical padding and 16\u201324px margin below before the items grid begins. Dismiss control aligns to the right.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Appears inline when needed; pushes content downward; non-sticky."
+      },
+      {
+        "id": "cart-line-items",
+        "layout_narrative": "Occupies the left 8/12 columns on desktop, starting flush under the action-notification (or top spacing if none). The list stacks item rows vertically with 16\u201324px separation. On tablet and mobile, it expands to the full 12/12 width and appears above the totals area (tablet) or above the sticky footer (mobile).",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Scrollable within page; height grows with content."
+      },
+      {
+        "id": "cart-item-row",
+        "layout_narrative": "Each row is a card-like block spanning the full width of the items column with 16\u201320px internal padding, a 1px neutral border, and 8\u201312px corner radius. Internal layout (desktop): a 12-column sub-grid where the cover image occupies 2/12 (fixed ~96\u00d7144px), details occupy 6/12 (title on top, author/seller and offer info below), and the price/controls column occupies 4/12 aligned to the right. The price appears top-right in bold; directly beneath it, a per-line shipping message (e.g., 'Ships from [seller], $X shipping') sits in smaller type. Quantity and remove actions align under the price in a tidy vertical stack with 8\u201312px spacing. On tablet, the image becomes ~3/12, details 6/12, controls 3/12 with the same right alignment. On mobile, the row stacks: image left (about 25% width) with details to its right (75%); price sits to the far right of the first line where space allows, and the quantity/remove block wraps below as a full-width row; per-line shipping remains directly under price with consistent spacing.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Static within the list; responds to breakpoint-driven sub-grid changes."
+      },
+      {
+        "id": "quantity-update-form",
+        "layout_narrative": "Placed within the right-side controls area of each cart-item-row. On desktop/tablet, a horizontal stepper or select control aligns left within the 4/12 (or 3/12 tablet) controls column, with an 'Update' affordance immediately adjacent or auto-applied on change; 8\u201312px separates it from the remove link below. On mobile, it expands to near full row width beneath the details, with the control and apply action on a single line where space permits.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Inline within the item row; no sticky behavior."
+      },
+      {
+        "id": "remove-item-button",
+        "layout_narrative": "A quiet text+icon action aligned to the right within the controls column, positioned directly beneath the quantity control with 8\u201312px vertical spacing. On mobile, it appears as a full-width subtle link under the quantity control, left-aligned for reachability.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "Inline; no special behavior."
+      },
+      {
+        "id": "cart-totals-panel",
+        "layout_narrative": "Lives in the right 4/12 columns on desktop. It\u2019s a card with 20\u201324px internal padding, subtle shadow, and 12px radius, starting near the top of the items list. Inside, display subtotal, estimated shipping and taxes, and the order total with a strong typographic hierarchy; totals lines are left-aligned with quiet dividers between groups. The checkout button spans full card width at the bottom with 16\u201324px margin above it. On tablet, this panel drops below the items, spans the full 12/12 width, and keeps its internal layout. On mobile, this panel is hidden in favor of the sticky footer.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Sticky on desktop/tablet within its column: sticks to viewport with ~24px top offset until its container bottom is reached. Hidden on mobile (replaced by sticky footer)."
+      },
+      {
+        "id": "checkout-button",
+        "layout_narrative": "Primary CTA inside the cart-totals-panel, full-width with generous height (48\u201356px) and high-contrast styling. It sits anchored at the bottom of the totals card with 16\u201324px internal spacing above and below, ensuring it\u2019s the last, most prominent element in the panel. On mobile, this same action appears in the sticky footer as the dominant control.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Static within totals card on desktop/tablet; appears as a sticky action in the mobile footer."
+      },
+      {
+        "id": "empty-cart-state",
+        "layout_narrative": "When there are no items, the cart-container switches to a centered single-column presentation. A friendly illustration/icon sits centered with a headline and brief helper text below, stacked with 12\u201316px spacing. The block is vertically centered within the viewport minus header height, occupying ~60\u201370% of available height with ample side padding. The totals panel and sticky footer are suppressed in this state.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Replaces the items and totals regions; centered; static."
+      },
+      {
+        "id": "sticky-totals-footer",
+        "layout_narrative": "On mobile only, a full-width bar fixed to the bottom of the viewport with safe-area insets respected. Height ~64\u201372px with a subtle elevation. The left half shows the current subtotal label and amount (two-line, bold amount), while the right half is occupied by the full-width checkout button extending to the right edge. A thin divider separates it from the scrolling content above.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Sticky/fixed to the bottom of the viewport on mobile; hidden on tablet/desktop."
+      }
+    ]
+  }
+}
+
+Page Layout:
+{
+  "grid_system": "12-column",
+  "spacing_rules": {
+    "section_padding": "64px",
+    "component_gap": "24px",
+    "content_margin": "16px"
+  },
+  "layout_pattern": "Use a clean, modern two-column canvas on desktop: a left rail (primary) for cart line items and a right rail (supporting) for the totals and checkout. Place global navigation at the very top, then a compact mini-cart summary aligned to the right just above the cart. Inline notifications sit full-width at the top of the cart content to confirm updates. On tablet, panels stack into a single column with totals following items. On mobile, totals compress into a sticky footer while the item list flows vertically.",
+  "visual_hierarchy": [],
+  "responsive_breakpoints": {
+    "mobile": "768px",
+    "tablet": "1024px",
+    "desktop": "1440px"
+  },
+  "layout_strategies": {
+    "content_arrangement": "Use a clean, modern two-column canvas on desktop: a left rail (primary) for cart line items and a right rail (supporting) for the totals and checkout. Place global navigation at the very top, then a compact mini-cart summary aligned to the right just above the cart. Inline notifications sit full-width at the top of the cart content to confirm updates. On tablet, panels stack into a single column with totals following items. On mobile, totals compress into a sticky footer while the item list flows vertically.",
+    "space_allocation": "12-column responsive grid with a centered max-width container (~1200\u20131280px). Desktop: items span 8/12 columns (\u224866%), totals span 4/12 columns (\u224834%). Tablet (\u2265768px and <1024px): single column, items then totals each at 12/12. Mobile (<768px): items at 12/12; the totals panel is replaced by a sticky subtotal+CTA footer. Gutter between columns ~24\u201332px; section vertical spacing ~24\u201340px depending on breakpoint.",
+    "content_density": "Medium density to support scannability: generous outer whitespace, clear section separation, and card-like item rows with comfortable padding (16\u201324px). Within rows, controls are compact and aligned, while typographic hierarchy (title > price > metadata) ensures quick parsing without clutter.",
+    "visual_flow": "Top-down and left-to-right Z-pattern: users glance from the category nav to the mini-cart summary, then drop into the item list on the left while maintaining peripheral awareness of the sticky totals on the right. Each line item reads from cover image (left) to details (center) to price/quantity (right), with per-line shipping immediately below price. The checkout CTA anchors at the lower-right in the totals panel, or as a persistent bottom sticky action on mobile."
+  },
+  "overall_description": "A centered, airy cart page uses a 12-column grid with a distinct two-column composition on desktop: the left two-thirds present a vertical stack of card-like line items; the right third holds a tall, sticky totals card with a full-width checkout button. A slim category nav runs full-width at the very top, and a compact mini-cart summary tucks to the top-right above the main content. If any action occurs (quantity update, item removed), an inline confirmation banner appears across the full content width before the items list. Each line item aligns its cover on the far left, book and offer details in the middle, and price/quantity/remove controls on the right with per-line shipping shown directly beneath the price for immediate cost clarity. On tablet, items and totals stack with clear separation and ample spacing. On mobile, the totals card collapses into a sticky bottom bar showing the subtotal and a prominent checkout button, keeping the primary action constantly accessible while users scroll through the items.",
+  "component_layouts": [
+    {
+      "id": "top-categories-nav",
+      "layout_narrative": "A full-width horizontal strip pinned to the very top of the page content. Inside the centered max-width container, it spans all 12 columns with category chips aligned from left to right. Height is slim (about 56px) with a subtle bottom border to separate it from the cart content. On mobile, the chip row becomes horizontally scrollable while maintaining left alignment and 16px side padding.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static at the top of the page content; remains visible as users scroll past it (non-sticky)."
+    },
+    {
+      "id": "header-mini-cart-summary",
+      "layout_narrative": "Positioned directly below the top categories nav, right-aligned within the max-width container. It occupies the top-right corner above the cart grid, spanning roughly 3/12 columns worth of horizontal space but visually compact (single line of text with icon). It sits with ~16\u201324px vertical margin below the nav, creating a light utility header feel.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static within the normal page flow; does not stick."
+    },
+    {
+      "id": "cart-container",
+      "layout_narrative": "A centered max-width wrapper (\u22481200\u20131280px) with 24\u201332px side gutters. It introduces the 12-column grid for the main cart. Top padding/margin of ~24\u201332px separates it from the header elements. On desktop, it defines the two-column structure (8/12 items left, 4/12 totals right) with a 24\u201332px inter-column gutter.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Structural container; static. Houses all cart-related content and grid."
+    },
+    {
+      "id": "action-notification",
+      "layout_narrative": "Sits at the very top inside the cart-container, spanning all 12 columns. It appears as a slim, full-width inline banner with subtle background and icon, with 12\u201316px vertical padding and 16\u201324px margin below before the items grid begins. Dismiss control aligns to the right.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Appears inline when needed; pushes content downward; non-sticky."
+    },
+    {
+      "id": "cart-line-items",
+      "layout_narrative": "Occupies the left 8/12 columns on desktop, starting flush under the action-notification (or top spacing if none). The list stacks item rows vertically with 16\u201324px separation. On tablet and mobile, it expands to the full 12/12 width and appears above the totals area (tablet) or above the sticky footer (mobile).",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Scrollable within page; height grows with content."
+    },
+    {
+      "id": "cart-item-row",
+      "layout_narrative": "Each row is a card-like block spanning the full width of the items column with 16\u201320px internal padding, a 1px neutral border, and 8\u201312px corner radius. Internal layout (desktop): a 12-column sub-grid where the cover image occupies 2/12 (fixed ~96\u00d7144px), details occupy 6/12 (title on top, author/seller and offer info below), and the price/controls column occupies 4/12 aligned to the right. The price appears top-right in bold; directly beneath it, a per-line shipping message (e.g., 'Ships from [seller], $X shipping') sits in smaller type. Quantity and remove actions align under the price in a tidy vertical stack with 8\u201312px spacing. On tablet, the image becomes ~3/12, details 6/12, controls 3/12 with the same right alignment. On mobile, the row stacks: image left (about 25% width) with details to its right (75%); price sits to the far right of the first line where space allows, and the quantity/remove block wraps below as a full-width row; per-line shipping remains directly under price with consistent spacing.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the list; responds to breakpoint-driven sub-grid changes."
+    },
+    {
+      "id": "quantity-update-form",
+      "layout_narrative": "Placed within the right-side controls area of each cart-item-row. On desktop/tablet, a horizontal stepper or select control aligns left within the 4/12 (or 3/12 tablet) controls column, with an 'Update' affordance immediately adjacent or auto-applied on change; 8\u201312px separates it from the remove link below. On mobile, it expands to near full row width beneath the details, with the control and apply action on a single line where space permits.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Inline within the item row; no sticky behavior."
+    },
+    {
+      "id": "remove-item-button",
+      "layout_narrative": "A quiet text+icon action aligned to the right within the controls column, positioned directly beneath the quantity control with 8\u201312px vertical spacing. On mobile, it appears as a full-width subtle link under the quantity control, left-aligned for reachability.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Inline; no special behavior."
+    },
+    {
+      "id": "cart-totals-panel",
+      "layout_narrative": "Lives in the right 4/12 columns on desktop. It\u2019s a card with 20\u201324px internal padding, subtle shadow, and 12px radius, starting near the top of the items list. Inside, display subtotal, estimated shipping and taxes, and the order total with a strong typographic hierarchy; totals lines are left-aligned with quiet dividers between groups. The checkout button spans full card width at the bottom with 16\u201324px margin above it. On tablet, this panel drops below the items, spans the full 12/12 width, and keeps its internal layout. On mobile, this panel is hidden in favor of the sticky footer.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky on desktop/tablet within its column: sticks to viewport with ~24px top offset until its container bottom is reached. Hidden on mobile (replaced by sticky footer)."
+    },
+    {
+      "id": "checkout-button",
+      "layout_narrative": "Primary CTA inside the cart-totals-panel, full-width with generous height (48\u201356px) and high-contrast styling. It sits anchored at the bottom of the totals card with 16\u201324px internal spacing above and below, ensuring it\u2019s the last, most prominent element in the panel. On mobile, this same action appears in the sticky footer as the dominant control.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within totals card on desktop/tablet; appears as a sticky action in the mobile footer."
+    },
+    {
+      "id": "empty-cart-state",
+      "layout_narrative": "When there are no items, the cart-container switches to a centered single-column presentation. A friendly illustration/icon sits centered with a headline and brief helper text below, stacked with 12\u201316px spacing. The block is vertically centered within the viewport minus header height, occupying ~60\u201370% of available height with ample side padding. The totals panel and sticky footer are suppressed in this state.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Replaces the items and totals regions; centered; static."
+    },
+    {
+      "id": "sticky-totals-footer",
+      "layout_narrative": "On mobile only, a full-width bar fixed to the bottom of the viewport with safe-area insets respected. Height ~64\u201372px with a subtle elevation. The left half shows the current subtotal label and amount (two-line, bold amount), while the right half is occupied by the full-width checkout button extending to the right edge. A thin divider separates it from the scrolling content above.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky/fixed to the bottom of the viewport on mobile; hidden on tablet/desktop."
+    }
+  ]
+}
+
+Design Analysis:
+{
+  "visual_features": {},
+  "color_scheme": {},
+  "layout_characteristics": {},
+  "ui_patterns": [],
+  "typography": {},
+  "spacing_system": {},
+  "interaction_hints": []
+}
+
+Framework CSS (build upon this):
+
+
+Generated HTML (style this content):
+<link rel="stylesheet" href="cart.css">
+
+<nav class="top-categories" aria-label="Top categories" data-component="top-categories-nav">
+  <div class="container">
+    <ul class="category-list" data-populate="top-categories"></ul>
+  </div>
+</nav>
+
+<div class="mini-cart utility" data-component="header-mini-cart-summary">
+  <div class="container">
+    <div class="mini-cart-content" data-populate="mini-cart-summary" aria-live="polite"></div>
+  </div>
+</div>
+
+<section class="cart-container container" data-component="cart-container">
+  <div class="action-notification" data-component="action-notification" role="status" aria-live="polite" hidden>
+    <div class="banner">
+      <span class="banner-icon" aria-hidden="true">✓</span>
+      <span class="banner-message" data-populate="action-message">Action completed</span>
+      <button type="button" class="banner-dismiss" data-action="dismiss-banner" aria-label="Dismiss notification">×</button>
+    </div>
+  </div>
+
+  <div class="cart-grid">
+    <section class="cart-items-col" data-component="cart-line-items">
+      <h1 class="page-title">Your Cart</h1>
+      <div class="cart-items" data-populate="cart-items" aria-live="polite"></div>
+    </section>
+
+    <aside class="totals-col" data-component="cart-totals-panel">
+      <div class="totals-card" data-populate="cart-totals"></div>
+    </aside>
+  </div>
+
+  <section class="empty-cart" data-component="empty-cart-state" hidden>
+    <div class="empty-content">
+      <img class="empty-illustration" src="https://picsum.photos/seed/cart-empty/320/160" alt="Empty cart illustration">
+      <h2>Your cart is empty</h2>
+      <p>Explore our top categories to discover your next great read.</p>
+      <ul class="category-chips" data-populate="empty-top-categories" aria-label="Browse categories"></ul>
+    </div>
+  </section>
+</section>
+
+<div class="sticky-footer" data-component="sticky-totals-footer" data-populate="sticky-totals"></div>
+
+<script src="business_logic.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var state = {
+      url: new URL(window.location.href),
+      cart: null,
+      cartSummary: null,
+      categories: [],
+      lastActionAt: 0
+    };
+
+    // Containers (static references)
+    var elTopCategories = document.querySelector('[data-component="top-categories-nav"] [data-populate="top-categories"]');
+    var elMiniCartSummary = document.querySelector('[data-component="header-mini-cart-summary"] [data-populate="mini-cart-summary"]');
+    var elActionBanner = document.querySelector('[data-component="action-notification"]');
+    var elActionMessage = elActionBanner ? elActionBanner.querySelector('[data-populate="action-message"]') : null;
+    var elCartItems = document.querySelector('[data-component="cart-line-items"] [data-populate="cart-items"]');
+    var elTotalsCard = document.querySelector('[data-component="cart-totals-panel"] [data-populate="cart-totals"]');
+    var elEmptyState = document.querySelector('[data-component="empty-cart-state"]');
+    var elEmptyCats = elEmptyState ? elEmptyState.querySelector('[data-populate="empty-top-categories"]') : null;
+    var elStickyFooter = document.querySelector('[data-component="sticky-totals-footer"][data-populate="sticky-totals"]');
+
+    // Helpers
+    function formatCurrency(n) {
+      var num = Number(n || 0);
+      return '$' + num.toFixed(2);
+    }
+    function getParam(name) {
+      return state.url.searchParams.get(name);
+    }
+    function setParams(updates, removals) {
+      var sp = new URLSearchParams(state.url.search);
+      if (updates) {
+        Object.keys(updates).forEach(function(k){
+          var v = updates[k];
+          if (v === null || v === undefined) {
+            sp.delete(k);
+          } else {
+            sp.set(k, String(v));
+          }
+        });
+      }
+      if (removals && removals.length) {
+        removals.forEach(function(k){ sp.delete(k); });
+      }
+      var newUrl = state.url.pathname + '?' + sp.toString();
+      history.replaceState(null, '', newUrl);
+      state.url = new URL(window.location.href);
+    }
+    function showBanner(message) {
+      if (!elActionBanner || !elActionMessage) return;
+      elActionMessage.textContent = message;
+      elActionBanner.hidden = false;
+      // auto-dismiss after 5 seconds
+      window.clearTimeout(elActionBanner._t);
+      elActionBanner._t = window.setTimeout(function(){
+        hideBanner();
+      }, 5000);
+    }
+    function hideBanner() {
+      if (!elActionBanner) return;
+      elActionBanner.hidden = true;
+      setParams(null, ['ref','action','item']);
+    }
+    function applyHighlight() {
+      var highlightId = getParam('highlightItem');
+      if (!elCartItems) return;
+      var rows = elCartItems.querySelectorAll('[data-cart-item-id]');
+      rows.forEach(function(r){ r.classList.remove('is-highlighted'); });
+      if (highlightId) {
+        var target = elCartItems.querySelector('[data-cart-item-id="' + CSS.escape(highlightId) + '"]');
+        if (target) {
+          target.classList.add('is-highlighted');
+          // Scroll into view the first time after load or action
+          var now = Date.now();
+          if (!state._scrolledOnce || now - state.lastActionAt < 1500) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            state._scrolledOnce = true;
+          }
+        }
+      }
+    }
+
+    // Renderers — always use the passed container directly
+    function renderTopCategories(container, categories) {
+      if (!container) return;
+      container.innerHTML = '';
+      categories.forEach(function(cat){
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = 'javascript:void(0)';
+        a.textContent = cat.name;
+        a.setAttribute('data-action', 'go-category');
+        a.setAttribute('data-code', cat.code);
+        li.appendChild(a);
+        container.appendChild(li);
+      });
+    }
+
+    function renderMiniCart(container, summary) {
+      if (!container) return;
+      if (!summary) { container.textContent = ''; return; }
+      var text = summary.item_count + (summary.item_count === 1 ? ' item' : ' items') + ' • ' + formatCurrency(summary.grand_total);
+      container.innerHTML = '<span class="mini-cart-icon" aria-hidden="true">🛒</span> <span class="mini-cart-text">' + text + '</span>';
+    }
+
+    function renderEmptyCategories(container, categories) {
+      if (!container) return;
+      container.innerHTML = '';
+      categories.forEach(function(cat){
+        var li = document.createElement('li');
+        li.className = 'chip';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat.name;
+        btn.setAttribute('data-action', 'go-category');
+        btn.setAttribute('data-code', cat.code);
+        li.appendChild(btn);
+        container.appendChild(li);
+      });
+    }
+
+    function renderCartItems(container, cart) {
+      if (!container) return;
+      container.innerHTML = '';
+      if (!cart || !Array.isArray(cart.items)) return;
+
+      cart.items.forEach(function(item) {
+        var article = document.createElement('article');
+        article.className = 'cart-item-card';
+        article.setAttribute('data-component', 'cart-item-row');
+        article.setAttribute('data-cart-item-id', item.cart_item_id);
+        article.setAttribute('data-format', item.format || '');
+        if (item.is_marketplace_offer) {
+          article.setAttribute('data-offer-condition', item.offer_condition || '');
+        }
+        if (item.is_preorder) {
+          article.setAttribute('data-preorder', 'true');
+        }
+
+        var marketplaceTag = item.is_marketplace_offer ? '<span class="mp-badge">Marketplace</span>' : '';
+        var conditionTag = item.is_marketplace_offer && item.offer_condition ? '<span class="condition">Condition: ' + String(item.offer_condition).replace(/_/g,' ') + '</span>' : '';
+        var preorderTag = item.is_preorder ? '<span class="preorder">Pre-order</span>' : '';
+
+        var unitPrice = formatCurrency(item.unit_price);
+        var unitShip = formatCurrency(item.unit_shipping_price);
+        var lineSubtotal = formatCurrency(item.line_subtotal);
+        var lineShipping = formatCurrency(item.line_shipping_total);
+
+        var qtyId = 'qty_' + item.cart_item_id;
+
+        article.innerHTML = `
+          <div class="item-grid">
+            <div class="media">
+              <a href="product.html?id=${encodeURIComponent(item.book_id)}" class="cover-link" data-action="view-product" data-book-id="${String(item.book_id)}" aria-label="View details for ${escapeHtml(item.title)}">
+                <img src="https://picsum.photos/seed/${encodeURIComponent(item.book_id)}/96/144" alt="${escapeHtml(item.title)} cover" class="cover">
+              </a>
+            </div>
+            <div class="details">
+              <div class="title-line">
+                <a class="title" href="product.html?id=${encodeURIComponent(item.book_id)}" data-action="view-product" data-book-id="${String(item.book_id)}">${escapeHtml(item.title)}</a>
+                ${preorderTag}
+              </div>
+              <div class="meta">
+                <span class="author">${escapeHtml(item.author_name)}</span>
+                <span class="sep">•</span>
+                <span class="format" data-enum="${String(item.format || '')}">${escapeHtml((item.format || '').replace(/_/g,' '))}</span>
+                ${marketplaceTag}
+                ${conditionTag}
+              </div>
+            </div>
+            <div class="controls">
+              <div class="pricing">
+                <div class="unit"><strong>${unitPrice}</strong> each</div>
+                <div class="shipping">Shipping: ${unitShip} each</div>
+                <div class="line-totals">
+                  <div>Line subtotal: <strong>${lineSubtotal}</strong></div>
+                  <div>Line shipping: <strong>${lineShipping}</strong></div>
+                </div>
+              </div>
+              <form class="qty-form" data-action="qty-form" data-cart-item-id="${String(item.cart_item_id)}">
+                <label for="${qtyId}" class="visually-hidden">Quantity</label>
+                <div class="qty-stepper">
+                  <button type="button" class="btn-qty" data-action="qty-decrement" aria-label="Decrease quantity" data-for="${qtyId}">−</button>
+                  <input id="${qtyId}" name="quantity" inputmode="numeric" pattern="[0-9]*" min="1" value="${Number(item.quantity)}" data-action="qty-input" data-original-qty="${Number(item.quantity)}" aria-label="Quantity for ${escapeHtml(item.title)}">
+                  <button type="button" class="btn-qty" data-action="qty-increment" aria-label="Increase quantity" data-for="${qtyId}">+</button>
+                </div>
+                <div class="qty-actions">
+                  <button type="submit" class="btn update" data-action="submit-qty-update" data-cart-item-id="${String(item.cart_item_id)}" disabled>Update</button>
+                  <button type="button" class="btn link remove" data-action="remove-item" data-cart-item-id="${String(item.cart_item_id)}">Remove</button>
+                </div>
+                <div class="field-error" data-role="qty-error" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+    }
+
+    function renderTotals(container, cart) {
+      if (!container) return;
+      if (!cart || !cart.totals) { container.innerHTML = ''; return; }
+      var disabled = cart.item_count === 0 ? 'disabled' : '';
+      container.innerHTML = `
+        <div class="totals-group">
+          <div class="row"><span>Items subtotal</span><span>${formatCurrency(cart.totals.subtotal)}</span></div>
+          <div class="row"><span>Shipping</span><span>${formatCurrency(cart.totals.shipping_total)}</span></div>
+          <hr>
+          <div class="row total"><span>Order total</span><span>${formatCurrency(cart.totals.grand_total)}</span></div>
+        </div>
+        <button type="button" class="btn primary fullwidth" data-action="checkout" ${disabled} aria-disabled="${cart.item_count === 0 ? 'true' : 'false'}">Proceed to Checkout</button>
+      `;
+    }
+
+    function renderStickyTotals(container, cart) {
+      if (!container) return;
+      if (!cart || !cart.totals) { container.innerHTML = ''; return; }
+      var disabled = cart.item_count === 0 ? 'disabled' : '';
+      container.innerHTML = `
+        <div class="sticky-inner">
+          <div class="sum">
+            <span class="label">Total</span>
+            <span class="amount">${formatCurrency(cart.totals.grand_total)}</span>
+          </div>
+          <button type="button" class="btn primary" data-action="checkout" ${disabled} aria-disabled="${cart.item_count === 0 ? 'true' : 'false'}">Checkout</button>
+        </div>
+      `;
+    }
+
+    function renderEmptyStateVisibility(cart) {
+      var isEmpty = !cart || cart.item_count === 0;
+      // Toggle regions
+      var grid = document.querySelector('.cart-grid');
+      if (grid) grid.style.display = isEmpty ? 'none' : '';
+      if (elEmptyState) elEmptyState.hidden = !isEmpty;
+    }
+
+    // Fetchers
+    function loadInitial() {
+      try {
+        state.categories = WebsiteSDK.getTopCategories();
+      } catch (e) { state.categories = []; }
+      try {
+        state.cartSummary = WebsiteSDK.getCartSummary();
+      } catch (e) { state.cartSummary = { item_count: 0, grand_total: 0, subtotal: 0, shipping_total: 0 }; }
+      try {
+        state.cart = WebsiteSDK.getCart();
+      } catch (e) { state.cart = { items: [], totals: { subtotal: 0, shipping_total: 0, grand_total: 0 }, item_count: 0 }; }
+    }
+
+    function refreshAfterChange() {
+      // Authoritative refresh after mutations
+      try { state.cart = WebsiteSDK.getCart(); } catch (e) {}
+      try { state.cartSummary = WebsiteSDK.getCartSummary(); } catch (e) {}
+      // Re-render impacted regions
+      renderCartItems(elCartItems, state.cart);
+      renderTotals(elTotalsCard, state.cart);
+      renderStickyTotals(elStickyFooter, state.cart);
+      renderMiniCart(elMiniCartSummary, state.cartSummary);
+      renderEmptyStateVisibility(state.cart);
+      applyHighlight();
+      bindDynamicHandlers();
+    }
+
+    // Initial render
+    loadInitial();
+    renderTopCategories(elTopCategories, state.categories);
+    renderMiniCart(elMiniCartSummary, state.cartSummary);
+    renderCartItems(elCartItems, state.cart);
+    renderTotals(elTotalsCard, state.cart);
+    renderStickyTotals(elStickyFooter, state.cart);
+    renderEmptyCategories(elEmptyCats, state.categories);
+    renderEmptyStateVisibility(state.cart);
+
+    // Incoming URL param driven UI (banners + highlight)
+    if (getParam('ref') === 'add_to_cart') {
+      showBanner('Added to cart');
+    } else if (getParam('action') === 'qty_updated') {
+      showBanner('Quantity updated');
+    } else if (getParam('action') === 'removed') {
+      showBanner('Item removed from cart');
+    }
+    applyHighlight();
+
+    // Event binding (delegated where possible)
+    function bindDynamicHandlers() {
+      // Quantity input validation and enable/disable Update
+      if (!elCartItems) return;
+
+      // Ensure container has a single set of listeners
+      if (elCartItems._bound) return;
+      elCartItems._bound = true;
+
+      elCartItems.addEventListener('focusin', function(ev) {
+        var row = ev.target.closest('[data-cart-item-id]');
+        if (row) {
+          setParams({ highlightItem: row.getAttribute('data-cart-item-id') });
+          applyHighlight();
+        }
+      });
+
+      elCartItems.addEventListener('click', function(ev) {
+        var t = ev.target;
+        var action = t.getAttribute('data-action');
+        if (!action) return;
+
+        if (action === 'qty-increment' || action === 'qty-decrement') {
+          var inputId = t.getAttribute('data-for');
+          var input = document.getElementById(inputId);
+          if (!input) return;
+          var current = parseInt(input.value, 10);
+          if (isNaN(current) || current < 1) current = 1;
+          if (action === 'qty-increment') current += 1; else current = Math.max(1, current - 1);
+          input.value = current;
+          validateAndToggleUpdate(input);
+        }
+
+        if (action === 'remove-item') {
+          var cartItemId = t.getAttribute('data-cart-item-id');
+          var row = t.closest('[data-cart-item-id]');
+          if (!cartItemId || !row) return;
+          var titleEl = row.querySelector('.title');
+          var titleTxt = titleEl ? titleEl.textContent.trim() : 'this item';
+          var confirmed = window.confirm('Remove ' + titleTxt + ' from your cart?');
+          if (!confirmed) return;
+          setPendingRow(row, true, 'Removing…');
+          var res;
+          try {
+            res = WebsiteSDK.removeCartItem(cartItemId);
+          } catch (e) {
+            setPendingRow(row, false);
+            showBanner('Could not remove item. Please try again.');
+            return;
+          }
+          setPendingRow(row, false);
+          if (res && res.success) {
+            state.lastActionAt = Date.now();
+            setParams({ action: 'removed', item: cartItemId }, ['ref', 'highlightItem']);
+            refreshAfterChange();
+            showBanner('Item removed from cart');
+          } else {
+            showBanner((res && res.message) ? res.message : 'Could not remove item.');
+          }
+        }
+
+        if (action === 'submit-qty-update') {
+          var btn = t;
+          var row = btn.closest('[data-cart-item-id]');
+          if (!row) return;
+          var input = row.querySelector('input[data-action="qty-input"]');
+          if (!input) return;
+          var form = btn.closest('form[data-action="qty-form"]');
+          if (form) {
+            ev.preventDefault();
+            submitQtyUpdate(form, input);
+          }
+        }
+      });
+
+      elCartItems.addEventListener('input', function(ev) {
+        var t = ev.target;
+        if (t && t.getAttribute('data-action') === 'qty-input') {
+          validateAndToggleUpdate(t);
+        }
+      });
+
+      elCartItems.addEventListener('submit', function(ev) {
+        var form = ev.target.closest('form[data-action="qty-form"]');
+        if (!form) return;
+        ev.preventDefault();
+        var input = form.querySelector('input[data-action="qty-input"]');
+        if (!input) return;
+        submitQtyUpdate(form, input);
+      });
+    }
+
+    function validateAndToggleUpdate(inputEl) {
+      var val = inputEl.value.trim();
+      var q = parseInt(val, 10);
+      var original = parseInt(inputEl.getAttribute('data-original-qty') || '1', 10);
+      var errorEl = inputEl.closest('form').querySelector('[data-role="qty-error"]');
+      var updateBtn = inputEl.closest('form').querySelector('[data-action="submit-qty-update"]');
+
+      var validInt = String(q) === val && Number.isInteger(q);
+      var valid = validInt && q >= 1;
+      if (!valid) {
+        if (errorEl) errorEl.textContent = 'Enter a valid quantity (1 or more).';
+        if (updateBtn) updateBtn.disabled = true;
+      } else {
+        if (errorEl) errorEl.textContent = '';
+        if (updateBtn) updateBtn.disabled = (q === original);
+      }
+    }
+
+    function submitQtyUpdate(form, input) {
+      var q = parseInt(input.value, 10);
+      var original = parseInt(input.getAttribute('data-original-qty') || '1', 10);
+      var errorEl = form.querySelector('[data-role="qty-error"]');
+      var btn = form.querySelector('[data-action="submit-qty-update"]');
+      var cartItemId = form.getAttribute('data-cart-item-id');
+      if (!Number.isInteger(q) || q < 1 || !cartItemId) {
+        if (errorEl) errorEl.textContent = 'Enter a valid quantity (1 or more).';
+        return;
+      }
+      if (q === original) {
+        // nothing to do
+        return;
+      }
+      setPendingForm(form, true, 'Updating…');
+      var res;
+      try {
+        res = WebsiteSDK.updateCartItemQuantity(cartItemId, q);
+      } catch (e) {
+        setPendingForm(form, false);
+        if (errorEl) errorEl.textContent = 'Update failed. Please try again.';
+        return;
+      }
+      setPendingForm(form, false);
+      if (res && res.success) {
+        state.lastActionAt = Date.now();
+        setParams({ action: 'qty_updated', item: cartItemId, highlightItem: cartItemId }, ['ref']);
+        refreshAfterChange();
+        showBanner('Quantity updated');
+      } else {
+        if (errorEl) errorEl.textContent = (res && res.message) ? res.message : 'Update failed. Please try again.';
+      }
+    }
+
+    function setPendingForm(form, pending, pendingLabel) {
+      var input = form.querySelector('input[data-action="qty-input"]');
+      var buttons = form.querySelectorAll('button');
+      if (pending) {
+        if (input) input.setAttribute('disabled', '');
+        buttons.forEach(function(b){
+          b.setAttribute('disabled', '');
+          if (b.getAttribute('data-action') === 'submit-qty-update') {
+            b.setAttribute('data-prev-text', b.textContent);
+            b.textContent = pendingLabel || 'Working…';
+          }
+        });
+      } else {
+        if (input) input.removeAttribute('disabled');
+        buttons.forEach(function(b){
+          b.removeAttribute('disabled');
+          if (b.getAttribute('data-action') === 'submit-qty-update') {
+            var prev = b.getAttribute('data-prev-text');
+            if (prev) b.textContent = prev;
+          }
+        });
+      }
+    }
+
+    function setPendingRow(row, pending, label) {
+      var form = row.querySelector('form[data-action="qty-form"]');
+      if (form) setPendingForm(form, pending, label);
+    }
+
+    // Global delegated events
+    document.addEventListener('click', function(ev) {
+      var t = ev.target;
+      var action = t.getAttribute('data-action');
+      if (!action) return;
+
+      if (action === 'go-category') {
+        var code = t.getAttribute('data-code');
+        if (code) {
+          window.location.href = 'category.html?code=' + encodeURIComponent(code);
+        }
+      }
+
+      if (action === 'checkout') {
+        if (state.cart && state.cart.item_count > 0) {
+          window.location.href = 'checkout.html?step=start';
+        }
+      }
+
+      if (action === 'dismiss-banner') {
+        hideBanner();
+      }
+
+      if (action === 'view-product') {
+        var id = t.getAttribute('data-book-id');
+        if (id) {
+          // Allow native anchor navigation if href present; do nothing
+        }
+      }
+    });
+
+    // Initial dynamic handler binding
+    bindDynamicHandlers();
+  });
+
+  // Basic HTML escape for interpolations used in template literals above
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+})();
+</script>
+
+
+Requirements:
+1. Include complete framework CSS - no abbreviations or placeholder comments
+2. Style the content area and page-specific components
+3. Follow the design analysis color scheme and typography
+4. Implement the layout specifications (grid, spacing, etc.)
+5. Ensure responsive design with proper breakpoints
+6. Use CSS variables defined in framework CSS
+7. Add hover states and transitions for interactive elements
+8. Maintain visual consistency with the framework styles
+9. Focus on the unique elements of this page
+10. Use modern CSS features (flexbox, grid, custom properties)
+11. CRITICAL: Put this at the VERY TOP of css_content exactly:
+    [hidden] { display: none !important; visibility: hidden !important; }
+12. For any UI that toggles via [hidden] (e.g., #cart-loading, .cart-loading, #cart-toast), set display/visibility only on :not([hidden]) selectors.
+    **CRITICAL: NEVER use !important in :not([hidden]) rules** - this allows inline styles like style="display:none" to take precedence for initial hidden state.
+    Example:
+    #cart-loading:not([hidden]) { display: flex; }  /* NO !important */
+
+Return JSON format:
+{
+    "css_content": "Complete CSS including framework styles and new page-specific styles"
+}
+
+The css_content should include both the framework CSS and your additional styles for this specific page.
+
+================================================================================

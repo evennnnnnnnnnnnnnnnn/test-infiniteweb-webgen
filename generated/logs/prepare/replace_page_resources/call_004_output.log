@@ -1,0 +1,16 @@
+[2026-03-28 15:18:20] LLM Call Output
+================================================================================
+{
+  "resources": [
+    {
+      "src": "https://picsum.photos/seed/cart-empty/320/160",
+      "type": "image",
+      "description": "empty cart illustration for empty-state message",
+      "width": 320,
+      "height": 160,
+      "size_category": "small",
+      "search_query": "empty shopping cart illustration empty state UI"
+    }
+  ]
+}
+================================================================================

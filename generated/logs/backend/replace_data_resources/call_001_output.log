@@ -1,0 +1,97 @@
+[2026-03-28 15:01:14] LLM Call Output
+================================================================================
+{
+  "resources": [
+    {
+      "url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Murder on the Orient Express' by Agatha Christie (mystery train theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "Murder on the Orient Express official book cover Agatha Christie high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'The ABC Murders' by Agatha Christie (alphabet/letters theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "The ABC Murders official book cover Agatha Christie high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'In the Woods' by Tana French (forest woods theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "In the Woods Tana French official book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'The Hobbit' by J.R.R. Tolkien (stack of books/reading theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "The Hobbit official book cover J.R.R. Tolkien high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Orbital Echoes' by Becky Chambers (space cosmos theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "Becky Chambers Orbital Echoes cover reveal official book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1462332420958-a05d1e002413?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Nanite Horizon' by John Scalzi (sci‑fi technology theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "John Scalzi Nanite Horizon official book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1520975682031-ae4c6a09b7d7?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Murderbot: System Update' by Martha Wells (robot/AI theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "Martha Wells Murderbot System Update official book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'The Pigeon Plays Hide-and-Seek' by Mo Willems (children's playful theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "The Pigeon Plays Hide-and-Seek Mo Willems official book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1604881988758-f76ad2f7f3f3?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Moo, Baa, La La La!' by Sandra Boynton (animals/board book theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "Moo Baa La La La Sandra Boynton official board book cover high resolution JPG"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1528208079124-a2387a57f2e8?w=800&h=600&fit=crop&auto=format&q=80",
+      "type": "image",
+      "description": "placeholder book cover/category image for 'Brown Bear, Brown Bear, What Do You See?' by Bill Martin Jr. and Eric Carle (children's classic theme)",
+      "width": 800,
+      "height": 600,
+      "size_category": "small",
+      "search_query": "Brown Bear Brown Bear What Do You See official book cover Eric Carle high resolution JPG"
+    }
+  ]
+}
+================================================================================

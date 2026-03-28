@@ -1,0 +1,191 @@
+[2026-03-28 14:39:26] LLM Call Output
+================================================================================
+{
+  "title": "Product Detail",
+  "description": "Displays a single book with full details and supports selecting quantity, adding to cart or preordering, and returning to the filtered/sorted results page via returnUrl.",
+  "page_functionality": {
+    "core_features": [
+      "Fetch and display product details, categories, and badges using getProductDetails",
+      "Show price, availability state, format, rating, page count, ISBN, and release/publication date",
+      "Display shipping eligibility badges (e.g., Free Shipping eligible) and whether shipping is required",
+      "Select quantity before adding to cart with a default from purchaseActions.defaultQuantity",
+      "Perform Add to Cart or Preorder actions using addToCart, including support for custom quantity",
+      "Show header cart summary with item count and subtotal using getHeaderCartSummary",
+      "Provide a Back to results action that decodes and navigates to returnUrl (preserving earlier filters/sort/scroll), falling back to category.html when returnUrl is missing"
+    ],
+    "user_workflows": [
+      "Open product.html?id={PRODUCT_ID}&returnUrl={ENCODED_URL} from category.html. On load, the page reads id and returnUrl, calls getProductDetails(productId=id) to populate product details and getHeaderCartSummary() for the header icon.",
+      "Review product: user sees title, author(s), images, rating, price, format, pages, shipping eligibility badge, and either publicationDate or releaseDate depending on availability.",
+      "Set quantity: user adjusts quantity prior to purchase. The default is from purchaseActions.defaultQuantity. Quantity must be a positive integer.",
+      "Add to Cart / Preorder: user clicks the primary action based on product state. The page calls addToCart(productId=id, quantity). On success, it shows a confirmation with a View Cart button (navigates to cart.html) and a Continue browsing/Back to results link (navigates to decoded returnUrl if present). The header cart summary updates to reflect new counts and subtotal.",
+      "Back to results: user clicks Back to results to navigate to decoded returnUrl. If returnUrl is not present, the page navigates to category.html.",
+      "Header cart access: user clicks the header Cart icon to go to cart.html at any time."
+    ],
+    "interactions": [
+      "On page load: parse id and returnUrl; if id exists, fetch product via getProductDetails and header summary via getHeaderCartSummary; if id is missing or fetch fails, show an error state and keep Back to results available.",
+      "Quantity input: onChange validates positive integer; updates internal state; used for addToCart call.",
+      "Primary purchase button: onClick triggers addToCart; label and enabled state depend on purchaseActions.canAddToCart/canPreorder and product.availability.",
+      "Add to cart success: show inline toast/panel with item summary and actions (View Cart, Back to results/Continue browsing). Also refresh header cart summary using returned summary or by re-calling getHeaderCartSummary for consistency.",
+      "Back to results link: onClick decodes returnUrl and navigates; if not present, navigates to category.html.",
+      "Header cart icon: onClick navigates to cart.html.",
+      "Image gallery: thumbnail/click to set active image; keyboard navigation supported."
+    ],
+    "state_logic": "The required URL parameter is id, which determines which product to fetch and display via getProductDetails. An optional parameter returnUrl (encoded) is used to implement Back to results; if present and decodable, clicking Back to results navigates to that URL, preserving the previous filters/sort and scroll state from category.html. If returnUrl is absent or invalid, the Back to results action falls back to navigating to category.html. Product state (e.g., availability, releaseDate, freeShippingEligible) comes solely from getProductDetails and determines button label and enabled/disabled UI. Cart header state comes from getHeaderCartSummary and is updated after successful addToCart. The selected quantity is kept in component state and used directly for addToCart; it initializes from purchaseActions.defaultQuantity and enforces a minimum of 1."
+  },
+  "components": [
+    {
+      "id": "route-initializer",
+      "type": "page-initializer",
+      "functionality": "Parses URL parameters (id, returnUrl), validates presence of id, and triggers initial data fetches.",
+      "data_binding": [
+        "Product (via getProductDetails.product)",
+        "Cart (summary via getHeaderCartSummary)"
+      ],
+      "event_handlers": [
+        "onLoad: if id present -> call getProductDetails(productId=id); call getHeaderCartSummary()",
+        "onLoad: if id missing or getProductDetails fails -> show error state and keep Back to results enabled"
+      ]
+    },
+    {
+      "id": "header-cart-summary",
+      "type": "header-cart-icon",
+      "functionality": "Displays concise cart info in the header including item count and subtotal; navigates to cart.html on click.",
+      "data_binding": [
+        "Cart (summary via getHeaderCartSummary)"
+      ],
+      "event_handlers": [
+        "onLoad: call getHeaderCartSummary()",
+        "onCartUpdate: refresh from addToCart response.summary or re-call getHeaderCartSummary()",
+        "onClick: navigate to cart.html"
+      ]
+    },
+    {
+      "id": "back-to-results",
+      "type": "navigation-link",
+      "functionality": "Provides a Back to results link that decodes returnUrl to navigate back to the originating results page and preserves prior filters, sort, and scroll. If returnUrl is missing, falls back to category.html.",
+      "data_binding": [
+        "URL parameter returnUrl"
+      ],
+      "event_handlers": [
+        "onClick: if returnUrl present -> decode and navigate to returnUrl",
+        "onClick: else -> navigate to category.html"
+      ]
+    },
+    {
+      "id": "product-media-gallery",
+      "type": "image-gallery",
+      "functionality": "Displays product images with a selectable main image and thumbnails if multiple images are returned.",
+      "data_binding": [
+        "Product.images (via getProductDetails.product.images)"
+      ],
+      "event_handlers": [
+        "onThumbnailClick: setActiveImage(index)",
+        "onKeyDown: ArrowLeft/ArrowRight cycle images when focused"
+      ]
+    },
+    {
+      "id": "product-main-info",
+      "type": "product-summary",
+      "functionality": "Shows title, subtitle, author names, average rating, rating count, page count, ISBN, and category names.",
+      "data_binding": [
+        "Product (via getProductDetails.product.*)",
+        "Category names (via getProductDetails.categoryNames)"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "badges-bar",
+      "type": "badge-list",
+      "functionality": "Displays contextual badges such as Free Shipping eligible and preorder/format indicators.",
+      "data_binding": [
+        "Badges (via getProductDetails.badges)",
+        "Product.freeShippingEligible (via getProductDetails.product.freeShippingEligible)",
+        "Product.requiresShipping (via getProductDetails.product.requiresShipping)",
+        "Product.availability (via getProductDetails.product.availability)"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "price-availability",
+      "type": "price-and-availability",
+      "functionality": "Shows price in the product currency and reflects current availability (in stock, preorder, coming soon, out of stock). Displays publicationDate for available titles and releaseDate for preorders.",
+      "data_binding": [
+        "Product.price (via getProductDetails.product.price)",
+        "Product.currency (via getProductDetails.product.currency)",
+        "Product.format (via getProductDetails.product.format)",
+        "Product.availability (via getProductDetails.product.availability)",
+        "Product.publicationDate (via getProductDetails.product.publicationDate)",
+        "Product.releaseDate (via getProductDetails.product.releaseDate)"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "quantity-selector",
+      "type": "quantity-input",
+      "functionality": "Allows the user to specify quantity prior to adding to cart. Initializes from purchaseActions.defaultQuantity; enforces minimum value of 1 and integer-only input.",
+      "data_binding": [
+        "PurchaseActions.defaultQuantity (via getProductDetails.purchaseActions.defaultQuantity)"
+      ],
+      "event_handlers": [
+        "onChange: validate integer >= 1; update component state",
+        "onBlur: normalize invalid values to nearest valid integer >= 1",
+        "onKeyDown: prevent non-numeric input except control keys"
+      ]
+    },
+    {
+      "id": "add-to-cart-form",
+      "type": "purchase-form",
+      "functionality": "Primary action area to Add to Cart or Preorder based on product state. Submits the selected quantity via addToCart and shows post-add confirmation.",
+      "data_binding": [
+        "Product.id (via getProductDetails.product.id)",
+        "PurchaseActions.canAddToCart (via getProductDetails.purchaseActions.canAddToCart)",
+        "PurchaseActions.canPreorder (via getProductDetails.purchaseActions.canPreorder)",
+        "Product.releaseDate (via getProductDetails.product.releaseDate)"
+      ],
+      "event_handlers": [
+        "onSubmit: call addToCart(productId=id, quantity=currentQuantity)",
+        "onSubmitSuccess: show purchase-feedback-toast; update header-cart-summary using response.summary or by calling getHeaderCartSummary()",
+        "onSubmitError: show error message and keep form enabled for retry"
+      ]
+    },
+    {
+      "id": "purchase-feedback-toast",
+      "type": "inline-confirmation",
+      "functionality": "After a successful addToCart/preorder, shows a confirmation panel with item title, quantity, and actions: View Cart and Continue browsing/Back to results.",
+      "data_binding": [
+        "addToCart.cartItem.* (returned from addToCart)",
+        "addToCart.summary.* (returned from addToCart)",
+        "URL parameter returnUrl for Continue browsing action"
+      ],
+      "event_handlers": [
+        "onClickViewCart: navigate to cart.html",
+        "onClickContinueBrowsing: if returnUrl present -> decode and navigate; else -> navigate to category.html",
+        "onDismiss: hide confirmation"
+      ]
+    },
+    {
+      "id": "eligibility-notes",
+      "type": "info-panel",
+      "functionality": "Displays dynamic eligibility notes derived from product data, such as whether shipping is required and whether the item is free-shipping eligible. Also informs that coupons can be applied in cart/checkout (actual application is handled elsewhere).",
+      "data_binding": [
+        "Product.freeShippingEligible (via getProductDetails.product.freeShippingEligible)",
+        "Product.requiresShipping (via getProductDetails.product.requiresShipping)",
+        "Product.format (via getProductDetails.product.format)"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "error-empty-states",
+      "type": "state-handler",
+      "functionality": "Handles loading, missing product id, and fetch errors by showing appropriate messages and leaving Back to results available.",
+      "data_binding": [
+        "getProductDetails request state",
+        "URL parameter id"
+      ],
+      "event_handlers": [
+        "onRetryClick: re-call getProductDetails(productId=id) if id present"
+      ]
+    }
+  ]
+}
+================================================================================

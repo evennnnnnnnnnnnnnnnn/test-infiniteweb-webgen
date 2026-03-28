@@ -1,0 +1,28 @@
+[2026-03-28 14:59:24] LLM Call Input
+================================================================================
+Generate data for Layer 2/5.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+Book (storage_key: "books", generation_type: "many")
+  Description: Sellable book variant (per title/format) shown in search and product pages.
+  Fields:
+    - id: string (primary_key) 
+    - title: string (required) 
+    - authorId: string (required) 
+    - format: enum ['paperback', 'hardcover', 'board_book'] (required)
+    - price: number (required) 
+    - availability: enum ['in_stock', 'pre_order', 'out_of_stock'] (required)
+    - publication_date: datetime (required) 
+    - is_free_shipping_eligible: boolean (required) 
+    - average_rating: number (required) 
+    - review_count: number (required) 
+    - age_range: enum ['ages_0_2', 'ages_3_5', 'ages_6_8', 'ages_9_12', 'teens', 'adults']
+    - children_subcategories: array Array of children subcategory enums (if applicable). Values: picture_books, board_books
+    - isbn_13: string 
+    - image_url: string 
+    - description: string 
+  Dependencies: references data from Author
+
+Return JSON with keys: books
+================================================================================

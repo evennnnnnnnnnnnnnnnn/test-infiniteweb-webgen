@@ -1,0 +1,90 @@
+[2026-03-28 14:52:37] LLM Call Output
+================================================================================
+{
+  "all_pages": [
+    { "name": "Home", "filename": "index.html" },
+    { "name": "Search & Category Results", "filename": "category.html" },
+    { "name": "Product Detail", "filename": "product.html" },
+    { "name": "Cart", "filename": "cart.html" },
+    { "name": "Checkout", "filename": "checkout.html" }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "filename": "index.html",
+      "description": "Landing page with global search and quick access to key book categories.",
+      "primary_functions": [
+        "Use the global header search bar to find books by keyword and go to results",
+        "Open Books and Children's Books from top navigation",
+        "Access cart via the header cart icon",
+        "View quick links/sections for About, Help, and Policies (footer anchors)"
+      ]
+    },
+    {
+      "name": "Search & Category Results",
+      "filename": "category.html",
+      "description": "Unified listing page for keyword searches and category browsing with filters and sorting.",
+      "primary_functions": [
+        "Display search results or category listings in a product grid",
+        "Apply filters: Format (Paperback, Hardcover, Board Book), Maximum Price, Customer Rating (4 stars & up), Free Shipping",
+        "Apply filters: Availability (including Pre-order) and Publication Date (Next 30 days)",
+        "Children's filters: Age Range (e.g., Ages 3–5) and Subcategories (Picture Books, Board Books)",
+        "Open sort dropdown and select options including Price - Low to High",
+        "Click a product card to open the Product Detail page",
+        "Use breadcrumb to navigate back to parent (e.g., Children's Books)",
+        "Load more results with a 'Load More' control"
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "filename": "product.html",
+      "description": "Detailed page for a specific book with purchasing and offer options.",
+      "primary_functions": [
+        "View book details (title, author, format, rating, price, shipping eligibility)",
+        "Set Quantity and click Add to Cart (supports pre-order items)",
+        "Open 'Used & New' / 'See all buying options' panel within the page",
+        "In the buying options panel: filter by Condition (e.g., Very Good) and sort by Price + Shipping: Lowest",
+        "Add to Cart from a selected marketplace offer (shows total price = item + shipping)",
+        "Navigate back to results via browser back or breadcrumb"
+      ]
+    },
+    {
+      "name": "Cart",
+      "filename": "cart.html",
+      "description": "Shopping cart overview with item management and order subtotal.",
+      "primary_functions": [
+        "View items added from product pages or offers",
+        "Adjust quantity per item (including setting quantity to 1) and remove items",
+        "See line prices, any shipping charges on offers, and cart subtotal",
+        "Click Proceed to Checkout to start checkout"
+      ]
+    },
+    {
+      "name": "Checkout",
+      "filename": "checkout.html",
+      "description": "Guest checkout flow for shipping details and shipping method selection.",
+      "primary_functions": [
+        "Select Checkout as Guest",
+        "Fill shipping form: First Name, Last Name, Street Address, City, State, ZIP, Email, Phone",
+        "Choose a Shipping Method (e.g., Standard Shipping) and continue",
+        "Continue to Payment (payment step not required for tasks)"
+      ]
+    }
+  ],
+  "header_links": [
+    { "text": "Home", "url": "index.html", "description": "Homepage" },
+    { "text": "Books", "url": "category.html?categoryId=books", "description": "All books" },
+    { "text": "Children's Books", "url": "category.html?categoryId=children", "description": "Children's books category" },
+    { "text": "Science Fiction", "url": "category.html?categoryId=science_fiction", "description": "Science fiction category" },
+    { "text": "Mystery & Thriller", "url": "category.html?categoryId=mystery_thriller", "description": "Mystery and thriller category" },
+    { "text": "Cart", "url": "cart.html", "description": "View cart" }
+  ],
+  "footer_links": [
+    { "text": "About", "url": "index.html#about", "description": "About the bookstore" },
+    { "text": "Shipping & Returns", "url": "index.html#shipping_returns", "description": "Shipping speeds, free shipping, and return policy" },
+    { "text": "Help / Contact", "url": "index.html#help", "description": "Customer support and contact info" },
+    { "text": "Privacy Policy", "url": "index.html#privacy_policy", "description": "Data and privacy practices" },
+    { "text": "Terms of Service", "url": "index.html#terms", "description": "Website terms and conditions" }
+  ]
+}
+================================================================================

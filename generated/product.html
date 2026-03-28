@@ -1,0 +1,708 @@
+<link rel="stylesheet" href="product.css">
+<script src="business_logic.js"></script>
+
+<section class="content-container product-page" data-component="page-controller">
+  <nav class="breadcrumb" aria-label="Breadcrumb" data-component="product-breadcrumb"></nav>
+
+  <section class="product-hero grid-12" data-component="product-hero">
+    <div class="hero-left col-7">
+      <figure class="book-cover" data-populate="product-image">
+        <img src="https://picsum.photos/320/480" alt="Book cover" width="320" height="480" loading="eager">
+      </figure>
+      <div class="book-meta" data-populate="product-meta">
+        <h1 class="book-title">Loading title…</h1>
+        <p class="book-author">By <span class="author-name">Loading author…</span></p>
+        <div class="rating-row">
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <span class="rating-avg" aria-label="Average rating">0.0</span>
+          <span class="review-count" aria-label="Review count">(0)</span>
+        </div>
+        <ul class="book-attributes">
+          <li><strong>Format:</strong> <span class="format">—</span></li>
+          <li><strong>Publication date:</strong> <span class="pub-date">—</span></li>
+          <li><strong>ISBN-13:</strong> <span class="isbn">—</span></li>
+        </ul>
+      </div>
+      <article class="book-description" data-populate="product-description">
+        <h2>About this book</h2>
+        <div class="description-body">Loading description…</div>
+      </article>
+    </div>
+
+    <aside class="purchase-rail col-5">
+      <div class="purchase-box card" data-component="purchase-box">
+        <div class="price-row">
+          <div class="price" data-populate="product-price">$0.00</div>
+          <div class="shipping-eligibility" data-populate="product-shipping">—</div>
+        </div>
+        <div class="availability" data-populate="product-availability">Checking availability…</div>
+        <form class="add-to-cart-form" data-action="submit-store-add">
+          <label for="storeQty" class="qty-label">Quantity</label>
+          <input id="storeQty" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric" pattern="[0-9]*" class="qty-input" data-action="store-qty">
+          <button type="submit" class="btn primary add-to-cart" data-action="add-store-to-cart">Add to Cart</button>
+          <p class="preorder-note" data-populate="preorder-note" hidden>Pre-order: This item will ship when available.</p>
+        </form>
+        <button class="btn secondary buying-options" data-action="toggle-offers" aria-expanded="false" aria-controls="offersPanel" hidden>See all buying options</button>
+      </div>
+    </aside>
+  </section>
+
+  <section id="offersPanel" class="offers-panel section" data-component="offers-panel" aria-label="Used & New Buying Options" hidden aria-hidden="true">
+    <header class="offers-header">
+      <h2>Used & New offers</h2>
+    </header>
+    <div class="offers-filterbar sticky" data-component="offers-filterbar">
+      <div class="filters" role="group" aria-label="Filter by condition">
+        <!-- Condition chips inserted here -->
+      </div>
+      <div class="sort">
+        <label for="offerSortSelect">Sort by</label>
+        <select id="offerSortSelect" class="sort-select" data-action="sort-offers"></select>
+      </div>
+    </div>
+
+    <div class="offers-list" data-component="offers-list" aria-live="polite">
+      <!-- Offer rows injected here -->
+    </div>
+
+    <nav class="offers-pagination" data-component="offers-pagination" aria-label="Offers pagination">
+      <!-- Pagination controls injected here -->
+    </nav>
+  </section>
+
+  <div class="toast-stack" aria-live="polite" aria-atomic="true">
+    <!-- Toasts appear here -->
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  // Utilities
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $all(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+  function formatPrice(n) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(n || 0)); } catch(e) { return '$' + (Number(n || 0).toFixed(2)); } }
+  function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, function(m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]); }); }
+  function sentenceCase(s) { if(!s) return ''; const map = {paperback:'Paperback', hardcover:'Hardcover', board_book:'Board book'}; return map[s] || (s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g,' ')); }
+
+  const state = {
+    productId: null,
+    product: null,
+    breadcrumb: [],
+    cartSummary: null,
+    offersPanelOpen: false,
+    offerFilterOptions: null,
+    offers: [],
+    pagination: { page: 1, page_size: 20, total_results: 0, has_more: false },
+    filters: { condition: null, sort: null }
+  };
+
+  // Renderers (MUST use the passed container directly)
+  function renderTopCategories(container, categories) {
+    container.innerHTML = '';
+    const ul = document.createElement('ul');
+    ul.className = 'top-categories-list';
+    categories.forEach(cat => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = 'category.html?categoryId=' + encodeURIComponent(cat.code);
+      a.textContent = cat.name;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function renderHeaderCartSummary(container, summary) {
+    container.innerHTML = '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cart-summary-button';
+    btn.setAttribute('data-action', 'go-cart');
+    btn.innerHTML = '<span class="icon" aria-hidden="true">🛒</span> <span class="count" aria-label="items in cart">' + (summary && summary.item_count || 0) + '</span>';
+    container.appendChild(btn);
+  }
+
+  function renderBreadcrumb(container, crumbs, productTitle) {
+    container.innerHTML = '';
+    const ol = document.createElement('ol');
+    ol.className = 'breadcrumb-list';
+    crumbs.forEach((c, idx) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = 'category.html?categoryId=' + encodeURIComponent(c.code);
+      a.textContent = c.name;
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    if (productTitle) {
+      const li = document.createElement('li');
+      li.setAttribute('aria-current', 'page');
+      li.textContent = productTitle;
+      ol.appendChild(li);
+    }
+    container.appendChild(ol);
+  }
+
+  function renderProductMeta(container, product) {
+    container.innerHTML = '';
+    const h1 = document.createElement('h1');
+    h1.className = 'book-title';
+    h1.textContent = product ? product.title : 'Product not found';
+
+    const pAuthor = document.createElement('p');
+    pAuthor.className = 'book-author';
+    pAuthor.innerHTML = 'By <span class="author-name">' + escapeHTML(product ? product.author_name : '—') + '</span>';
+
+    const ratingRow = document.createElement('div');
+    ratingRow.className = 'rating-row';
+    const avg = product ? (Number(product.average_rating || 0).toFixed(1)) : '0.0';
+    const rc = product ? (product.review_count || 0) : 0;
+    ratingRow.innerHTML = '<span class="rating-stars" aria-hidden="true">' + getStars(product ? product.average_rating : 0) + '</span> ' +
+                          '<span class="rating-avg" aria-label="Average rating">' + avg + '</span> ' +
+                          '<span class="review-count" aria-label="Review count">(' + rc + ')</span>';
+
+    const ul = document.createElement('ul');
+    ul.className = 'book-attributes';
+    const li1 = document.createElement('li');
+    li1.innerHTML = '<strong>Format:</strong> <span class="format">' + sentenceCase(product ? product.format : '') + '</span>';
+    const li2 = document.createElement('li');
+    li2.innerHTML = '<strong>Publication date:</strong> <span class="pub-date">' + escapeHTML(product ? product.publication_date : '') + '</span>';
+    const li3 = document.createElement('li');
+    li3.innerHTML = '<strong>ISBN-13:</strong> <span class="isbn">' + escapeHTML(product ? product.isbn_13 || '—' : '—') + '</span>';
+    ul.appendChild(li1); ul.appendChild(li2); ul.appendChild(li3);
+
+    container.appendChild(h1);
+    container.appendChild(pAuthor);
+    container.appendChild(ratingRow);
+    container.appendChild(ul);
+  }
+
+  function renderProductImage(container, product) {
+    container.innerHTML = '';
+    const img = document.createElement('img');
+    img.width = 320; img.height = 480; img.loading = 'eager';
+    img.src = product && product.image_url ? product.image_url : 'https://picsum.photos/320/480';
+    img.alt = product ? (product.title + ' cover') : 'Book cover';
+    container.appendChild(img);
+  }
+
+  function renderDescription(container, product) {
+    container.innerHTML = '<h2>About this book</h2>';
+    const body = document.createElement('div');
+    body.className = 'description-body';
+    body.innerHTML = product && product.description ? escapeMultiline(product.description) : 'No description available.';
+    container.appendChild(body);
+  }
+
+  function escapeMultiline(text) { return escapeHTML(text).replace(/\n/g, '<br>'); }
+  function getStars(rating) {
+    const r = Math.max(0, Math.min(5, Number(rating || 0)));
+    const full = Math.floor(r);
+    const half = (r - full) >= 0.5 ? 1 : 0;
+    const empty = 5 - full - half;
+    return '★'.repeat(full) + (half ? '☆' : '') + '✩'.repeat(empty);
+  }
+
+  function renderPurchaseBox(container, product) {
+    container.innerHTML = '';
+    const priceRow = document.createElement('div');
+    priceRow.className = 'price-row';
+    const priceDiv = document.createElement('div');
+    priceDiv.className = 'price';
+    priceDiv.textContent = formatPrice(product ? product.price : 0);
+    const shipDiv = document.createElement('div');
+    shipDiv.className = 'shipping-eligibility';
+    shipDiv.textContent = product && product.is_free_shipping_eligible ? 'Eligible for FREE shipping' : 'Shipping calculated at checkout';
+    priceRow.appendChild(priceDiv); priceRow.appendChild(shipDiv);
+
+    const availDiv = document.createElement('div');
+    availDiv.className = 'availability';
+    let availText = 'Unavailable';
+    if (product) {
+      if (product.availability === 'in_stock') availText = 'In stock';
+      else if (product.availability === 'pre_order') availText = 'Available for pre-order';
+      else if (product.availability === 'out_of_stock') availText = 'Out of stock';
+    }
+    availDiv.textContent = availText;
+
+    const form = document.createElement('form');
+    form.className = 'add-to-cart-form';
+    form.setAttribute('data-action', 'submit-store-add');
+
+    const label = document.createElement('label');
+    label.setAttribute('for', 'storeQty');
+    label.className = 'qty-label';
+    label.textContent = 'Quantity';
+
+    const input = document.createElement('input');
+    input.id = 'storeQty'; input.name = 'quantity'; input.type = 'number'; input.min = '1'; input.step = '1'; input.value = '1';
+    input.className = 'qty-input'; input.setAttribute('data-action', 'store-qty'); input.setAttribute('inputmode', 'numeric'); input.setAttribute('pattern', '[0-9]*');
+
+    const btn = document.createElement('button');
+    btn.type = 'submit'; btn.className = 'btn primary add-to-cart'; btn.setAttribute('data-action', 'add-store-to-cart');
+    btn.textContent = product && product.availability === 'pre_order' ? 'Pre-order' : 'Add to Cart';
+    if (!product || product.availability === 'out_of_stock') {
+      btn.disabled = true;
+      btn.textContent = 'Out of Stock';
+    }
+
+    const preorderNote = document.createElement('p');
+    preorderNote.className = 'preorder-note'; preorderNote.setAttribute('data-populate', 'preorder-note');
+    if (product && product.availability === 'pre_order') {
+      preorderNote.hidden = false; preorderNote.textContent = 'Pre-order: This item will ship when available.';
+    } else {
+      preorderNote.hidden = true; preorderNote.textContent = '';
+    }
+
+    form.appendChild(label); form.appendChild(input); form.appendChild(btn); form.appendChild(preorderNote);
+
+    const buyingBtn = document.createElement('button');
+    buyingBtn.className = 'btn secondary buying-options'; buyingBtn.setAttribute('data-action', 'toggle-offers');
+    buyingBtn.setAttribute('aria-expanded', String(state.offersPanelOpen)); buyingBtn.setAttribute('aria-controls', 'offersPanel');
+    buyingBtn.hidden = !(product && product.marketplace_offers_available);
+    buyingBtn.textContent = 'See all buying options';
+
+    container.appendChild(priceRow);
+    container.appendChild(availDiv);
+    container.appendChild(form);
+    container.appendChild(buyingBtn);
+  }
+
+  function renderOffersFilterbar(container, options, selectedCondition, selectedSort) {
+    container.innerHTML = '';
+    const filtersWrap = document.createElement('div');
+    filtersWrap.className = 'filters';
+    filtersWrap.setAttribute('role', 'group');
+    filtersWrap.setAttribute('aria-label', 'Filter by condition');
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button'; allBtn.className = 'chip' + (!selectedCondition ? ' active' : '');
+    allBtn.textContent = 'All';
+    allBtn.setAttribute('data-action', 'filter-condition');
+    allBtn.setAttribute('data-condition', '');
+    filtersWrap.appendChild(allBtn);
+
+    (options && options.conditionOptions || []).forEach(cond => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (selectedCondition === cond ? ' active' : '');
+      b.textContent = conditionLabel(cond);
+      b.setAttribute('data-action', 'filter-condition');
+      b.setAttribute('data-condition', cond);
+      filtersWrap.appendChild(b);
+    });
+
+    const sortWrap = document.createElement('div');
+    sortWrap.className = 'sort';
+    const label = document.createElement('label');
+    label.setAttribute('for', 'offerSortSelect');
+    label.textContent = 'Sort by';
+    const select = document.createElement('select');
+    select.id = 'offerSortSelect'; select.className = 'sort-select';
+    select.setAttribute('data-action', 'sort-offers');
+    (options && options.sortOptions || []).forEach(so => {
+      const opt = document.createElement('option');
+      opt.value = so.key; opt.textContent = so.label;
+      if ((selectedSort || '') === so.key) opt.selected = true;
+      select.appendChild(opt);
+    });
+    sortWrap.appendChild(label); sortWrap.appendChild(select);
+
+    container.appendChild(filtersWrap);
+    container.appendChild(sortWrap);
+  }
+
+  function conditionLabel(key) {
+    const map = { new: 'New', like_new: 'Like New', very_good: 'Very Good', good: 'Good', acceptable: 'Acceptable' };
+    return map[key] || key;
+  }
+
+  function renderOffersList(container, offers) {
+    container.innerHTML = '';
+    if (!offers || !offers.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-offers';
+      empty.textContent = 'No offers match your filters.';
+      container.appendChild(empty);
+      return;
+    }
+    offers.forEach(ofr => {
+      const row = document.createElement('div');
+      row.className = 'offer-row card';
+      row.setAttribute('data-offer-id', ofr.offer_id);
+
+      const left = document.createElement('div');
+      left.className = 'offer-seller';
+      const sellerName = escapeHTML(ofr.seller && ofr.seller.name || 'Marketplace Seller');
+      const sellerRating = ofr.seller && ofr.seller.rating != null ? Number(ofr.seller.rating).toFixed(1) : '—';
+      const sellerCount = ofr.seller && ofr.seller.ratings_count != null ? ofr.seller.ratings_count : 0;
+      left.innerHTML = '<div class="seller-name">' + sellerName + '</div>' +
+                       '<div class="seller-rating"><span aria-hidden="true">' + getStars(ofr.seller && ofr.seller.rating) + '</span> ' + sellerRating + ' (' + sellerCount + ')</div>';
+
+      const mid = document.createElement('div');
+      mid.className = 'offer-condition';
+      mid.innerHTML = '<div class="condition">' + conditionLabel(ofr.condition) + '</div>' +
+                      (ofr.notes ? ('<div class="notes">' + escapeHTML(ofr.notes) + '</div>') : '');
+
+      const cost = document.createElement('div');
+      cost.className = 'offer-costs';
+      cost.innerHTML = '<div class="item-price">Item: ' + formatPrice(ofr.price) + '</div>' +
+                       '<div class="ship-price">Shipping: ' + formatPrice(ofr.shipping_price) + '</div>' +
+                       '<div class="total-price"><strong>Total: ' + formatPrice(ofr.total_price) + '</strong></div>';
+
+      const cta = document.createElement('div');
+      cta.className = 'offer-cta';
+      const qty = document.createElement('input');
+      qty.type = 'number'; qty.min = '1'; qty.step = '1'; qty.value = '1'; qty.inputMode = 'numeric'; qty.pattern = '[0-9]*';
+      qty.className = 'qty-input';
+      qty.setAttribute('data-action', 'offer-qty');
+      qty.setAttribute('data-offer-id', ofr.offer_id);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn small add-to-cart';
+      btn.textContent = 'Add to Cart';
+      btn.setAttribute('data-action', 'add-offer-to-cart');
+      btn.setAttribute('data-offer-id', ofr.offer_id);
+      cta.appendChild(qty); cta.appendChild(btn);
+
+      row.appendChild(left); row.appendChild(mid); row.appendChild(cost); row.appendChild(cta);
+      container.appendChild(row);
+    });
+  }
+
+  function renderOffersPagination(container, pagination) {
+    container.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'pager';
+
+    const prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'btn ghost'; prev.textContent = 'Previous';
+    prev.disabled = pagination.page <= 1;
+    prev.setAttribute('data-action', 'offers-prev');
+
+    const info = document.createElement('span');
+    const totalPages = Math.max(1, Math.ceil((pagination.total_results || 0) / (pagination.page_size || 20)));
+    info.className = 'page-info';
+    info.textContent = 'Page ' + (pagination.page || 1) + ' of ' + totalPages + ' • ' + (pagination.total_results || 0) + ' results';
+
+    const next = document.createElement('button');
+    next.type = 'button'; next.className = 'btn ghost'; next.textContent = 'Next';
+    const hasMore = pagination.has_more != null ? pagination.has_more : (pagination.page < totalPages);
+    next.disabled = !hasMore;
+    next.setAttribute('data-action', 'offers-next');
+
+    wrap.appendChild(prev); wrap.appendChild(info); wrap.appendChild(next);
+    container.appendChild(wrap);
+  }
+
+  function showToast(message) {
+    const stack = document.querySelector('.toast-stack');
+    if (!stack) return;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = '<div class="toast-body">' + escapeHTML(message || 'Added to cart.') + '</div>' +
+                      '<div class="toast-actions">' +
+                      '<button type="button" class="btn link" data-action="view-cart">View Cart</button>' +
+                      '<button type="button" class="btn icon" aria-label="Dismiss" data-action="dismiss-toast">✕</button>' +
+                      '</div>';
+    stack.appendChild(toast);
+    const timer = setTimeout(function() { if (toast && toast.parentNode) toast.parentNode.removeChild(toast); }, 4000);
+    toast.addEventListener('click', function(e) {
+      const a = e.target.closest('[data-action]');
+      if (!a) return;
+      const action = a.getAttribute('data-action');
+      if (action === 'view-cart') {
+        window.location.href = 'cart.html';
+      } else if (action === 'dismiss-toast') {
+        if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+      }
+    });
+  }
+
+  // Controller
+  function init() {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    state.productId = params.get('id');
+    const urlCond = params.get('offerCondition');
+    const urlSort = params.get('offerSort');
+    state.filters.condition = urlCond || null;
+    state.filters.sort = urlSort || null;
+    state.offersPanelOpen = !!(urlCond || urlSort);
+
+    // Header: categories + cart summary (if placeholders exist in the framework header)
+    try {
+      const headerCats = document.querySelector('[data-component="top-nav-categories"]');
+      if (headerCats) {
+        const cats = WebsiteSDK.getTopCategories();
+        renderTopCategories(headerCats, cats || []);
+      }
+    } catch (e) { /* ignore header errors */ }
+
+    try {
+      const headerCart = document.querySelector('[data-component="header-cart-summary"]');
+      const summary = WebsiteSDK.getCartSummary();
+      state.cartSummary = summary || null;
+      if (headerCart && summary) renderHeaderCartSummary(headerCart, summary);
+      if (headerCart) headerCart.addEventListener('click', function() { window.location.href = 'cart.html'; });
+    } catch (e) { /* ignore header errors */ }
+
+    if (!state.productId) {
+      // Missing product id: show error state
+      const metaC = document.querySelector('[data-populate="product-meta"]');
+      if (metaC) {
+        metaC.innerHTML = '<h1 class="book-title">Product not found</h1><p class="book-author">Please return to the category page.</p>';
+      }
+      const purchaseC = document.querySelector('[data-component="purchase-box"]');
+      if (purchaseC) {
+        purchaseC.innerHTML = '<div class="purchase-error">Unable to load product. Try navigating back to results.</div>';
+      }
+      return; // stop further init without ID
+    }
+
+    // Load product and breadcrumb
+    try {
+      const product = WebsiteSDK.getProductDetails(state.productId);
+      state.product = product || null;
+    } catch (e) {
+      state.product = null;
+    }
+
+    try {
+      const crumbs = WebsiteSDK.getProductBreadcrumb(state.productId);
+      state.breadcrumb = crumbs || [];
+    } catch (e) {
+      state.breadcrumb = [];
+    }
+
+    // Render product sections
+    const imgC = document.querySelector('[data-populate="product-image"]');
+    if (imgC) renderProductImage(imgC, state.product);
+
+    const metaC = document.querySelector('[data-populate="product-meta"]');
+    if (metaC) renderProductMeta(metaC, state.product);
+
+    const descC = document.querySelector('[data-populate="product-description"]');
+    if (descC) renderDescription(descC, state.product);
+
+    const purchC = document.querySelector('[data-component="purchase-box"]');
+    if (purchC) renderPurchaseBox(purchC, state.product);
+
+    const bcC = document.querySelector('[data-component="product-breadcrumb"]');
+    if (bcC) renderBreadcrumb(bcC, state.breadcrumb, state.product ? state.product.title : '');
+
+    // Offers panel auto-open if URL params present
+    if (state.product && state.product.marketplace_offers_available) {
+      if (state.offersPanelOpen) openOffersPanel();
+    }
+
+    bindGlobalActions();
+    window.addEventListener('popstate', onPopState);
+  }
+
+  function onPopState() {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const cond = params.get('offerCondition');
+    const sort = params.get('offerSort');
+    state.filters.condition = cond || null;
+    state.filters.sort = sort || (state.offerFilterOptions && state.offerFilterOptions.defaultSort) || null;
+
+    const shouldOpen = !!(cond || sort);
+    if (shouldOpen) {
+      openOffersPanel(true);
+    } else {
+      // Only update if panel is open: reset filters and reload offers
+      if (state.offersPanelOpen) {
+        state.pagination.page = 1;
+        loadOffers();
+      }
+    }
+  }
+
+  function ensureOfferOptions() {
+    if (state.offerFilterOptions) return;
+    try {
+      const opts = WebsiteSDK.getOfferFilterOptions(state.productId);
+      state.offerFilterOptions = opts || null;
+      if (!state.filters.sort) state.filters.sort = (opts && opts.defaultSort) || 'price_plus_shipping_lowest';
+    } catch (e) {
+      state.offerFilterOptions = { conditionOptions: [], sortOptions: [], defaultSort: 'price_plus_shipping_lowest' };
+      if (!state.filters.sort) state.filters.sort = 'price_plus_shipping_lowest';
+    }
+  }
+
+  function openOffersPanel(fromPopstate) {
+    ensureOfferOptions();
+    state.offersPanelOpen = true;
+    const panel = document.querySelector('[data-component="offers-panel"]');
+    const trigger = document.querySelector('[data-action="toggle-offers"]');
+    if (panel) {
+      panel.hidden = false; panel.setAttribute('aria-hidden', 'false');
+    }
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    // Render filterbar with current selections
+    const fb = document.querySelector('[data-component="offers-filterbar"]');
+    if (fb) renderOffersFilterbar(fb, state.offerFilterOptions, state.filters.condition, state.filters.sort);
+
+    // Reset to first page on open unless navigating history
+    if (!fromPopstate) state.pagination.page = 1;
+
+    loadOffers();
+  }
+
+  function closeOffersPanel() {
+    state.offersPanelOpen = false;
+    const panel = document.querySelector('[data-component="offers-panel"]');
+    const trigger = document.querySelector('[data-action="toggle-offers"]');
+    if (panel) { panel.hidden = true; panel.setAttribute('aria-hidden', 'true'); }
+    if (trigger) { trigger.setAttribute('aria-expanded', 'false'); }
+  }
+
+  function loadOffers() {
+    const listC = document.querySelector('[data-component="offers-list"]');
+    const pagC = document.querySelector('[data-component="offers-pagination"]');
+    try {
+      const filtersObj = state.filters.condition ? { condition: state.filters.condition } : undefined;
+      const res = WebsiteSDK.getMarketplaceOffers(state.productId, filtersObj, state.filters.sort, state.pagination.page, state.pagination.page_size);
+      state.offers = (res && res.offers) || [];
+      state.pagination = (res && res.pagination) || { page: 1, page_size: 20, total_results: 0, has_more: false };
+    } catch (e) {
+      state.offers = [];
+      state.pagination = { page: 1, page_size: 20, total_results: 0, has_more: false };
+    }
+    if (listC) renderOffersList(listC, state.offers);
+    if (pagC) renderOffersPagination(pagC, state.pagination);
+  }
+
+  function updateUrlParams(newParams) {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    Object.keys(newParams || {}).forEach(k => {
+      const v = newParams[k];
+      if (v == null || v === '') params.delete(k); else params.set(k, v);
+    });
+    const newUrl = url.pathname + '?' + params.toString();
+    window.history.pushState({}, '', newUrl);
+  }
+
+  // Event bindings
+  function bindGlobalActions() {
+    document.addEventListener('click', function(e) {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.getAttribute('data-action');
+
+      if (action === 'add-store-to-cart' || action === 'submit-store-add') {
+        e.preventDefault();
+        if (!state.product || state.product.availability === 'out_of_stock') return;
+        const qtyInput = document.getElementById('storeQty');
+        const qty = Math.max(1, parseInt(qtyInput && qtyInput.value ? qtyInput.value : '1', 10) || 1);
+        try {
+          const resp = WebsiteSDK.addBookToCart(state.productId, qty);
+          if (resp && resp.success) {
+            // Update header cart summary if present
+            try {
+              const headerCart = document.querySelector('[data-component="header-cart-summary"]');
+              if (headerCart && resp.cartSummary) renderHeaderCartSummary(headerCart, resp.cartSummary);
+            } catch (e) {}
+            showToast('Added to cart.');
+          } else {
+            showToast((resp && resp.message) || 'Could not add to cart.');
+          }
+        } catch (err) {
+          showToast('Something went wrong adding to cart.');
+        }
+      }
+
+      else if (action === 'toggle-offers') {
+        e.preventDefault();
+        if (!state.offersPanelOpen) openOffersPanel(); else closeOffersPanel();
+      }
+
+      else if (action === 'filter-condition') {
+        e.preventDefault();
+        const cond = el.getAttribute('data-condition') || null;
+        state.filters.condition = cond && cond.length ? cond : null;
+        state.pagination.page = 1; // reset pagination
+        updateUrlParams({ offerCondition: state.filters.condition || null });
+        // re-render chips active state via filterbar renderer
+        const fb = document.querySelector('[data-component="offers-filterbar"]');
+        if (fb) renderOffersFilterbar(fb, state.offerFilterOptions, state.filters.condition, state.filters.sort);
+        loadOffers();
+      }
+
+      else if (action === 'offers-prev') {
+        e.preventDefault();
+        if (state.pagination.page > 1) {
+          state.pagination.page -= 1; loadOffers();
+        }
+      }
+
+      else if (action === 'offers-next') {
+        e.preventDefault();
+        const totalPages = Math.max(1, Math.ceil((state.pagination.total_results || 0) / (state.pagination.page_size || 20)));
+        if (state.pagination.page < totalPages) {
+          state.pagination.page += 1; loadOffers();
+        }
+      }
+
+      else if (action === 'add-offer-to-cart') {
+        e.preventDefault();
+        const offerId = el.getAttribute('data-offer-id');
+        if (!offerId) return;
+        const qtyInput = document.querySelector('input[data-action="offer-qty"][data-offer-id="' + CSS.escape(offerId) + '"]');
+        const qty = Math.max(1, parseInt(qtyInput && qtyInput.value ? qtyInput.value : '1', 10) || 1);
+        try {
+          const resp = WebsiteSDK.addOfferToCart(offerId, qty);
+          if (resp && resp.success) {
+            try {
+              const headerCart = document.querySelector('[data-component="header-cart-summary"]');
+              if (headerCart && resp.cartSummary) renderHeaderCartSummary(headerCart, resp.cartSummary);
+            } catch (e) {}
+            showToast('Offer added to cart.');
+          } else {
+            showToast((resp && resp.message) || 'Could not add offer to cart.');
+          }
+        } catch (err) {
+          showToast('Something went wrong adding the offer.');
+        }
+      }
+
+      else if (action === 'view-cart' || action === 'go-cart') {
+        e.preventDefault();
+        window.location.href = 'cart.html';
+      }
+    });
+
+    // Change events
+    document.addEventListener('change', function(e) {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.getAttribute('data-action');
+      if (action === 'sort-offers') {
+        const sortValue = el.value || null;
+        state.filters.sort = sortValue;
+        state.pagination.page = 1;
+        updateUrlParams({ offerSort: state.filters.sort || null });
+        loadOffers();
+      }
+    });
+
+    // Validate quantity inputs to positive integers
+    document.addEventListener('input', function(e) {
+      const el = e.target;
+      if (el && (el.getAttribute('data-action') === 'store-qty' || el.getAttribute('data-action') === 'offer-qty')) {
+        const v = parseInt(el.value || '1', 10);
+        if (!v || v < 1) el.value = '1';
+      }
+    });
+  }
+
+  // Start
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>

@@ -1,0 +1,125 @@
+[2026-03-28 15:01:16] LLM Call Output
+================================================================================
+{
+  "title": "Home",
+  "description": "Landing page providing global search, dynamic top navigation categories, quick access to the cart, and anchored informational sections.",
+  "page_functionality": {
+    "core_features": [
+      "Global header search form that routes to category.html with query parameters on submit",
+      "Dynamic top navigation populated from getTopCategories for quick category access",
+      "Header cart summary and mini-cart panel populated from getCartSummary, with navigation to cart.html on click",
+      "Footer links that navigate to in-page informational sections via URL hash anchors"
+    ],
+    "user_workflows": [
+      "Search for books: User focuses the search input in the global header, types a keyword, and submits. The page navigates to category.html with q=<encoded search term>, sort=relevance, page=1.",
+      "Browse by category: User opens the top navigation and clicks a category item loaded from getTopCategories. The page navigates to category.html with categoryId=<category.code>, sort=relevance, page=1.",
+      "Review cart: User clicks the header cart icon (which displays item count from getCartSummary). The page navigates to cart.html.",
+      "Read site information: User clicks a footer link (About, Shipping & Returns, Help / Contact, Privacy Policy, Terms of Service). The URL hash updates and the page scrolls to the corresponding anchored section on this page."
+    ],
+    "interactions": [
+      "Search form: onInput updates internal field state; onSubmit prevents default if empty; otherwise navigates to category.html with q, sort=relevance, page=1.",
+      "Top navigation: onLoad fetches categories via getTopCategories; onClick of a category item navigates to category.html with categoryId, sort=relevance, page=1.",
+      "Cart: onLoad fetches getCartSummary to display item_count and totals; onClick of cart icon navigates to cart.html; onMouseEnter/onFocusWithin shows a mini-cart panel using the same summary; onVisibilityChange (tab becomes active) refreshes summary via getCartSummary.",
+      "Footer anchors: onClick updates location.hash to #about, #shipping_returns, #help, #privacy_policy, or #terms; onHashChange and onLoad scroll to the anchored section and set focus for accessibility."
+    ],
+    "state_logic": "This page does not use query parameters for its own state. It reads and responds to the URL hash (#about, #shipping_returns, #help, #privacy_policy, #terms) to scroll to anchored sections on load and on hashchange. Outgoing navigation uses URL parameters to category.html as follows: search submission => category.html?q=<term>&sort=relevance&page=1; category click => category.html?categoryId=<code>&sort=relevance&page=1. Cart navigation routes to cart.html without parameters. Mini-cart open/close is ephemeral UI state and not persisted in the URL."
+  },
+  "components": [
+    {
+      "id": "header-search-form",
+      "type": "search-form",
+      "functionality": "Accepts a free-text keyword and routes to category.html with q, sort, and page parameters on submit.",
+      "data_binding": [],
+      "event_handlers": [
+        "onInput(value)",
+        "onSubmit(event) => if value.trim().length > 0 then navigate to category.html?q=<encoded value>&sort=relevance&page=1; else preventDefault"
+      ]
+    },
+    {
+      "id": "top-categories-menu",
+      "type": "navigation-menu",
+      "functionality": "Loads top-level categories using getTopCategories and renders them as header navigation items. Clicking a category navigates to the category results page.",
+      "data_binding": [
+        "Category"
+      ],
+      "event_handlers": [
+        "onInit() => call getTopCategories() and store results",
+        "onClickCategory(category.code) => navigate to category.html?categoryId=<category.code>&sort=relevance&page=1",
+        "onError() => render empty menu state and disable category links"
+      ]
+    },
+    {
+      "id": "header-cart-summary",
+      "type": "cart-summary",
+      "functionality": "Displays a cart icon with item count badge and a mini-cart panel with subtotal, shipping_total, and grand_total using getCartSummary. Clicking the icon navigates to cart.html.",
+      "data_binding": [
+        "Cart"
+      ],
+      "event_handlers": [
+        "onInit() => call getCartSummary() and render counts/totals",
+        "onVisibilityChange(document.visibilityState === 'visible') => refresh getCartSummary()",
+        "onClickCartIcon() => navigate to cart.html",
+        "onMouseEnter() => open mini-cart panel",
+        "onMouseLeave() => close mini-cart panel",
+        "onFocusWithin() => open mini-cart panel; onBlurWithin() => close mini-cart panel",
+        "onError() => hide badge and mini-cart, show fallback icon state"
+      ]
+    },
+    {
+      "id": "footer-anchor-nav",
+      "type": "anchor-links",
+      "functionality": "Renders footer links that update the URL hash and scroll to the respective in-page sections.",
+      "data_binding": [],
+      "event_handlers": [
+        "onClick('#about' | '#shipping_returns' | '#help' | '#privacy_policy' | '#terms') => update location.hash and smooth scroll",
+        "onHashChange() => scroll to target section and set focus to its heading"
+      ]
+    },
+    {
+      "id": "hash-anchor-handler",
+      "type": "router-anchor",
+      "functionality": "On page load, checks location.hash and scrolls to the corresponding anchored section if present. Keeps section focus synchronized with the URL hash.",
+      "data_binding": [],
+      "event_handlers": [
+        "onLoad() => if location.hash in ['#about','#shipping_returns','#help','#privacy_policy','#terms'] then scroll/focus target",
+        "onHashChange() => scroll/focus target"
+      ]
+    },
+    {
+      "id": "about-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='about' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "shipping-returns-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='shipping_returns' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "help-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='help' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "privacy-policy-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='privacy_policy' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "terms-section",
+      "type": "static-content-section",
+      "functionality": "Static HTML section with id='terms' serving as the in-page anchor target.",
+      "data_binding": [],
+      "event_handlers": []
+    }
+  ]
+}
+================================================================================

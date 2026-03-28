@@ -1,0 +1,35 @@
+[2026-03-27 22:08:11] LLM Call Input
+================================================================================
+Generate data for Layer 4/8.
+Previously generated data is in the conversation above — reference those IDs.
+
+
+Match (storage_key: "matches", generation_type: "many")
+  Description: Individual football matches with results and fixture details
+  Fields:
+    - id: string (primary_key) 
+    - leagueId: string (required) 
+    - season: string (required) 
+    - matchday: string 
+    - round: string 
+    - phase: string e.g. group_stage, knockout
+    - homeTeamId: string (required) 
+    - homeTeamName: string (required) 
+    - awayTeamId: string (required) 
+    - awayTeamName: string (required) 
+    - homeScore: number 
+    - awayScore: number 
+    - totalGoals: number 
+    - date: datetime (required) 
+    - venue: string 
+    - status: enum ['scheduled', 'live', 'finished', 'postponed', 'cancelled'] (required)
+    - refereeId: string 
+    - refereeName: string 
+    - possession: string e.g. 55%-45%
+    - shots: string 
+    - corners: string 
+    - fouls: string 
+  Dependencies: references data from League, Referee
+
+Return JSON with keys: matches
+================================================================================

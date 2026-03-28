@@ -1,0 +1,80 @@
+[2026-03-28 14:07:36] LLM Call Output
+================================================================================
+{
+  "interpreted_layout_strategy": {
+    "content_arrangement": "Use a two-column hero band on desktop/tablet with media on the left and key details + actions on the right. Above the hero sits the global header (with cart summary) and a single-line breadcrumb for quick return to results. System feedback (error banner, confirmation toast) layers over or sits just below the header. All elements align to a centered 12-column grid with a clear left edge and consistent vertical rhythm.",
+    "space_allocation": "Constrain content to a max-width container (1200–1280px). Desktop: cover image spans 4/12 columns (left), details/actions span 8/12 columns (right). Tablet: image 5/12, details 7/12. Mobile: stack full-width. Use generous gutters (24px desktop, 16px tablet, 12px mobile) and vertical spacing of 24px between related items and 32–40px between major groups.",
+    "content_density": "Medium-low density with ample whitespace around primary decision points (price, format, actions). Information groups are compact within their sections but spaced so each group scans as a distinct block. Buttons are large and easy to target, with breathing room around them.",
+    "visual_flow": "Top-to-bottom, left-to-right. Users land on the title first, then read across to rating/price, choose a format, set quantity, and complete with purchase actions. The cover image anchors the left visual weight; CTAs remain persistently reachable (sticky on mobile). System feedback appears immediately under or near the header to intercept attention without obscuring content."
+  },
+  "overall_layout_description": "A centered 12-column grid frames a balanced hero: the book cover anchors the left third, while the right two-thirds present title, author, rating and price, format options, quantity, and prominent purchase actions. The global header stays fixed at the top with a compact cart summary on the right; a slim breadcrumb sits just below to enable quick return to results. Generous gutters and a consistent vertical rhythm create an airy feel without wasting space. On scroll, the cover image subtly sticks within its column, and on mobile the action bar becomes sticky at the bottom to keep the primary button in reach. Error messages expand in a full-width band beneath the header, while success toasts appear as unobtrusive overlays at the top-right, preserving the clean, modern aesthetic.",
+  "component_layouts": [
+    {
+      "id": "header-cart-summary",
+      "layout_narrative": "Placed in the top-right corner of the global header, aligned to the container’s right edge. Occupies roughly the rightmost 2–3 columns of the 12-column header grid. Sits on a 64–72px tall header bar with the cart icon and item count right-aligned. Maintains a consistent 16–24px inset from the right edge of the content container.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Sticky within the header; the header remains fixed to the top of the viewport while scrolling."
+    },
+    {
+      "id": "return-breadcrumb",
+      "layout_narrative": "Directly below the header (or error banner when present), left-aligned with the main content column. Spans the full content width but visually reads as a single line, occupying the top 1/12 to 8/12 columns on desktop. Sits with a compact 12–16px top and bottom padding and a 16px gap before the hero area.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static; truncates or horizontally scrolls on mobile if the path overflows."
+    },
+    {
+      "id": "edition-data-loader",
+      "layout_narrative": "Covers the hero zone and immediate details with a light overlay and skeleton placeholders that mirror layout: a 2:3 image block on the left (4/12 columns, ~520–600px tall) and text lines with button bars on the right (8/12 columns). The overlay starts just below the breadcrumb and ends at the bottom of the hero content.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Overlay positioned relative to the content container; blocks interaction with underlying elements until data resolves."
+    },
+    {
+      "id": "product-header",
+      "layout_narrative": "Top of the right column in the hero area, aligning its left edge with column 5 on desktop (columns 5–12). The title sits horizontally level with the top edge of the cover image. Allows for 1–2 lines of title at large type with 8–12px line gap to subtitle/author lines. Bottom spacing of 16–20px before the rating/price row.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static within the right column; wraps text responsively and reduces line length on smaller viewports."
+    },
+    {
+      "id": "cover-image-viewer",
+      "layout_narrative": "Left side of the hero, occupying 4/12 columns on desktop (columns 1–4). The image is centered within its column, maintains a 2:3 aspect ratio, and scales up to ~520–600px height depending on viewport. Surrounded by ample whitespace (24px) from the grid edges and right column.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky within its column; pins approximately 80px below the top of the viewport (to clear the header) and remains in view until its column’s content ends. On mobile, becomes a full-width block at the top of the stack."
+    },
+    {
+      "id": "rating-price-summary",
+      "layout_narrative": "Immediately below the product header within the right column, spanning its full width (8/12 columns on desktop). Arranged as a two-part horizontal row: rating and review count aligned left (about 60% of the row), price and availability aligned right (about 40%). A 12–16px internal gap separates rating elements; a 16–24px gap below leads into the format switcher.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static; collapses to a vertical stack on mobile with rating above price, each full-width."
+    },
+    {
+      "id": "format-switcher",
+      "layout_narrative": "Placed directly under rating/price in the right column, full width of that column (8/12 on desktop). Presented as a segmented control or pill set for Paperback/Hardcover/eBook, with equal-width options. Provides a comfortable 12px internal padding and 16–20px margin below to separate from the quantity/purchase row.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static; reflows to wrap or stack options on smaller widths while maintaining equal visual weight."
+    },
+    {
+      "id": "quantity-selector",
+      "layout_narrative": "Sits on the left side of the purchase row within the right column. Occupies approximately 2/12 of the page width on desktop (or 2/8 of the right column), aligning baseline with the primary action button. A tight 8–12px internal padding keeps the control compact. A 16px horizontal gap separates it from the purchase actions.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static on desktop/tablet; on mobile it stacks immediately above the action bar and spans full width."
+    },
+    {
+      "id": "purchase-actions",
+      "layout_narrative": "Primary call-to-action area positioned to the right of the quantity selector within the right column. On desktop, it fills the remaining width of the right column (about 6/12 of the page width), presenting a large primary button (Add to Cart/Preorder) and, if present, a secondary action to its right or below with an 8–12px gap. There is a 24–32px margin above and below to create a distinct decision block.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "On desktop/tablet: static within the right column, placed above the fold where possible. On mobile: becomes a sticky bottom action bar spanning 100% of the viewport width with safe-area insets and a prominent primary button."
+    },
+    {
+      "id": "confirmation-toast",
+      "layout_narrative": "Appears as a floating card near the top-right of the viewport, offset ~16px from the right edge of the content container and ~88–96px below the very top to clear the sticky header. Max width ~320px; does not obscure the primary content column. On mobile, it anchors above the sticky action bar, centered with 16px horizontal margins.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Transient overlay; slides in/out and auto-dismisses. Stacks vertically if multiple toasts appear."
+    },
+    {
+      "id": "error-banner",
+      "layout_narrative": "A full-width status band inserted directly beneath the global header and above the breadcrumb. Spans the entire content container width with 12–16px vertical padding and left-aligned text anchored to the grid. Pushes page content downward while visible to avoid overlap with interactive elements.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static, occupying document flow; remains visible until dismissed or error condition resolves."
+    }
+  ]
+}
+================================================================================

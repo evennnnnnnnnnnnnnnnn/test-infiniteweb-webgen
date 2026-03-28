@@ -1,0 +1,23 @@
+{
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "details": [
+    {
+      "test": "Task 1: Add 3 paperback mystery novels under $15 with 4+ stars and free shipping to cart",
+      "success": true
+    },
+    {
+      "test": "Task 2: Pre-order cheapest hardcover sci-fi next 30 days <=$30 (qty 2) and select Standard Shipping (adapted)",
+      "success": true
+    },
+    {
+      "test": "Task 3: Buy cheapest 'Very Good' offer of The Hobbit with total <= $12",
+      "success": true
+    },
+    {
+      "test": "Task 4: Reach target subtotal by adding 1 under-$18 pick and 2 under-$10 picks (adapted)",
+      "success": true
+    }
+  ]
+}

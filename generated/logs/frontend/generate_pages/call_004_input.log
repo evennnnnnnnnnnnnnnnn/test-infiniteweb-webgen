@@ -1,0 +1,1152 @@
+[2026-03-28 15:08:39] LLM Call Input
+================================================================================
+You are a senior web developer. Generate CSS styles for the page based on its HTML structure.
+
+Page Design:
+{
+  "name": "Search & Category Results",
+  "filename": "category.html",
+  "title": "Search & Category Results",
+  "description": "Unified results page that displays either keyword search results or category listings with filters, sorting, pagination, and breadcrumb navigation. Product cards link to Product Detail pages.",
+  "page_functionality": {
+    "core_features": [
+      "Header navigation with top categories and cart summary using getTopCategories and getCartSummary",
+      "Breadcrumb navigation for category context using getCategoryBreadcrumb",
+      "Results title and summary reflecting either search query or selected category",
+      "Filter sidebar with dynamic options from getSearchFilterOptions or getCategoryFilterOptions",
+      "Children-only filters (Age Range, Subcategories) when browsing the 'children' category",
+      "Sort dropdown populated by getResultsSortOptions with context-aware defaults",
+      "Product grid rendering results from searchBooks (when q present) or listCategoryBooks (when categoryId present)",
+      "Load More control that increments the page URL parameter and reloads results",
+      "Active filter chips to quickly remove any applied filter",
+      "Outgoing navigation to product.html on product card click and to cart.html from the header cart icon"
+    ],
+    "user_workflows": [
+      "Browse by category: User clicks a top category in the header -> category.html?categoryId={code}&sort=relevance&page=1 -> Page loads breadcrumb (getCategoryBreadcrumb), filter options (getCategoryFilterOptions), sort options (getResultsSortOptions with context='category'), and results (listCategoryBooks).",
+      "Keyword search: User submits a term -> category.html?q={query}&sort=relevance&page=1 -> Page loads filter options (getSearchFilterOptions), sort options (getResultsSortOptions with context='search'), and results (searchBooks).",
+      "Apply filters: User selects filters in the sidebar -> URL params updated (e.g., format, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory) and page reset to 1 -> Controller calls appropriate interface (searchBooks or listCategoryBooks) with filters.",
+      "Sort results: User selects a sort value (e.g., price_low_to_high) -> URL sort updated and page reset to 1 -> Controller reloads results via searchBooks or listCategoryBooks.",
+      "Use breadcrumb: In category mode, user clicks a breadcrumb item -> categoryId changes to clicked crumb code, sort=relevance, page=1 -> Controller refreshes filters (getCategoryFilterOptions), breadcrumb, and results (listCategoryBooks).",
+      "Load more: User clicks 'Load More' -> page increments by 1 in URL -> Controller reloads the next page via searchBooks or listCategoryBooks.",
+      "View product: User clicks a product card -> Navigates to product.html?id={book_id}.",
+      "Go to cart: User clicks the header cart icon -> Navigates to cart.html."
+    ],
+    "interactions": [
+      "onTopCategoryClick: Navigates to category.html?categoryId={code}&sort=relevance&page=1",
+      "onBreadcrumbClick: Navigates to category.html?categoryId={crumb.code}&sort=relevance&page=1",
+      "onSearchSubmit: Navigates to category.html?q={query}&sort=relevance&page=1",
+      "onFilterChange: Updates corresponding URL params, clears irrelevant children's filters when not in children category, resets page=1, triggers data reload",
+      "onClearFilterChip: Removes the corresponding URL param, resets page=1, reloads results",
+      "onSortChange: Updates sort in URL, resets page=1, reloads results",
+      "onLoadMore: Increments page in URL (page=page+1) and reloads results",
+      "onProductCardClick: Navigates to product.html?id={book_id}",
+      "onCartIconClick: Navigates to cart.html"
+    ],
+    "state_logic": "Mode selection: If q is present (non-empty), the page is in 'search' mode and uses searchBooks; else if categoryId is present, the page is in 'category' mode and uses listCategoryBooks; otherwise, show an empty prompt to search or select a category (no data calls). Filters are passed through URL parameters and mapped 1:1 to the 'filters' argument: { format, availability, pubDateRange, rating, priceMin, priceMax, freeShipping, ageRange, childSubcategory }. In 'category' mode, ageRange and childSubcategory are only included in filters when categoryId='children'; if categoryId!='children', these params are ignored in the filter payload and should be removed when the user changes category. Sorting uses the 'sort' URL parameter; when absent, getResultsSortOptions.default is applied. Pagination uses 'page' and 'page_size' URL parameters; when 'page_size' is absent it is omitted from interface calls allowing the backend default to apply. Clicking 'Load More' increments 'page' by 1 in the URL and reloads the page in the new state. All state transitions are URL-driven; no localStorage is used."
+  },
+  "components": [
+    {
+      "id": "header-nav",
+      "type": "navigation-header",
+      "functionality": "Displays top-level categories as navigation links and shows a cart summary with item count and totals.",
+      "data_binding": [
+        "Category via getTopCategories",
+        "Cart (summary object) via getCartSummary"
+      ],
+      "event_handlers": [
+        "onTopCategoryClick(code): navigate to category.html?categoryId=code&sort=relevance&page=1",
+        "onCartIconClick(): navigate to cart.html"
+      ]
+    },
+    {
+      "id": "results-controller",
+      "type": "data-controller",
+      "functionality": "Determines mode (search or category), composes filter payload from URL, invokes the appropriate data interface, and exposes results and pagination state to child components.",
+      "data_binding": [
+        "searchBooks(query=q, filters, sort, page, page_size)",
+        "listCategoryBooks(categoryCode=categoryId, filters, sort, page, page_size)"
+      ],
+      "event_handlers": [
+        "onInit(): parse URL params; if q -> call searchBooks; else if categoryId -> call listCategoryBooks; else render empty prompt",
+        "onParamsChange(): re-run the appropriate interface with updated params"
+      ]
+    },
+    {
+      "id": "breadcrumb-nav",
+      "type": "breadcrumb",
+      "functionality": "Shows breadcrumb trail for the current category to aid navigation back to parent categories. Hidden in search mode.",
+      "data_binding": [
+        "Category via getCategoryBreadcrumb(categoryCode=categoryId)"
+      ],
+      "event_handlers": [
+        "onBreadcrumbClick(crumb): navigate to category.html?categoryId=crumb.code&sort=relevance&page=1"
+      ]
+    },
+    {
+      "id": "page-title",
+      "type": "title",
+      "functionality": "Displays a functional title. In search mode, shows a 'Search Results' title with the current query. In category mode, shows the current category name using the last breadcrumb node.",
+      "data_binding": [
+        "Category via getCategoryBreadcrumb(categoryCode=categoryId) for category title",
+        "URL param q for search title"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "results-summary",
+      "type": "summary-bar",
+      "functionality": "Shows total results count and current page range from the latest results payload.",
+      "data_binding": [
+        "searchBooks.pagination or listCategoryBooks.pagination for total_results, page, page_size"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "filter-sidebar",
+      "type": "filters",
+      "functionality": "Renders filter controls (Format, Price range including Max, Rating thresholds, Free Shipping, Availability including Pre-order, Publication Date, and when categoryId='children': Age Range and Children's Subcategories). Applies selected filters by updating URL params and reloading results.",
+      "data_binding": [
+        "getSearchFilterOptions() when in search mode",
+        "getCategoryFilterOptions(categoryCode=categoryId) when in category mode"
+      ],
+      "event_handlers": [
+        "onFilterChange(name, value): update corresponding URL param (format, priceMin, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory); set page=1; navigate to updated category.html",
+        "onClearAll(): remove all filter params from URL except q/categoryId and sort; set page=1; navigate"
+      ]
+    },
+    {
+      "id": "active-filters-chipbar",
+      "type": "filter-chips",
+      "functionality": "Displays currently applied filters as removable chips, using option labels from the relevant filter options provider.",
+      "data_binding": [
+        "URL params: format, priceMin, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory",
+        "getSearchFilterOptions() or getCategoryFilterOptions(categoryCode=categoryId) to resolve labels"
+      ],
+      "event_handlers": [
+        "onChipRemove(name): remove the corresponding param from URL; set page=1; navigate"
+      ]
+    },
+    {
+      "id": "results-toolbar",
+      "type": "toolbar",
+      "functionality": "Provides sort dropdown and, optionally, a search input. Populates sort options based on the current mode and updates the URL when changed.",
+      "data_binding": [
+        "getResultsSortOptions(context = q ? 'search' : 'category') for options and default",
+        "URL param sort for current selection"
+      ],
+      "event_handlers": [
+        "onSortChange(sortKey): update sort in URL; set page=1; navigate",
+        "onSearchSubmit(query): navigate to category.html?q=query&sort=relevance&page=1"
+      ]
+    },
+    {
+      "id": "product-grid",
+      "type": "results-grid",
+      "functionality": "Displays product cards with title, author, price, rating, availability, and shipping badges. Clicking a card opens the product detail page.",
+      "data_binding": [
+        "Books from searchBooks.results or listCategoryBooks.results (Book fields and derived fields)",
+        "Author name as provided by interfaces' results"
+      ],
+      "event_handlers": [
+        "onProductCardClick(book_id): navigate to product.html?id=book_id"
+      ]
+    },
+    {
+      "id": "load-more",
+      "type": "pagination-control",
+      "functionality": "Shows a 'Load More' button when additional pages are available. Clicking it increments the page URL param.",
+      "data_binding": [
+        "searchBooks.pagination.has_more or listCategoryBooks.pagination.has_more",
+        "URL param page"
+      ],
+      "event_handlers": [
+        "onClick(): navigate to category.html with page = current page + 1 (preserving q/categoryId, filters, sort)"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "type": "state-display",
+      "functionality": "Displays a helpful message and prompts when no results are returned for the current query/filters.",
+      "data_binding": [
+        "searchBooks.pagination.total_results or listCategoryBooks.pagination.total_results"
+      ],
+      "event_handlers": []
+    }
+  ],
+  "assigned_interfaces": [
+    "getTopCategories",
+    "getCartSummary",
+    "getResultsSortOptions",
+    "getSearchFilterOptions",
+    "getCategoryFilterOptions",
+    "getCategoryBreadcrumb",
+    "searchBooks",
+    "listCategoryBooks"
+  ],
+  "layout": {
+    "grid_system": "12-column",
+    "spacing_rules": {
+      "section_padding": "64px",
+      "component_gap": "24px",
+      "content_margin": "16px"
+    },
+    "layout_pattern": "Top-down header cluster (header > breadcrumbs > page title + meta) leading into a two-column body: a left rail for filters and a right content column for results. Within the right column, chips and a toolbar sit above the product grid, followed by pagination. Empty state replaces the grid area when applicable.",
+    "visual_hierarchy": [],
+    "responsive_breakpoints": {
+      "mobile": "768px",
+      "tablet": "1024px",
+      "desktop": "1440px"
+    },
+    "layout_strategies": {
+      "content_arrangement": "Top-down header cluster (header > breadcrumbs > page title + meta) leading into a two-column body: a left rail for filters and a right content column for results. Within the right column, chips and a toolbar sit above the product grid, followed by pagination. Empty state replaces the grid area when applicable.",
+      "space_allocation": "12-column centered container (max width ~1200\u20131280px). Desktop: left filter rail spans 3/12 columns (~25%), right results column spans 9/12 columns (~75%). Global horizontal gutters ~24px; section spacing 24\u201340px. Top cluster (breadcrumbs, title, summary) spans the full container; the two-column split starts below the summary.",
+      "content_density": "Comfortably spacious with breathing room in the header cluster (32\u201340px between major elements). Controls and chips use compact spacing (8\u201316px) for efficient scanning. The product grid is moderately dense (24px gaps) to balance cover visibility and information density.",
+      "visual_flow": "Eye lands at the breadcrumb and bold title, then reads summary, shifts left to the filter rail and across to the right column\u2019s chipbar and toolbar before scanning the grid in a left-to-right, top-to-bottom pattern. Sticky behaviors on the filter rail and results toolbar keep orientation and sorting accessible while scrolling."
+    },
+    "overall_description": "A modern, centered 12-column layout opens with a slim breadcrumb under a fixed site header, followed by a confident, left-aligned page title and a succinct results summary. The page then splits into a left filter rail and a right results area. At the top of the results column, active filter chips sit just above a slim, sticky toolbar for sorting and view options. Below, a three-across product grid of book cards marches down the page with even 24px gaps. The \u201cLoad more\u201d control centers beneath the grid. The filter rail remains sticky within its column as you scroll, mirroring the toolbar\u2019s stickiness to keep essential controls within reach. If no results are found, the right column swaps the grid for a centered empty state while the filter rail remains visible for quick adjustment. The overall feel is clean and airy with clear hierarchy and a predictable left-rail pattern.",
+    "component_layouts": [
+      {
+        "id": "header-nav",
+        "layout_narrative": "Fixed at the very top, full-bleed across the viewport. Height ~72px with a subtle shadow separating it from content. The content container below is offset to start beneath it.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Fixed to top; sets the offset for sticky elements below."
+      },
+      {
+        "id": "breadcrumb-nav",
+        "layout_narrative": "Sits directly beneath the fixed header within the centered 12-column container. Spans all 12 columns, left-aligned, with 12\u201316px vertical padding and a hairline bottom divider. Provides a slim, unobtrusive path above the page title.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "Static; scrolls with content."
+      },
+      {
+        "id": "page-title",
+        "layout_narrative": "Positioned below the breadcrumb with generous top spacing (~24px from breadcrumb). Left-aligned, occupying roughly 8/12 columns on desktop; remaining width to the right stays visually open for the results-controller items. Minimal bottom spacing (~8\u201312px) to the summary.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Static; forms the visual anchor for the page\u2019s content."
+      },
+      {
+        "id": "results-summary",
+        "layout_narrative": "Directly beneath the page title, aligned to its left edge, spanning ~8/12 columns. Compact in height, it reads as a single line or two (e.g., results count, processing time). Extra spacing (~24px) below to clearly separate it from the two-column content below.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Static; part of the header cluster above the split layout."
+      },
+      {
+        "id": "results-controller",
+        "layout_narrative": "A compact utility cluster (e.g., data refresh, view state indicator) right-aligned on the same horizontal band as the page title and summary. Occupies about 2/12 columns on the far right, aligning vertically with the title\u2019s baseline. Maintains at least 24px clearance from the container\u2019s right edge.",
+        "visual_prominence": "tertiary",
+        "spatial_behavior": "Static; non-sticky, remains in the header cluster."
+      },
+      {
+        "id": "filter-sidebar",
+        "layout_narrative": "Begins the two-column content area directly below the results summary. Occupies the left 3/12 columns, from just beneath the header cluster down the page. Internally, filter groups stack vertically with 16\u201320px spacing and clear section dividers. Maintains a consistent left margin with the container.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Sticky within its column with a top offset equal to the header-nav + breadcrumb heights (~112px). Remains visible while the right column scrolls."
+      },
+      {
+        "id": "active-filters-chipbar",
+        "layout_narrative": "Anchored at the top of the right results column, directly to the right of the filter rail. Spans the 9/12 column content width. Chips align left, wrap to two lines if needed, with 8px horizontal and 8px vertical chip spacing. When empty, it collapses to zero height to avoid wasted space.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Static; does not stick, but remains near the top of the results column."
+      },
+      {
+        "id": "results-toolbar",
+        "layout_narrative": "Placed immediately below the chipbar, spanning the full 9/12 columns of the results area. A slim 48px-tall bar: left side for result density/view switch (if present) and items-per-page; right side for Sort By control. Light bottom divider emphasizes separation from the grid.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Sticky within the right column with a top offset matching the header and breadcrumb (~112px). Gains a subtle shadow when stuck."
+      },
+      {
+        "id": "product-grid",
+        "layout_narrative": "Sits below the toolbar in the right column, using the full 9/12 column width. Cards arrange in three columns per row (each card roughly one-third of the results column), with 24px horizontal and vertical gaps. Each card presents a prominent cover image above title, author, price, and quick actions.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Flows within the right column; scrolls under the sticky toolbar."
+      },
+      {
+        "id": "load-more",
+        "layout_narrative": "Centered beneath the product grid within the right column. Top margin ~32px from the last row of cards. The button width is content-based (not full-width) and visually balanced with sufficient whitespace (24\u201332px) below.",
+        "visual_prominence": "secondary",
+        "spatial_behavior": "Static; appears at the natural end of the results list."
+      },
+      {
+        "id": "empty-state",
+        "layout_narrative": "When no results match, it replaces the product grid and load-more within the right column. Centered horizontally, with the illustration or icon about 160\u2013200px below the sticky toolbar, followed by a clear headline, supportive text, and primary/secondary actions (e.g., Clear filters). Width constrained to ~6/12 columns for comfortable reading.",
+        "visual_prominence": "primary",
+        "spatial_behavior": "Static replacement for the grid area; appears under the sticky results toolbar."
+      }
+    ]
+  }
+}
+
+Page Layout:
+{
+  "grid_system": "12-column",
+  "spacing_rules": {
+    "section_padding": "64px",
+    "component_gap": "24px",
+    "content_margin": "16px"
+  },
+  "layout_pattern": "Top-down header cluster (header > breadcrumbs > page title + meta) leading into a two-column body: a left rail for filters and a right content column for results. Within the right column, chips and a toolbar sit above the product grid, followed by pagination. Empty state replaces the grid area when applicable.",
+  "visual_hierarchy": [],
+  "responsive_breakpoints": {
+    "mobile": "768px",
+    "tablet": "1024px",
+    "desktop": "1440px"
+  },
+  "layout_strategies": {
+    "content_arrangement": "Top-down header cluster (header > breadcrumbs > page title + meta) leading into a two-column body: a left rail for filters and a right content column for results. Within the right column, chips and a toolbar sit above the product grid, followed by pagination. Empty state replaces the grid area when applicable.",
+    "space_allocation": "12-column centered container (max width ~1200\u20131280px). Desktop: left filter rail spans 3/12 columns (~25%), right results column spans 9/12 columns (~75%). Global horizontal gutters ~24px; section spacing 24\u201340px. Top cluster (breadcrumbs, title, summary) spans the full container; the two-column split starts below the summary.",
+    "content_density": "Comfortably spacious with breathing room in the header cluster (32\u201340px between major elements). Controls and chips use compact spacing (8\u201316px) for efficient scanning. The product grid is moderately dense (24px gaps) to balance cover visibility and information density.",
+    "visual_flow": "Eye lands at the breadcrumb and bold title, then reads summary, shifts left to the filter rail and across to the right column\u2019s chipbar and toolbar before scanning the grid in a left-to-right, top-to-bottom pattern. Sticky behaviors on the filter rail and results toolbar keep orientation and sorting accessible while scrolling."
+  },
+  "overall_description": "A modern, centered 12-column layout opens with a slim breadcrumb under a fixed site header, followed by a confident, left-aligned page title and a succinct results summary. The page then splits into a left filter rail and a right results area. At the top of the results column, active filter chips sit just above a slim, sticky toolbar for sorting and view options. Below, a three-across product grid of book cards marches down the page with even 24px gaps. The \u201cLoad more\u201d control centers beneath the grid. The filter rail remains sticky within its column as you scroll, mirroring the toolbar\u2019s stickiness to keep essential controls within reach. If no results are found, the right column swaps the grid for a centered empty state while the filter rail remains visible for quick adjustment. The overall feel is clean and airy with clear hierarchy and a predictable left-rail pattern.",
+  "component_layouts": [
+    {
+      "id": "header-nav",
+      "layout_narrative": "Fixed at the very top, full-bleed across the viewport. Height ~72px with a subtle shadow separating it from content. The content container below is offset to start beneath it.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Fixed to top; sets the offset for sticky elements below."
+    },
+    {
+      "id": "breadcrumb-nav",
+      "layout_narrative": "Sits directly beneath the fixed header within the centered 12-column container. Spans all 12 columns, left-aligned, with 12\u201316px vertical padding and a hairline bottom divider. Provides a slim, unobtrusive path above the page title.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static; scrolls with content."
+    },
+    {
+      "id": "page-title",
+      "layout_narrative": "Positioned below the breadcrumb with generous top spacing (~24px from breadcrumb). Left-aligned, occupying roughly 8/12 columns on desktop; remaining width to the right stays visually open for the results-controller items. Minimal bottom spacing (~8\u201312px) to the summary.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static; forms the visual anchor for the page\u2019s content."
+    },
+    {
+      "id": "results-summary",
+      "layout_narrative": "Directly beneath the page title, aligned to its left edge, spanning ~8/12 columns. Compact in height, it reads as a single line or two (e.g., results count, processing time). Extra spacing (~24px) below to clearly separate it from the two-column content below.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static; part of the header cluster above the split layout."
+    },
+    {
+      "id": "results-controller",
+      "layout_narrative": "A compact utility cluster (e.g., data refresh, view state indicator) right-aligned on the same horizontal band as the page title and summary. Occupies about 2/12 columns on the far right, aligning vertically with the title\u2019s baseline. Maintains at least 24px clearance from the container\u2019s right edge.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Static; non-sticky, remains in the header cluster."
+    },
+    {
+      "id": "filter-sidebar",
+      "layout_narrative": "Begins the two-column content area directly below the results summary. Occupies the left 3/12 columns, from just beneath the header cluster down the page. Internally, filter groups stack vertically with 16\u201320px spacing and clear section dividers. Maintains a consistent left margin with the container.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Sticky within its column with a top offset equal to the header-nav + breadcrumb heights (~112px). Remains visible while the right column scrolls."
+    },
+    {
+      "id": "active-filters-chipbar",
+      "layout_narrative": "Anchored at the top of the right results column, directly to the right of the filter rail. Spans the 9/12 column content width. Chips align left, wrap to two lines if needed, with 8px horizontal and 8px vertical chip spacing. When empty, it collapses to zero height to avoid wasted space.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static; does not stick, but remains near the top of the results column."
+    },
+    {
+      "id": "results-toolbar",
+      "layout_narrative": "Placed immediately below the chipbar, spanning the full 9/12 columns of the results area. A slim 48px-tall bar: left side for result density/view switch (if present) and items-per-page; right side for Sort By control. Light bottom divider emphasizes separation from the grid.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Sticky within the right column with a top offset matching the header and breadcrumb (~112px). Gains a subtle shadow when stuck."
+    },
+    {
+      "id": "product-grid",
+      "layout_narrative": "Sits below the toolbar in the right column, using the full 9/12 column width. Cards arrange in three columns per row (each card roughly one-third of the results column), with 24px horizontal and vertical gaps. Each card presents a prominent cover image above title, author, price, and quick actions.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Flows within the right column; scrolls under the sticky toolbar."
+    },
+    {
+      "id": "load-more",
+      "layout_narrative": "Centered beneath the product grid within the right column. Top margin ~32px from the last row of cards. The button width is content-based (not full-width) and visually balanced with sufficient whitespace (24\u201332px) below.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static; appears at the natural end of the results list."
+    },
+    {
+      "id": "empty-state",
+      "layout_narrative": "When no results match, it replaces the product grid and load-more within the right column. Centered horizontally, with the illustration or icon about 160\u2013200px below the sticky toolbar, followed by a clear headline, supportive text, and primary/secondary actions (e.g., Clear filters). Width constrained to ~6/12 columns for comfortable reading.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static replacement for the grid area; appears under the sticky results toolbar."
+    }
+  ]
+}
+
+Design Analysis:
+{
+  "visual_features": {},
+  "color_scheme": {},
+  "layout_characteristics": {},
+  "ui_patterns": [],
+  "typography": {},
+  "spacing_system": {},
+  "interaction_hints": []
+}
+
+Framework CSS (build upon this):
+
+
+Generated HTML (style this content):
+<link rel="stylesheet" href="category.css">
+<script src="business_logic.js"></script>
+
+<section class="results-header-cluster container">
+  <nav aria-label="Breadcrumb" class="breadcrumb" data-component="breadcrumb-nav">
+    <ol class="breadcrumb-list" data-populate="category-breadcrumb"></ol>
+  </nav>
+
+  <div class="header-row">
+    <h1 class="page-title" data-component="page-title" data-populate="page-title">&nbsp;</h1>
+    <div class="results-controller" data-component="results-controller" aria-live="polite"></div>
+  </div>
+
+  <div class="results-summary" data-component="results-summary" data-populate="results-summary" aria-live="polite"></div>
+</section>
+
+<section class="results-body container grid-12 two-col">
+  <aside class="left-rail filters" data-component="filter-sidebar">
+    <header class="filters-header">
+      <h2 class="filters-title">Filter Results</h2>
+      <button type="button" class="link-btn clear-all" data-action="clear-all-filters">Clear all</button>
+    </header>
+    <form class="filters-form" data-action="filters-form" autocomplete="off">
+      <fieldset class="filter-group" data-group="format">
+        <legend>Format</legend>
+        <div class="filter-options" data-populate="filter-format"></div>
+      </fieldset>
+
+      <fieldset class="filter-group" data-group="price">
+        <legend>Price</legend>
+        <div class="price-inputs">
+          <label>Min
+            <input type="number" step="1" min="0" name="priceMin" inputmode="decimal" placeholder="0">
+          </label>
+          <label>Max
+            <input type="number" step="1" min="0" name="priceMax" inputmode="decimal" placeholder="200">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="filter-group" data-group="rating">
+        <legend>Customer Rating</legend>
+        <div class="filter-options" data-populate="filter-rating"></div>
+      </fieldset>
+
+      <fieldset class="filter-group" data-group="shipping">
+        <legend>Shipping</legend>
+        <label class="toggle">
+          <input type="checkbox" name="freeShipping" value="true"> <span data-populate="filter-free-shipping-label">Free shipping eligible</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="filter-group" data-group="availability">
+        <legend>Availability</legend>
+        <div class="filter-options" data-populate="filter-availability"></div>
+      </fieldset>
+
+      <fieldset class="filter-group" data-group="pubDateRange">
+        <legend>Publication Date</legend>
+        <div class="filter-options" data-populate="filter-pubdate"></div>
+      </fieldset>
+
+      <fieldset class="filter-group children-only" data-group="ageRange" hidden>
+        <legend>Age Range</legend>
+        <div class="filter-options" data-populate="filter-age-range"></div>
+      </fieldset>
+
+      <fieldset class="filter-group children-only" data-group="childSubcategory" hidden>
+        <legend>Children's Subcategories</legend>
+        <div class="filter-options" data-populate="filter-children-subcategories"></div>
+      </fieldset>
+    </form>
+  </aside>
+
+  <div class="right-col results-column">
+    <div class="active-filters" data-component="active-filters-chipbar" data-populate="active-filter-chips" aria-live="polite"></div>
+
+    <div class="results-toolbar sticky" data-component="results-toolbar">
+      <form class="inline-search" data-action="search-submit" role="search" aria-label="Search within books">
+        <input type="search" name="q" placeholder="Search books" aria-label="Search books">
+        <button type="submit">Search</button>
+      </form>
+      <div class="sort-control">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect" name="sort" data-action="sort-change" data-populate="sort-options"></select>
+      </div>
+    </div>
+
+    <div class="product-grid" data-component="product-grid" data-populate="product-grid" aria-live="polite"></div>
+
+    <div class="pagination" data-component="load-more">
+      <button class="load-more" data-action="load-more" hidden>Load more</button>
+    </div>
+
+    <div class="empty-state" data-component="empty-state" data-populate="empty-state" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <img src="https://picsum.photos/800/180" alt="">
+      </div>
+      <h2>No results found</h2>
+      <p>Try adjusting your filters or searching for a different keyword.</p>
+      <div class="empty-actions">
+        <button type="button" class="primary" data-action="clear-all-filters">Clear all filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+
+  function esc(str){
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;')
+      .replace(/'/g,'&#39;');
+  }
+
+  function parseBool(v){
+    if (v === true) return true;
+    if (typeof v === 'string') return v.toLowerCase() === 'true' || v === '1';
+    return false;
+  }
+
+  function toNumberOrNull(v){
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function titleizeEnum(value){
+    if (!value) return '';
+    return value.replace(/_/g,' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/\b\d+\b/g, m => m);
+  }
+
+  function getUrlParams(){
+    const sp = new URLSearchParams(window.location.search);
+    return {
+      q: sp.get('q') || '',
+      categoryId: sp.get('categoryId') || '',
+      format: sp.get('format') || '',
+      availability: sp.get('availability') || '',
+      pubDateRange: sp.get('pubDateRange') || '',
+      rating: sp.get('rating') || '',
+      priceMin: sp.get('priceMin') || '',
+      priceMax: sp.get('priceMax') || '',
+      freeShipping: sp.get('freeShipping') || '',
+      ageRange: sp.get('ageRange') || '',
+      childSubcategory: sp.get('childSubcategory') || '',
+      sort: sp.get('sort') || '',
+      page: toNumberOrNull(sp.get('page')) || 1,
+      page_size: toNumberOrNull(sp.get('page_size'))
+    };
+  }
+
+  function buildNextUrl(updates, options){
+    const opts = options || {};
+    const sp = new URLSearchParams(window.location.search);
+    Object.keys(updates || {}).forEach(k => {
+      const val = updates[k];
+      if (val === null || val === undefined || val === '' || (typeof val === 'number' && !Number.isFinite(val))) {
+        sp.delete(k);
+      } else {
+        sp.set(k, String(val));
+      }
+    });
+    (opts.remove || []).forEach(k => sp.delete(k));
+    // Keep URL tidy: if not children category, remove children-only filters
+    const cat = sp.get('categoryId');
+    if (cat !== 'children'){
+      sp.delete('ageRange');
+      sp.delete('childSubcategory');
+    }
+    return 'category.html' + (sp.toString() ? '?' + sp.toString() : '');
+  }
+
+  function navigateWith(updates, options){
+    window.location.href = buildNextUrl(updates, options);
+  }
+
+  function computeMode(params){
+    if (params.q && params.q.trim()) return 'search';
+    if (params.categoryId) return 'category';
+    return 'empty';
+  }
+
+  function getSortOptions(context){
+    try {
+      return WebsiteSDK.getResultsSortOptions(context);
+    } catch (e){
+      console.error('Failed to get sort options', e);
+      return { options: [{ key: 'relevance', label: 'Relevance' }], default: 'relevance' };
+    }
+  }
+
+  function getFilterOptions(mode, categoryId){
+    try {
+      if (mode === 'search') {
+        return WebsiteSDK.getSearchFilterOptions();
+      } else if (mode === 'category' && categoryId){
+        return WebsiteSDK.getCategoryFilterOptions(categoryId);
+      }
+    } catch (e){ console.error('Failed to get filter options', e); }
+    // Sensible fallbacks
+    return {
+      formatOptions: [],
+      availabilityOptions: [],
+      publicationDateRangeOptions: [],
+      ratingThresholdOptions: [],
+      priceRange: { min: 0, max: 200, step: 1 },
+      freeShippingToggle: { label: 'Free shipping eligible', defaultValue: false },
+      ageRangeOptions: [],
+      childrenSubcategoryOptions: []
+    };
+  }
+
+  function mapFiltersForInterface(params, mode, filterOptions){
+    const f = {};
+    if (params.format) f.format = params.format;
+    if (params.availability) f.availability = params.availability;
+    if (params.pubDateRange) f.publication_date_range = params.pubDateRange;
+    // Max price
+    if (params.priceMax){
+      const maxp = toNumberOrNull(params.priceMax);
+      if (maxp !== null) f.max_price = maxp;
+    }
+    // Rating threshold code -> numeric
+    if (params.rating && filterOptions && Array.isArray(filterOptions.ratingThresholdOptions)){
+      const r = filterOptions.ratingThresholdOptions.find(x => x.code === params.rating);
+      if (r && typeof r.value === 'number') f.average_rating_min = r.value;
+    }
+    if (parseBool(params.freeShipping)) f.free_shipping_only = true;
+
+    if (mode === 'category' && params.categoryId === 'children'){
+      if (params.ageRange) f.age_range = params.ageRange;
+      if (params.childSubcategory) f.children_subcategories = [params.childSubcategory];
+    }
+    // In search mode we intentionally do not include children-only filters unless browsing the children category explicitly
+    return f;
+  }
+
+  // Renderers (each receives the target container directly)
+  function renderBreadcrumb(container, crumbs){
+    container.innerHTML = '';
+    if (!Array.isArray(crumbs) || crumbs.length === 0){
+      // Hide in search mode by clearing
+      return;
+    }
+    crumbs.forEach((c, idx) => {
+      const li = document.createElement('li');
+      li.className = 'breadcrumb-item';
+      if (idx < crumbs.length - 1){
+        const a = document.createElement('a');
+        a.href = 'javascript:void(0)';
+        a.textContent = c.name;
+        a.setAttribute('data-action','breadcrumb-click');
+        a.setAttribute('data-code', c.code || '');
+        li.appendChild(a);
+      } else {
+        const span = document.createElement('span');
+        span.textContent = c.name;
+        span.setAttribute('aria-current','page');
+        li.appendChild(span);
+      }
+      container.appendChild(li);
+    });
+  }
+
+  function renderPageTitle(container, mode, params, crumbs){
+    container.textContent = '';
+    if (mode === 'search'){
+      container.textContent = params.q ? `Search Results for "${params.q}"` : 'Search Results';
+    } else if (mode === 'category'){
+      const name = Array.isArray(crumbs) && crumbs.length ? crumbs[crumbs.length - 1].name : 'Category';
+      container.textContent = name;
+    } else {
+      container.textContent = 'Browse Books';
+    }
+  }
+
+  function renderResultsSummary(container, pagination){
+    container.innerHTML = '';
+    if (!pagination) return;
+    const total = pagination.total_results || 0;
+    const page = pagination.page || 1;
+    const pageSize = pagination.page_size || 0;
+    const start = total ? ((page - 1) * pageSize + 1) : 0;
+    const end = total ? Math.min(page * pageSize, total) : 0;
+    container.textContent = total ? `${start}-${end} of ${total} results` : '0 results';
+  }
+
+  function renderFilterGroupRadios(container, name, options, selectedValue){
+    container.innerHTML = '';
+    if (!Array.isArray(options)) return;
+    options.forEach(opt => {
+      const id = `${name}_${opt.value || opt.code}`;
+      const label = opt.label || titleizeEnum(opt.value || opt.code);
+      const value = (opt.value !== undefined ? opt.value : opt.code) || '';
+      const wrap = document.createElement('label');
+      wrap.className = 'radio';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = value;
+      input.checked = String(selectedValue) === String(value);
+      input.setAttribute('data-action','filter-change');
+      wrap.appendChild(input);
+      const span = document.createElement('span');
+      span.textContent = label;
+      wrap.appendChild(span);
+      container.appendChild(wrap);
+    });
+  }
+
+  function renderFreeShippingLabel(container, label){
+    container.textContent = label || 'Free shipping eligible';
+  }
+
+  function renderActiveFilterChips(container, params, mode, filterOptions){
+    container.innerHTML = '';
+    const chips = [];
+    // Build chips based on URL params
+    if (params.format){
+      const opt = (filterOptions.formatOptions || []).find(o => o.value === params.format);
+      chips.push({ name: 'format', label: opt ? `Format: ${opt.label}` : `Format: ${titleizeEnum(params.format)}` });
+    }
+    if (params.availability){
+      const opt = (filterOptions.availabilityOptions || []).find(o => o.value === params.availability);
+      chips.push({ name: 'availability', label: opt ? opt.label : `Availability: ${titleizeEnum(params.availability)}` });
+    }
+    if (params.pubDateRange){
+      const opt = (filterOptions.publicationDateRangeOptions || []).find(o => o.value === params.pubDateRange);
+      chips.push({ name: 'pubDateRange', label: opt ? `Publication: ${opt.label}` : `Publication: ${titleizeEnum(params.pubDateRange)}` });
+    }
+    if (params.rating){
+      const opt = (filterOptions.ratingThresholdOptions || []).find(o => o.code === params.rating);
+      chips.push({ name: 'rating', label: opt ? `Rating: ${opt.label}` : `Rating: ${titleizeEnum(params.rating)}` });
+    }
+    if (params.priceMin){ chips.push({ name: 'priceMin', label: `Min $${params.priceMin}` }); }
+    if (params.priceMax){ chips.push({ name: 'priceMax', label: `Max $${params.priceMax}` }); }
+    if (parseBool(params.freeShipping)){
+      const label = (filterOptions.freeShippingToggle && filterOptions.freeShippingToggle.label) || 'Free shipping eligible';
+      chips.push({ name: 'freeShipping', label: label });
+    }
+    if (mode === 'category' && params.categoryId === 'children'){
+      if (params.ageRange){ chips.push({ name: 'ageRange', label: `Age: ${titleizeEnum(params.ageRange)}` }); }
+      if (params.childSubcategory){ chips.push({ name: 'childSubcategory', label: `Children: ${titleizeEnum(params.childSubcategory)}` }); }
+    }
+
+    if (!chips.length){
+      container.style.display = 'none';
+      return;
+    }
+    container.style.display = '';
+    const list = document.createElement('div');
+    list.className = 'chip-list';
+    chips.forEach(ch => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.setAttribute('data-action','clear-filter-chip');
+      chip.setAttribute('data-name', ch.name);
+      chip.textContent = ch.label + ' ×';
+      list.appendChild(chip);
+    });
+    container.appendChild(list);
+  }
+
+  function renderSortOptions(container, options, current){
+    container.innerHTML = '';
+    const opts = options.options || [];
+    const currentVal = current || options.default || 'relevance';
+    opts.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.key;
+      opt.textContent = o.label;
+      if (String(o.key) === String(currentVal)) opt.selected = true;
+      container.appendChild(opt);
+    });
+  }
+
+  function renderProductGrid(container, books){
+    container.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'grid-cards';
+    if (!Array.isArray(books)) return;
+    books.forEach(b => {
+      const card = document.createElement('article');
+      card.className = 'book-card';
+      card.setAttribute('tabindex','0');
+      card.setAttribute('role','button');
+      card.setAttribute('data-action','open-product');
+      card.setAttribute('data-id', b.book_id);
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'cover';
+      const img = document.createElement('img');
+      img.src = b.image_url || 'https://picsum.photos/200/300';
+      img.alt = b.title ? `${b.title} cover` : 'Book cover';
+      img.loading = 'lazy';
+      imgWrap.appendChild(img);
+
+      const info = document.createElement('div');
+      info.className = 'info';
+      const t = document.createElement('h3');
+      t.className = 'title';
+      t.textContent = b.title || 'Untitled';
+      const a = document.createElement('p');
+      a.className = 'author';
+      a.textContent = b.author_name || '';
+
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const price = document.createElement('span');
+      price.className = 'price';
+      price.textContent = (typeof b.price === 'number') ? `$${b.price.toFixed(2)}` : '';
+
+      const rating = document.createElement('span');
+      rating.className = 'rating';
+      const stars = Math.round((b.average_rating || 0) * 2) / 2; // nearest 0.5
+      const full = Math.floor(stars);
+      const half = stars % 1 !== 0;
+      let starStr = ''.padEnd(full, '★');
+      starStr += half ? '½' : '';
+      rating.textContent = starStr ? `${starStr} (${b.review_count || 0})` : '';
+
+      const badges = document.createElement('div');
+      badges.className = 'badges';
+      if (b.is_free_shipping_eligible){
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = 'Free Shipping';
+        badges.appendChild(badge);
+      }
+      if (b.availability === 'pre_order'){
+        const badge = document.createElement('span');
+        badge.className = 'badge accent';
+        badge.textContent = 'Pre-order';
+        badges.appendChild(badge);
+      }
+
+      meta.appendChild(price);
+      meta.appendChild(rating);
+
+      info.appendChild(t);
+      info.appendChild(a);
+      info.appendChild(meta);
+      info.appendChild(badges);
+
+      card.appendChild(imgWrap);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  }
+
+  function renderLoadMore(container, hasMore){
+    const btn = container.querySelector('[data-action="load-more"]');
+    if (!btn) return;
+    btn.hidden = !hasMore;
+  }
+
+  function renderEmptyState(container, show){
+    container.hidden = !show;
+  }
+
+  function populateHeaderIfPresent(){
+    try {
+      // Top categories
+      const catEls = document.querySelectorAll('[data-populate="top-categories"]');
+      if (catEls.length){
+        const cats = WebsiteSDK.getTopCategories();
+        catEls.forEach(el => {
+          el.innerHTML = '';
+          cats.forEach(c => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = 'javascript:void(0)';
+            a.textContent = c.name;
+            a.setAttribute('data-action','top-category-click');
+            a.setAttribute('data-code', c.code);
+            li.appendChild(a);
+            el.appendChild(li);
+          });
+        });
+      }
+      // Cart summary
+      const cartEls = document.querySelectorAll('[data-populate="cart-summary"]');
+      if (cartEls.length){
+        const summary = WebsiteSDK.getCartSummary();
+        cartEls.forEach(el => {
+          el.innerHTML = '';
+          const btn = document.createElement('button');
+          btn.className = 'cart-button';
+          btn.setAttribute('data-action','go-to-cart');
+          btn.type = 'button';
+          btn.innerHTML = `${summary.item_count || 0} • $${(summary.grand_total || 0).toFixed ? (summary.grand_total || 0).toFixed(2) : esc(summary.grand_total)}`;
+          el.appendChild(btn);
+        });
+      }
+    } catch(e){ console.warn('Header population skipped', e); }
+  }
+
+  function init(){
+    const params = getUrlParams();
+    const mode = computeMode(params);
+
+    populateHeaderIfPresent();
+
+    const breadcrumbEl = document.querySelector('[data-populate="category-breadcrumb"]');
+    const titleEl = document.querySelector('[data-populate="page-title"]');
+    const summaryEl = document.querySelector('[data-populate="results-summary"]');
+
+    const formatEl = document.querySelector('[data-populate="filter-format"]');
+    const ratingEl = document.querySelector('[data-populate="filter-rating"]');
+    const freeShipLabelEl = document.querySelector('[data-populate="filter-free-shipping-label"]');
+    const availabilityEl = document.querySelector('[data-populate="filter-availability"]');
+    const pubdateEl = document.querySelector('[data-populate="filter-pubdate"]');
+    const ageRangeFieldset = document.querySelector('[data-group="ageRange"]');
+    const ageRangeEl = document.querySelector('[data-populate="filter-age-range"]');
+    const childSubFieldset = document.querySelector('[data-group="childSubcategory"]');
+    const childSubEl = document.querySelector('[data-populate="filter-children-subcategories"]');
+
+    const chipbarEl = document.querySelector('[data-populate="active-filter-chips"]');
+    const sortSelect = document.querySelector('[data-populate="sort-options"]');
+    const gridEl = document.querySelector('[data-populate="product-grid"]');
+    const loadMoreEl = document.querySelector('[data-component="load-more"]');
+    const emptyStateEl = document.querySelector('[data-component="empty-state"]');
+
+    let crumbs = [];
+    if (mode === 'category' && params.categoryId){
+      try { crumbs = WebsiteSDK.getCategoryBreadcrumb(params.categoryId) || []; } catch(e){ console.error(e); }
+      if (breadcrumbEl) renderBreadcrumb(breadcrumbEl, crumbs);
+    } else if (breadcrumbEl){
+      // Hide breadcrumb in search/empty
+      breadcrumbEl.innerHTML = '';
+    }
+
+    if (titleEl) renderPageTitle(titleEl, mode, params, crumbs);
+
+    // Filters and options
+    const filterOptions = getFilterOptions(mode, params.categoryId);
+
+    // Show/hide children-only groups
+    const isChildren = (mode === 'category' && params.categoryId === 'children');
+    if (ageRangeFieldset) ageRangeFieldset.hidden = !isChildren;
+    if (childSubFieldset) childSubFieldset.hidden = !isChildren;
+
+    if (formatEl) renderFilterGroupRadios(formatEl, 'format', filterOptions.formatOptions || [], params.format);
+    if (ratingEl) renderFilterGroupRadios(ratingEl, 'rating', filterOptions.ratingThresholdOptions || [], params.rating);
+    if (availabilityEl) renderFilterGroupRadios(availabilityEl, 'availability', filterOptions.availabilityOptions || [], params.availability);
+    if (pubdateEl) renderFilterGroupRadios(pubdateEl, 'pubDateRange', filterOptions.publicationDateRangeOptions || [], params.pubDateRange);
+    if (freeShipLabelEl) renderFreeShippingLabel(freeShipLabelEl, filterOptions.freeShippingToggle && filterOptions.freeShippingToggle.label);
+
+    if (isChildren){
+      if (ageRangeEl) {
+        const opts = (filterOptions.ageRangeOptions || []).map(v => ({ value: v, label: titleizeEnum(v) }));
+        renderFilterGroupRadios(ageRangeEl, 'ageRange', opts, params.ageRange);
+      }
+      if (childSubEl){
+        const opts = (filterOptions.childrenSubcategoryOptions || []).map(v => ({ value: v, label: titleizeEnum(v) }));
+        renderFilterGroupRadios(childSubEl, 'childSubcategory', opts, params.childSubcategory);
+      }
+    } else {
+      if (ageRangeEl) ageRangeEl.innerHTML = '';
+      if (childSubEl) childSubEl.innerHTML = '';
+    }
+
+    // Set initial values for price inputs and free shipping
+    const filtersForm = document.querySelector('.filters-form');
+    if (filtersForm){
+      const minInput = filtersForm.querySelector('input[name="priceMin"]');
+      const maxInput = filtersForm.querySelector('input[name="priceMax"]');
+      const freeShipInput = filtersForm.querySelector('input[name="freeShipping"]');
+      if (minInput) minInput.value = params.priceMin || '';
+      if (maxInput) maxInput.value = params.priceMax || '';
+      if (freeShipInput) freeShipInput.checked = parseBool(params.freeShipping);
+    }
+
+    // Sort options
+    const sortCtx = (mode === 'search') ? 'search' : 'category';
+    const sortOpts = getSortOptions(sortCtx);
+    const currentSort = params.sort || sortOpts.default || 'relevance';
+    if (sortSelect) renderSortOptions(sortSelect, sortOpts, currentSort);
+
+    // Chips initial render
+    if (chipbarEl) renderActiveFilterChips(chipbarEl, params, mode, filterOptions);
+
+    // Data fetch and render results
+    let resultsPayload = null;
+    try {
+      if (mode === 'search'){
+        const filters = mapFiltersForInterface(params, mode, filterOptions);
+        if (params.page_size) {
+          resultsPayload = WebsiteSDK.searchBooks(params.q, filters, currentSort, params.page, params.page_size);
+        } else {
+          resultsPayload = WebsiteSDK.searchBooks(params.q, filters, currentSort, params.page);
+        }
+      } else if (mode === 'category'){
+        const filters = mapFiltersForInterface(params, mode, filterOptions);
+        if (params.page_size) {
+          resultsPayload = WebsiteSDK.listCategoryBooks(params.categoryId, filters, currentSort, params.page, params.page_size);
+        } else {
+          resultsPayload = WebsiteSDK.listCategoryBooks(params.categoryId, filters, currentSort, params.page);
+        }
+      }
+    } catch (e){
+      console.error('Failed to load results', e);
+    }
+
+    if (mode === 'empty'){
+      if (summaryEl) summaryEl.textContent = '';
+      if (gridEl) gridEl.innerHTML = '';
+      if (loadMoreEl) renderLoadMore(loadMoreEl, false);
+      if (emptyStateEl) renderEmptyState(emptyStateEl, true);
+      return;
+    }
+
+    const results = resultsPayload && Array.isArray(resultsPayload.results) ? resultsPayload.results : [];
+    const pagination = resultsPayload ? resultsPayload.pagination : null;
+
+    if (summaryEl) renderResultsSummary(summaryEl, pagination);
+
+    const hasResults = results && results.length > 0;
+    if (hasResults){
+      if (gridEl) renderProductGrid(gridEl, results);
+      if (emptyStateEl) renderEmptyState(emptyStateEl, false);
+    } else {
+      if (gridEl) gridEl.innerHTML = '';
+      if (emptyStateEl) renderEmptyState(emptyStateEl, true);
+    }
+    if (loadMoreEl) renderLoadMore(loadMoreEl, pagination && !!pagination.has_more);
+
+    // Pre-fill the inline search box with current q
+    const searchForm = document.querySelector('[data-action="search-submit"]');
+    if (searchForm){
+      const qInput = searchForm.querySelector('input[name="q"]');
+      if (qInput) qInput.value = params.q || '';
+    }
+  }
+
+  // Event delegation
+  document.addEventListener('change', function(e){
+    const t = e.target;
+    const action = t && t.getAttribute('data-action');
+    const name = t && t.getAttribute('name');
+    if (!t) return;
+
+    // Sort change
+    if (t.matches('[data-action="sort-change"]')){
+      const sortValue = t.value || 'relevance';
+      navigateWith({ sort: sortValue, page: 1 });
+      return;
+    }
+
+    // Filter changes (radios, checkboxes, selects, numbers)
+    if (action === 'filter-change' || (t.closest('.filters-form') && name)){
+      const params = getUrlParams();
+      const updates = { page: 1 };
+      if (name === 'freeShipping'){
+        updates.freeShipping = t.checked ? 'true' : null;
+      } else if (t.type === 'number'){
+        const val = t.value.trim();
+        updates[name] = val || null;
+      } else if (t.type === 'radio'){
+        updates[name] = t.value || null;
+      } else if (t.type === 'select-one'){
+        updates[name] = t.value || null;
+      }
+      navigateWith(updates);
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    const t = e.target.closest('[data-action]');
+    if (!t) return;
+    const action = t.getAttribute('data-action');
+
+    if (action === 'breadcrumb-click'){
+      const code = t.getAttribute('data-code') || '';
+      if (code){
+        window.location.href = buildNextUrl({ categoryId: code, sort: 'relevance', page: 1 }, { remove: ['q'] });
+      }
+    }
+
+    if (action === 'clear-filter-chip'){
+      const name = t.getAttribute('data-name');
+      const updates = { page: 1 };
+      if (name){ updates[name] = null; }
+      navigateWith(updates);
+    }
+
+    if (action === 'clear-all-filters'){
+      const sp = new URLSearchParams(window.location.search);
+      const keep = {};
+      ['q','categoryId','sort'].forEach(k => { if (sp.get(k)) keep[k] = sp.get(k); });
+      keep.page = 1;
+      // Remove all known filter params
+      const url = buildNextUrl(keep, { remove: ['format','availability','pubDateRange','rating','priceMin','priceMax','freeShipping','ageRange','childSubcategory','page_size'] });
+      window.location.href = url;
+    }
+
+    if (action === 'open-product'){
+      const id = t.getAttribute('data-id');
+      if (id) window.location.href = 'product.html?id=' + encodeURIComponent(id);
+    }
+
+    if (action === 'load-more'){
+      const p = getUrlParams();
+      const next = (p.page || 1) + 1;
+      navigateWith({ page: next });
+    }
+
+    if (action === 'top-category-click'){
+      const code = t.getAttribute('data-code');
+      if (code) window.location.href = `category.html?categoryId=${encodeURIComponent(code)}&sort=relevance&page=1`;
+    }
+
+    if (action === 'go-to-cart'){
+      window.location.href = 'cart.html';
+    }
+  });
+
+  document.addEventListener('submit', function(e){
+    const form = e.target;
+    if (form && form.matches('[data-action="search-submit"]')){
+      e.preventDefault();
+      const q = (new FormData(form).get('q') || '').toString().trim();
+      if (!q){ return; }
+      const url = `category.html?q=${encodeURIComponent(q)}&sort=relevance&page=1`;
+      window.location.href = url;
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+
+Requirements:
+1. Include complete framework CSS - no abbreviations or placeholder comments
+2. Style the content area and page-specific components
+3. Follow the design analysis color scheme and typography
+4. Implement the layout specifications (grid, spacing, etc.)
+5. Ensure responsive design with proper breakpoints
+6. Use CSS variables defined in framework CSS
+7. Add hover states and transitions for interactive elements
+8. Maintain visual consistency with the framework styles
+9. Focus on the unique elements of this page
+10. Use modern CSS features (flexbox, grid, custom properties)
+11. CRITICAL: Put this at the VERY TOP of css_content exactly:
+    [hidden] { display: none !important; visibility: hidden !important; }
+12. For any UI that toggles via [hidden] (e.g., #cart-loading, .cart-loading, #cart-toast), set display/visibility only on :not([hidden]) selectors.
+    **CRITICAL: NEVER use !important in :not([hidden]) rules** - this allows inline styles like style="display:none" to take precedence for initial hidden state.
+    Example:
+    #cart-loading:not([hidden]) { display: flex; }  /* NO !important */
+
+Return JSON format:
+{
+    "css_content": "Complete CSS including framework styles and new page-specific styles"
+}
+
+The css_content should include both the framework CSS and your additional styles for this specific page.
+
+================================================================================

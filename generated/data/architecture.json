@@ -1,0 +1,590 @@
+{
+  "all_pages": [
+    {
+      "name": "Home",
+      "filename": "index.html"
+    },
+    {
+      "name": "Search & Category Results",
+      "filename": "category.html"
+    },
+    {
+      "name": "Product Detail",
+      "filename": "product.html"
+    },
+    {
+      "name": "Cart",
+      "filename": "cart.html"
+    },
+    {
+      "name": "Checkout",
+      "filename": "checkout.html"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "filename": "index.html",
+      "description": "Landing page with global search and quick access to key book categories. Header shows cart summary and top navigation categories. Footer anchors link to About, Help, and Policies sections on this page.",
+      "primary_functions": [
+        "Use the global header search bar to find books by keyword and go to results",
+        "Open Books and Children's Books from top navigation",
+        "Access cart via the header cart icon",
+        "View quick links/sections for About, Help, and Policies (footer anchors)"
+      ],
+      "assigned_interfaces": [
+        "getTopCategories",
+        "getCartSummary"
+      ],
+      "incoming_params": [],
+      "outgoing_connections": [
+        {
+          "target": "category.html",
+          "params": {
+            "q": "searchTerm",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Submit search form in global header"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "books",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Click 'Books' in top navigation"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "children",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Click 'Children's Books' in top navigation"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "science_fiction",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Click 'Science Fiction' in top navigation"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "mystery_thriller",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Click 'Mystery & Thriller' in top navigation"
+        },
+        {
+          "target": "cart.html",
+          "params": {},
+          "trigger": "Click header cart icon"
+        },
+        {
+          "target": "index.html#about",
+          "params": {},
+          "trigger": "Click 'About' in footer"
+        },
+        {
+          "target": "index.html#shipping_returns",
+          "params": {},
+          "trigger": "Click 'Shipping & Returns' in footer"
+        },
+        {
+          "target": "index.html#help",
+          "params": {},
+          "trigger": "Click 'Help / Contact' in footer"
+        },
+        {
+          "target": "index.html#privacy_policy",
+          "params": {},
+          "trigger": "Click 'Privacy Policy' in footer"
+        },
+        {
+          "target": "index.html#terms",
+          "params": {},
+          "trigger": "Click 'Terms of Service' in footer"
+        }
+      ],
+      "access_methods": [
+        {
+          "type": "navigation",
+          "location": "header",
+          "description": "Main navigation entry via 'Home' link"
+        },
+        {
+          "type": "direct_link",
+          "location": "footer",
+          "description": "In-page anchors for About, Help, Privacy, Terms"
+        },
+        {
+          "type": "form_submission",
+          "location": "header",
+          "description": "Global search submission routes to results"
+        }
+      ]
+    },
+    {
+      "name": "Search & Category Results",
+      "filename": "category.html",
+      "description": "Unified page for keyword search results and category browsing. Provides comprehensive filters, sorting, pagination, and breadcrumb navigation. Product cards lead to Product Detail pages.",
+      "primary_functions": [
+        "Display search results or category listings in a product grid",
+        "Apply filters: Format (Paperback, Hardcover, Board Book), Maximum Price, Customer Rating (4 stars & up), Free Shipping",
+        "Apply filters: Availability (including Pre-order) and Publication Date (Next 30 days)",
+        "Children's filters: Age Range (e.g., Ages 3\u00135) and Subcategories (Picture Books, Board Books)",
+        "Open sort dropdown and select options including Price - Low to High",
+        "Click a product card to open the Product Detail page",
+        "Use breadcrumb to navigate back to parent (e.g., Children's Books)",
+        "Load more results with a 'Load More' control"
+      ],
+      "assigned_interfaces": [
+        "getTopCategories",
+        "getCartSummary",
+        "getResultsSortOptions",
+        "getSearchFilterOptions",
+        "getCategoryFilterOptions",
+        "getCategoryBreadcrumb",
+        "searchBooks",
+        "listCategoryBooks"
+      ],
+      "incoming_params": [
+        {
+          "param_name": "q",
+          "param_type": "string",
+          "source_pages": [
+            "index.html",
+            "category.html"
+          ],
+          "description": "Search query string; when present, searchBooks is used."
+        },
+        {
+          "param_name": "categoryId",
+          "param_type": "enum[books|children|science_fiction|mystery_thriller]",
+          "source_pages": [
+            "index.html",
+            "product.html",
+            "category.html"
+          ],
+          "description": "Category code for category listings; when present (and q absent), listCategoryBooks is used."
+        },
+        {
+          "param_name": "format",
+          "param_type": "enum[paperback|hardcover|board_book]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: book format."
+        },
+        {
+          "param_name": "availability",
+          "param_type": "enum[in_stock|pre_order]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: availability state."
+        },
+        {
+          "param_name": "pubDateRange",
+          "param_type": "enum[any_time|last_30_days|next_30_days|next_90_days|this_year|next_year]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: publication date/window."
+        },
+        {
+          "param_name": "rating",
+          "param_type": "enum[4_plus|4_5_plus|3_plus]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: customer rating threshold."
+        },
+        {
+          "param_name": "priceMin",
+          "param_type": "number",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: minimum price."
+        },
+        {
+          "param_name": "priceMax",
+          "param_type": "number",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: maximum price."
+        },
+        {
+          "param_name": "freeShipping",
+          "param_type": "boolean",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Filter: only show free shipping eligible when true."
+        },
+        {
+          "param_name": "ageRange",
+          "param_type": "enum[ages_0_2|ages_3_5|ages_6_8|ages_9_12|teens|adults]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Children's filter: age range (only relevant to 'children' category)."
+        },
+        {
+          "param_name": "childSubcategory",
+          "param_type": "enum[picture_books|board_books]",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Children's filter: subcategory (only relevant to 'children')."
+        },
+        {
+          "param_name": "sort",
+          "param_type": "enum[relevance|price_low_to_high|price_high_to_low|rating_high_to_low|newest]",
+          "source_pages": [
+            "index.html",
+            "category.html"
+          ],
+          "description": "Selected sort key for results."
+        },
+        {
+          "param_name": "page",
+          "param_type": "number",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Pagination: current page."
+        },
+        {
+          "param_name": "page_size",
+          "param_type": "number",
+          "source_pages": [
+            "category.html"
+          ],
+          "description": "Pagination: results per page."
+        }
+      ],
+      "outgoing_connections": [
+        {
+          "target": "product.html",
+          "params": {
+            "id": "book_id"
+          },
+          "trigger": "Click a product card in the grid"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "q": "q",
+            "categoryId": "categoryId",
+            "format": "format",
+            "availability": "availability",
+            "pubDateRange": "pubDateRange",
+            "rating": "rating",
+            "priceMin": "priceMin",
+            "priceMax": "priceMax",
+            "freeShipping": "freeShipping",
+            "ageRange": "ageRange",
+            "childSubcategory": "childSubcategory",
+            "sort": "sort",
+            "page": "page+1"
+          },
+          "trigger": "Click 'Load More' (increments page)"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "children",
+            "sort": "relevance",
+            "page": 1
+          },
+          "trigger": "Click breadcrumb 'Children's Books'"
+        },
+        {
+          "target": "cart.html",
+          "params": {},
+          "trigger": "Click header cart icon"
+        }
+      ],
+      "access_methods": [
+        {
+          "type": "navigation",
+          "location": "header",
+          "description": "Accessed via top navigation category links"
+        },
+        {
+          "type": "url_param",
+          "location": "content",
+          "description": "Accessed by search query or filters in URL"
+        },
+        {
+          "type": "direct_link",
+          "location": "content",
+          "description": "Accessed from product breadcrumb links"
+        },
+        {
+          "type": "form_submission",
+          "location": "sidebar",
+          "description": "Applying filters and sort submits/updates query parameters"
+        }
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "filename": "product.html",
+      "description": "Book detail page with core info, quantity selector, and add-to-cart for store-sold items and marketplace offers. Includes 'Used & New' panel with filters and sorting for offers, and breadcrumb for navigating back to categories.",
+      "primary_functions": [
+        "View book details (title, author, format, rating, price, shipping eligibility)",
+        "Set Quantity and click Add to Cart (supports pre-order items)",
+        "Open 'Used & New' / 'See all buying options' panel within the page",
+        "In the buying options panel: filter by Condition (e.g., Very Good) and sort by Price + Shipping: Lowest",
+        "Add to Cart from a selected marketplace offer (shows total price = item + shipping)",
+        "Navigate back to results via browser back or breadcrumb"
+      ],
+      "assigned_interfaces": [
+        "getTopCategories",
+        "getCartSummary",
+        "getProductDetails",
+        "getProductBreadcrumb",
+        "getOfferFilterOptions",
+        "getMarketplaceOffers",
+        "addBookToCart",
+        "addOfferToCart"
+      ],
+      "incoming_params": [
+        {
+          "param_name": "id",
+          "param_type": "string",
+          "source_pages": [
+            "category.html",
+            "index.html"
+          ],
+          "description": "Book ID to display."
+        },
+        {
+          "param_name": "offerCondition",
+          "param_type": "enum[new|like_new|very_good|good|acceptable]",
+          "source_pages": [
+            "product.html"
+          ],
+          "description": "Preselect a condition filter in the offers panel (optional)."
+        },
+        {
+          "param_name": "offerSort",
+          "param_type": "enum[price_plus_shipping_lowest|price_plus_shipping_highest|price_only_lowest|price_only_highest]",
+          "source_pages": [
+            "product.html"
+          ],
+          "description": "Preselect a sort option in the offers panel (optional)."
+        }
+      ],
+      "outgoing_connections": [
+        {
+          "target": "cart.html",
+          "params": {},
+          "trigger": "Click header cart icon or 'View Cart' after adding"
+        },
+        {
+          "target": "category.html",
+          "params": {
+            "categoryId": "derived_from_breadcrumb"
+          },
+          "trigger": "Click breadcrumb category (e.g., 'Children's Books')"
+        }
+      ],
+      "access_methods": [
+        {
+          "type": "url_param",
+          "location": "content",
+          "description": "Accessed via product ID parameter"
+        },
+        {
+          "type": "direct_link",
+          "location": "content",
+          "description": "Reached by clicking a product card from results"
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "filename": "cart.html",
+      "description": "Cart overview with line items for store-sold and marketplace offers. Displays quantities, per-line shipping (for offers), subtotal and totals. Provides controls to update quantities, remove items, and begin checkout.",
+      "primary_functions": [
+        "View items added from product pages or offers",
+        "Adjust quantity per item (including setting quantity to 1) and remove items",
+        "See line prices, any shipping charges on offers, and cart subtotal",
+        "Click Proceed to Checkout to start checkout"
+      ],
+      "assigned_interfaces": [
+        "getTopCategories",
+        "getCartSummary",
+        "getCart",
+        "updateCartItemQuantity",
+        "removeCartItem"
+      ],
+      "incoming_params": [],
+      "outgoing_connections": [
+        {
+          "target": "checkout.html",
+          "params": {
+            "step": "start"
+          },
+          "trigger": "Click 'Proceed to Checkout'"
+        }
+      ],
+      "access_methods": [
+        {
+          "type": "navigation",
+          "location": "header",
+          "description": "Accessible via header 'Cart' link/icon"
+        },
+        {
+          "type": "direct_link",
+          "location": "content",
+          "description": "Linked after adding items to cart"
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "filename": "checkout.html",
+      "description": "Guest checkout with step-by-step flow. Start as guest, enter shipping/contact info, choose a shipping method, and continue to payment. Page reflects current order state and totals.",
+      "primary_functions": [
+        "Select Checkout as Guest",
+        "Fill shipping form: First Name, Last Name, Street Address, City, State, ZIP, Email, Phone",
+        "Choose a Shipping Method (e.g., Standard Shipping) and continue",
+        "Continue to Payment (payment step not required for tasks)"
+      ],
+      "assigned_interfaces": [
+        "getTopCategories",
+        "getCartSummary",
+        "getCheckoutState",
+        "startGuestCheckout",
+        "submitShippingInfo",
+        "getAvailableShippingMethods",
+        "selectShippingMethod",
+        "continueToPayment"
+      ],
+      "incoming_params": [
+        {
+          "param_name": "step",
+          "param_type": "enum[start|shipping_info|shipping_method|payment]",
+          "source_pages": [
+            "cart.html",
+            "checkout.html"
+          ],
+          "description": "Controls current checkout step UI state (optional; defaults to start)."
+        }
+      ],
+      "outgoing_connections": [
+        {
+          "target": "checkout.html",
+          "params": {
+            "step": "shipping_info"
+          },
+          "trigger": "Click 'Checkout as Guest' (after startGuestCheckout succeeds)"
+        },
+        {
+          "target": "checkout.html",
+          "params": {
+            "step": "shipping_method"
+          },
+          "trigger": "Submit shipping form (after submitShippingInfo succeeds)"
+        },
+        {
+          "target": "checkout.html",
+          "params": {
+            "step": "payment"
+          },
+          "trigger": "Select shipping method and click 'Continue to Payment' (after selectShippingMethod and continueToPayment)"
+        },
+        {
+          "target": "cart.html",
+          "params": {},
+          "trigger": "Click 'Back to Cart' from checkout"
+        }
+      ],
+      "access_methods": [
+        {
+          "type": "navigation",
+          "location": "content",
+          "description": "Reached by clicking 'Proceed to Checkout' on cart"
+        },
+        {
+          "type": "form_submission",
+          "location": "content",
+          "description": "Step transitions via form submissions and actions"
+        }
+      ]
+    }
+  ],
+  "header_links": [
+    {
+      "text": "Home",
+      "url": "index.html",
+      "description": "Homepage"
+    },
+    {
+      "text": "Books",
+      "url": "category.html?categoryId=books",
+      "description": "All books"
+    },
+    {
+      "text": "Children's Books",
+      "url": "category.html?categoryId=children",
+      "description": "Children's books category"
+    },
+    {
+      "text": "Science Fiction",
+      "url": "category.html?categoryId=science_fiction",
+      "description": "Science fiction category"
+    },
+    {
+      "text": "Mystery & Thriller",
+      "url": "category.html?categoryId=mystery_thriller",
+      "description": "Mystery and thriller category"
+    },
+    {
+      "text": "Cart",
+      "url": "cart.html",
+      "description": "View cart"
+    }
+  ],
+  "footer_links": [
+    {
+      "text": "About",
+      "url": "index.html#about",
+      "description": "About the bookstore"
+    },
+    {
+      "text": "Shipping & Returns",
+      "url": "index.html#shipping_returns",
+      "description": "Shipping speeds, free shipping, and return policy"
+    },
+    {
+      "text": "Help / Contact",
+      "url": "index.html#help",
+      "description": "Customer support and contact info"
+    },
+    {
+      "text": "Privacy Policy",
+      "url": "index.html#privacy_policy",
+      "description": "Data and privacy practices"
+    },
+    {
+      "text": "Terms of Service",
+      "url": "index.html#terms",
+      "description": "Website terms and conditions"
+    }
+  ]
+}

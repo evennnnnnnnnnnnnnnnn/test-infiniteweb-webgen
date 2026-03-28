@@ -1,0 +1,70 @@
+[2026-03-28 14:49:27] LLM Call Input
+================================================================================
+
+You are a UX researcher. Generate 3-5 realistic user tasks for a online_bookstore_website.
+
+IMPORTANT REQUIREMENTS:
+1. This is a mock website, so tasks should NOT depend on any external services like email authentication.
+2. Each task MUST contain between 6-10 detailed steps for proper complexity.
+3. Tasks should be suitable for RL model training, requiring multiple decisions and interactions.
+4. Tasks should NOT contain file upload steps (e.g., uploading photos/images/documents).
+
+Each task should:
+- Represent a SPECIFIC user goal with MEASURABLE success criteria
+- Contain 6-10 DETAILED action steps
+- Include CLEAR decision criteria (e.g., "select the cheapest option", "choose items with 4+ stars")
+- Specify EXACT targets (e.g., "add 3 items under $50", "find products with free shipping")
+- Use CONCRETE values and thresholds (prices, quantities, ratings, dates)
+- Cover different aspects of the website functionality
+
+Task specificity requirements:
+- BAD: "Compare products and select the best one"
+- GOOD: "Compare two laptops and select the one with more RAM under $1000"
+- BAD: "Search for headphones and add to cart"
+- GOOD: "Search for wireless headphones under $200 with 4+ star rating and add the first result to cart"
+- BAD: "Filter products by price"
+- GOOD: "Filter products to show only items between $25-$75 with free shipping"
+
+Step detail requirements (FOCUS ON ACTIONS, NOT VERIFICATION):
+- Specific navigation actions (e.g., "Navigate to the homepage", "Go to the Electronics category")
+- Clear element interactions (e.g., "Click the search button in the header", "Click the third product in the list")
+- Precise data entry (e.g., "Type 'wireless headphones' in the search field", "Enter quantity as 2")
+- Selection actions (e.g., "Select 'Blue' from the color dropdown", "Choose 'Express Shipping' option")
+- Page transitions (e.g., "Click on the product image to open details page", "Navigate to checkout page")
+- Form interactions (e.g., "Fill in the email field with 'user@example.com'", "Enter '12345' as ZIP code")
+- List/grid interactions (e.g., "Scroll down to view more products", "Click 'Load More' button")
+
+AVOID these types of steps:
+- Verification steps (e.g., "Verify the page loaded", "Confirm the cart updated")
+- Validation steps (e.g., "Validate the price is correct", "Check that the item appears")
+- Confirmation steps (e.g., "Ensure the button is visible", "Make sure the form is complete")
+- Waiting without action (e.g., "Wait for page to load" - instead specify next action directly)
+
+Example of SPECIFIC task with ACTION-FOCUSED steps:
+Task Name: "Find and purchase the cheapest laptop with 16GB RAM under $800"
+Description: "Search for laptops, filter to 16GB RAM models under $800, and add the cheapest one to cart"
+Steps:
+1. Navigate to the website homepage
+2. Click on the search bar in the header
+3. Type "laptop 16GB RAM" in the search field
+4. Press Enter to execute the search
+5. Click on the price filter dropdown in the sidebar
+6. Enter "800" in the maximum price field
+7. Click on the RAM filter and select "16GB" checkbox
+8. Click on the sort dropdown menu
+9. Select "Price - Low to High" from the sorting options
+10. Click on the first product card in the sorted results (cheapest)
+
+Return your response in JSON format:
+{
+    "tasks": [
+        {
+            "id": "task_1",
+            "name": "SPECIFIC task name with CLEAR goal (e.g., 'Buy the cheapest red shirt under $30')",
+            "description": "DETAILED description with MEASURABLE success criteria (e.g., 'Find red shirts, filter under $30, sort by price, add cheapest to cart')",
+            "steps": ["Specific action 1", "Specific action 2", "... (6-10 ACTION steps total, NO verifications)"]
+        }
+    ]
+}
+
+================================================================================

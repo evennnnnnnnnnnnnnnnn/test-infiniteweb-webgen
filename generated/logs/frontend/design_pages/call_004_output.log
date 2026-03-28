@@ -1,0 +1,177 @@
+[2026-03-28 14:40:09] LLM Call Output
+================================================================================
+{
+  "title": "Cart",
+  "description": "View and manage cart items, update quantities, remove items, apply coupon codes, review totals, and proceed to checkout. Shows digital vs physical indicators to inform available shipping methods.",
+  "page_functionality": {
+    "core_features": [
+      "Load full cart with line items and totals via getCart",
+      "Update item quantity with updateCartItemQuantity and reflect recalculated totals",
+      "Remove individual items with removeCartItem and reflect recalculated totals",
+      "Show coupon eligibility hints with getCartPromoEligibility",
+      "Apply or replace a coupon using applyCouponToCart and update totals",
+      "Sync header mini-cart summary after any cart mutation via getHeaderCartSummary",
+      "Display shipping indicators for digital vs physical items using hasPhysicalItems/hasDigitalItems from getCart",
+      "Navigate to checkout.html at shipping stage from 'Proceed to Checkout'",
+      "Provide a 'Continue shopping' link that respects the incoming returnUrl"
+    ],
+    "user_workflows": [
+      "Load Cart: On page load, request getCart and getCartPromoEligibility. If items length is 0, show the empty state. Otherwise render items, coupon box, shipping indicator, totals, and CTAs.",
+      "Change Quantity: User adjusts quantity control for a line item. Validate integer >= 1. Debounce input changes. Call updateCartItemQuantity(cartItemId, quantity). On success, refresh getCart to maintain consistent items, totals, and digital/physical indicators. Also refresh getCartPromoEligibility and getHeaderCartSummary.",
+      "Remove Item: User clicks 'Remove' on a line item. Call removeCartItem(cartItemId). On success, refresh getCart. If cart becomes empty, show the empty state. Refresh getCartPromoEligibility and getHeaderCartSummary.",
+      "Apply Coupon: User enters a code and submits. Call applyCouponToCart(couponCode). On success, refresh getCart to reflect appliedCouponCode and totals, and refresh getCartPromoEligibility. On failure, show the returned message and keep existing state.",
+      "Use Suggested Coupon: User clicks an eligible coupon suggestion from getCartPromoEligibility. Call applyCouponToCart(code). On success, refresh getCart and getCartPromoEligibility.",
+      "Proceed to Checkout: User clicks 'Proceed to Checkout'. Navigate to checkout.html?stage=shipping. Button is disabled if cart has zero items or a cart mutation is in-flight.",
+      "Continue Shopping: If returnUrl is present in the page URL, clicking 'Continue shopping' decodes and navigates to that URL. If returnUrl is missing or invalid, navigate to index.html."
+    ],
+    "interactions": [
+      "Click 'Remove' on a line item triggers removeCartItem(cartItemId) and, on success, a cart refresh and header summary refresh",
+      "Quantity input change (debounced) triggers updateCartItemQuantity(cartItemId, quantity) and, on success, a cart refresh and header summary refresh",
+      "Coupon form submit triggers applyCouponToCart(couponCode) and, on success, a cart refresh",
+      "Click an eligible coupon chip triggers applyCouponToCart(code) and, on success, a cart refresh",
+      "Click 'Proceed to Checkout' triggers navigation to checkout.html?stage=shipping",
+      "Click 'Continue shopping' triggers navigation to decoded returnUrl if available, otherwise to index.html"
+    ],
+    "state_logic": "The page reads the optional URL parameter returnUrl to control the 'Continue shopping' destination. No persistent client storage is used. Page state includes: loading flags for getCart and mutations, error messages from interface calls, and a transient 'cartMutated' event used to refetch getCart, getCartPromoEligibility, and getHeaderCartSummary. Outgoing navigation to checkout uses a fixed URL parameter stage=shipping. Rendering of shipping-related hints is driven solely by getCart.hasPhysicalItems and getCart.hasDigitalItems. The empty cart state is shown when getCart.items length equals 0."
+  },
+  "components": [
+    {
+      "id": "static-page-header",
+      "type": "static-header",
+      "functionality": "Renders the page title 'Cart' as static HTML.",
+      "data_binding": [],
+      "event_handlers": []
+    },
+    {
+      "id": "cart-data-provider",
+      "type": "data-fetcher",
+      "functionality": "Loads cart data and promo eligibility for the page and exposes a centralized refetch after mutations.",
+      "data_binding": [
+        "getCart",
+        "getCartPromoEligibility"
+      ],
+      "event_handlers": [
+        "onMount: call getCart and getCartPromoEligibility",
+        "onCartMutated: refetch getCart and getCartPromoEligibility"
+      ]
+    },
+    {
+      "id": "cart-loading-and-error-boundary",
+      "type": "async-boundary",
+      "functionality": "Shows loading state while getCart/getCartPromoEligibility are fetching and surfaces interface error messages with retry.",
+      "data_binding": [
+        "getCart",
+        "getCartPromoEligibility"
+      ],
+      "event_handlers": [
+        "onRetry: re-execute the failed interface call(s)"
+      ]
+    },
+    {
+      "id": "cart-items-list",
+      "type": "cart-items-list",
+      "functionality": "Displays all cart line items with title, format, unit price, quantity control, line subtotal, preorder indicator with release date when available, and a remove action. Indicates digital vs physical per item via requiresShipping.",
+      "data_binding": [
+        "getCart.items"
+      ],
+      "event_handlers": [
+        "onQuantityInputChange (debounced): updateCartItemQuantity(cartItemId, quantity) -> onSuccess: emit cartMutated; onFailure: show message and revert to previous quantity",
+        "onRemoveItemClick: removeCartItem(cartItemId) -> onSuccess: emit cartMutated; onFailure: show message"
+      ]
+    },
+    {
+      "id": "coupon-entry-form",
+      "type": "coupon-entry-form",
+      "functionality": "Allows users to enter and apply a coupon code, shows currently applied code, lists eligible coupon suggestions, and explains ineligible reasons.",
+      "data_binding": [
+        "getCart.appliedCouponCode",
+        "getCartPromoEligibility.eligibleCoupons",
+        "getCartPromoEligibility.ineligibleReasons"
+      ],
+      "event_handlers": [
+        "onSubmit: applyCouponToCart(couponCode) -> onSuccess: emit cartMutated and show success message; onFailure: show message",
+        "onClickEligibleCoupon: applyCouponToCart(code) -> onSuccess: emit cartMutated and show success message; onFailure: show message"
+      ]
+    },
+    {
+      "id": "shipping-indicator",
+      "type": "cart-shipping-hint",
+      "functionality": "Displays contextual hints: if the cart has physical items, indicates shipping will be selected during checkout; if only digital items, indicates immediate digital delivery.",
+      "data_binding": [
+        "getCart.hasPhysicalItems",
+        "getCart.hasDigitalItems"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "cart-totals-summary",
+      "type": "cart-totals",
+      "functionality": "Shows subtotal, any discount total, shipping total, and overall total. Reacts to applied coupons and quantity/removal updates.",
+      "data_binding": [
+        "getCart.totals",
+        "getCart.appliedCouponCode",
+        "getCart.hasPhysicalItems",
+        "getCart.hasDigitalItems"
+      ],
+      "event_handlers": [
+        "onCartDataChange: re-render totals"
+      ]
+    },
+    {
+      "id": "checkout-cta",
+      "type": "navigation-button",
+      "functionality": "Primary action button to proceed to checkout starting at the shipping stage. Disabled if cart is empty or if a cart update is pending.",
+      "data_binding": [
+        "getCart.items.length"
+      ],
+      "event_handlers": [
+        "onClick: navigate to checkout.html?stage=shipping"
+      ]
+    },
+    {
+      "id": "continue-shopping-link",
+      "type": "navigation-link",
+      "functionality": "Secondary action to return to the previous browsing context. If a valid returnUrl is present, navigate to its decoded value; otherwise navigate to index.html.",
+      "data_binding": [
+        "URL.returnUrl"
+      ],
+      "event_handlers": [
+        "onClick: if returnUrl exists -> navigate to decodeURIComponent(returnUrl); else -> navigate to index.html",
+        "onDecodeError: navigate to index.html"
+      ]
+    },
+    {
+      "id": "empty-cart-state",
+      "type": "empty-state",
+      "functionality": "Replaces the cart UI when there are no items, showing a friendly empty message and a 'Continue shopping' link.",
+      "data_binding": [
+        "getCart.items.length"
+      ],
+      "event_handlers": [
+        "onRender: conditionally display when items length equals 0"
+      ]
+    },
+    {
+      "id": "header-cart-summary-sync",
+      "type": "header-cart-sync",
+      "functionality": "Updates the header mini-cart badge and subtotal after any cart mutation.",
+      "data_binding": [
+        "getHeaderCartSummary"
+      ],
+      "event_handlers": [
+        "onMount: optional initial getHeaderCartSummary to sync header",
+        "onCartMutated: call getHeaderCartSummary"
+      ]
+    },
+    {
+      "id": "message-center",
+      "type": "toast-area",
+      "functionality": "Centralized feedback for success and error messages returned by applyCouponToCart, updateCartItemQuantity, removeCartItem.",
+      "data_binding": [],
+      "event_handlers": [
+        "onActionResponse: show success or error toast with response.message"
+      ]
+    }
+  ]
+}
+================================================================================

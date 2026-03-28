@@ -1,0 +1,74 @@
+[2026-03-28 14:06:54] LLM Call Output
+================================================================================
+{
+  "interpreted_layout_strategy": {
+    "content_arrangement": "Two-column canvas stacked under a full-width page header: a left filter rail and a right results canvas. A unified, horizontal results toolbar (results-summary on the left + sort-bar on the right) anchors the top of the results canvas. Active filter pills live directly beneath that toolbar. Product grid fills the remainder, with pagination centered at the bottom. The global header floats above all, with the cart at top-right.",
+    "space_allocation": "On desktop, the left filter rail uses 3 of 12 columns (~25%), and the results canvas uses 9 of 12 columns (~75%). The page header (category-header + search-mode-switch) spans all 12 columns. The results toolbar spans the full width of the right column only. Vertical spacing is generous at section boundaries (header, toolbar, pagination) and tighter inside repeated items (filters, cards).",
+    "content_density": "Overall density is comfortable-modern: generous whitespace around headings and controls, medium density for toolbars and filter groups, and optimized density inside the product grid to balance scannability with information per scroll. Negative space is used to separate the sidebar from the results canvas, preserving clarity.",
+    "visual_flow": "Top-down, left-to-right scanning. Users land on the page header for context, then their eye moves right to the sticky results toolbar. From there, they scan downward through active filters and the grid. The left rail remains present and sticky for quick refinement. Sticky elements (global header, results toolbar, filter rail) keep critical actions within reach, supporting quick comparison and iterative filtering."
+  },
+  "overall_layout_description": "A modern, airy results page sits beneath a sticky global header. A full-width page header provides immediate context on the active category or search. Below, the layout splits into a stable two-column frame: a sticky filter rail on the left and a results canvas on the right. The results canvas opens with a slim, sticky toolbar—results count on the left, sorting on the right—ensuring controls are always visible as users scroll. Active filter pills cluster just under this toolbar, wrapping to additional lines if needed without overwhelming the page. The product grid flows in a clean, three-across rhythm with consistent gutters, allowing for quick scanning of titles, authors, prices, and ratings. Pagination centers at the bottom, offering clear next steps. Throughout, the 12-column grid and consistent spacing create a crisp cadence, while sticky behaviors maintain orientation and efficiency. The cart summary remains anchored at the top-right in the global header, and state is preserved across interactions via URL-sync, making back/forward navigation feel natural.",
+  "component_layouts": [
+    {
+      "id": "header-cart-summary",
+      "layout_narrative": "Lives in the global site header at the absolute top of the viewport, aligned to the far right edge of the header’s content area. It sits on the same horizontal baseline as the site logo and primary search (if present), occupying roughly 10–12% of the header width with comfortable horizontal padding. It does not consume space in the main 12-column page grid below.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Fixed within the sticky global header (top: 0). Always visible while page content scrolls underneath."
+    },
+    {
+      "id": "url-state-sync",
+      "layout_narrative": "Non-visual logic component with no spatial footprint. It attaches to the page root and listens to filter changes, sort updates, pagination, and mode switches to reflect state in URL parameters and restore state on navigation.",
+      "visual_prominence": "tertiary",
+      "spatial_behavior": "Non-visual; occupies no layout space. Hooks into browser history/back-forward events."
+    },
+    {
+      "id": "browse-filter-sidebar",
+      "layout_narrative": "A left-hand rail aligned to the main content container’s left edge, spanning 3 of 12 columns (~25%). It begins immediately below the page header and runs vertically alongside the results canvas. Inside, filter groups are stacked with consistent vertical rhythm. The rail maintains a clear gap to the right column, visually separating controls from results.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Sticky within the viewport, with a top offset equal to the global header height (so it never tucks under the header). If its content exceeds the viewport, the rail becomes scrollable independently."
+    },
+    {
+      "id": "active-filter-pills",
+      "layout_narrative": "Placed in the right results column directly beneath the results toolbar. Left-aligned, it spans the full width of the right column (9/12). Pills flow horizontally and wrap to new lines as needed, maintaining a modest vertical stack height. When no filters are active, this area collapses to nearly zero height, preserving a subtle spacer so the grid doesn’t jump.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Inline within the results flow; expands and collapses based on active filters. Not sticky."
+    },
+    {
+      "id": "sort-bar",
+      "layout_narrative": "Resides on the right results column’s topmost horizontal toolbar, aligned to the far right end. The toolbar height is compact (about 56px) and spans the full width of the right column. The sort control group occupies roughly the rightmost 35–40% of the toolbar width, aligning vertically with the results-summary on its left.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Contained within a sticky toolbar that stays fixed beneath the global header while the user scrolls (top offset equals header height)."
+    },
+    {
+      "id": "category-header",
+      "layout_narrative": "A full-width, above-the-fold header spanning all 12 columns at the top of the main content area, directly below the global header. Left-aligned title and optional meta (e.g., category description or search term) establish context. Vertical spacing is generous to signal a section start while remaining compact enough to keep the results in view.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Static at the top of the content stack; not sticky."
+    },
+    {
+      "id": "results-summary",
+      "layout_narrative": "Anchored to the left side of the right column’s sticky toolbar, occupying roughly 60–65% of that toolbar’s width. Displays total results and any quick contextual cues. It aligns baseline with the sort-bar for a single, balanced control row.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Participates in the same sticky toolbar as the sort-bar; remains in view beneath the global header while scrolling."
+    },
+    {
+      "id": "results-grid",
+      "layout_narrative": "Occupies the right column beneath the active-filter-pills, spanning all 9 columns of the results area. Uses an internal subgrid that renders three cards per row at desktop: each card roughly one-third of the right column with consistent horizontal gutters. Vertical rhythm between rows is slightly larger than horizontal gutters for easy scanning. Cards align cleanly with the overall 12-column system.",
+      "visual_prominence": "primary",
+      "spatial_behavior": "Standard scrollable content within the page; no sticky behavior."
+    },
+    {
+      "id": "pagination-controls",
+      "layout_narrative": "Centered horizontally at the bottom of the right column, directly beneath the results grid with ample top margin to separate from the last row of cards. The control group width is intrinsic to its content and does not exceed the grid width.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Inline at the end of the results; on interaction, the view should snap or scroll to the top of the results toolbar to maintain context."
+    },
+    {
+      "id": "search-mode-switch",
+      "layout_narrative": "A segmented control integrated into the category-header row, aligned to the far right edge of the 12-column container and on the same baseline as the title. It occupies up to 20–25% of the header width. If space is constrained, it drops beneath the title but remains within the header band so it’s clearly associated with page mode.",
+      "visual_prominence": "secondary",
+      "spatial_behavior": "Static within the category-header; not sticky. Toggling updates the rest of the page via URL state and refreshes visible components."
+    }
+  ]
+}
+================================================================================

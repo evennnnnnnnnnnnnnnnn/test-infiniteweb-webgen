@@ -1,0 +1,81 @@
+[2026-03-28 15:04:23] LLM Call Input
+================================================================================
+
+You are a senior UI/UX designer specializing in modern web design. Your task is to create a thoughtful, detailed layout for existing components based on the design mockup analysis.
+
+**DESIGN DNA (extracted from professional mockup):**
+- Visual Style: Modern
+- Grid System: 12-column
+- Layout Pattern from Mockup: Not specified
+- Spacing System: {}
+
+**LAYOUT CHARACTERISTICS FROM DESIGN MOCKUP:**
+The following layout characteristics were directly observed from the design mockup. Use these as your primary guide for component layouts:
+
+- Content Arrangement: 
+- Space Allocation: 
+- Content Density: 
+- Visual Flow: 
+
+**PAGE CONTEXT:**
+- Website Type: online_bookstore_website
+- Page Name: Cart
+- Page Description: Shows all items currently in the cart (store and marketplace offers), lets users adjust quantities or remove items, displays per-line shipping for offers and cart totals, and provides a Proceed to Checkout action.
+- Components to Layout: [{"id": "top-categories-nav", "type": "category-nav"}, {"id": "header-mini-cart-summary", "type": "mini-cart-summary"}, {"id": "cart-container", "type": "data-container"}, {"id": "cart-line-items", "type": "cart-line-items"}, {"id": "cart-item-row", "type": "cart-item"}, {"id": "quantity-update-form", "type": "update-quantity-form"}, {"id": "remove-item-button", "type": "remove-item-action"}, {"id": "cart-totals-panel", "type": "cart-totals"}, {"id": "checkout-button", "type": "navigation-cta"}, {"id": "empty-cart-state", "type": "empty-state"}, {"id": "sticky-totals-footer", "type": "sticky-summary"}, {"id": "action-notification", "type": "inline-banner"}]
+
+**YOUR TASK:**
+
+Based on the layout characteristics extracted from the design mockup above, create specific layout descriptions for each component.
+
+**STEP 1: Interpret the Design Mockup Layout**
+
+Review the layout characteristics from the design mockup and translate them into concrete layout decisions for this specific page. The layout should faithfully reflect the visual patterns observed in the mockup.
+
+**STEP 2: Describe Each Component's Layout Using Natural Language**
+
+For each component, write a specific, visualizable layout description that:
+- Reflects the content arrangement, space allocation, density, and visual flow from the mockup
+- Is specific enough to form a mental picture
+- Describes relative relationships between components
+- Uses clear directional words (top, bottom, left, right, center)
+- Includes approximate proportions (occupies 1/3 of page, spans 80% width, etc.)
+
+Good example:
+"The search box is positioned at the top center of the page, spanning 60% of the page width, with generous whitespace above and below following the spacious density pattern from the mockup"
+
+Bad example:
+"Search box is on the page" (too vague)
+
+**STEP 3: Describe Overall Layout Picture**
+
+Write a paragraph describing the complete layout that:
+- Captures the essence of the design mockup's layout characteristics
+- Allows readers to imagine the full visual effect
+- Explains how the components work together spatially
+
+Return JSON format:
+{
+    "interpreted_layout_strategy": {
+        "content_arrangement": "Your interpretation of how to apply the mockup's content arrangement to this page",
+        "space_allocation": "Your interpretation of how to apply the mockup's space allocation to this page",
+        "content_density": "Your interpretation of how to apply the mockup's content density to this page",
+        "visual_flow": "Your interpretation of how to apply the mockup's visual flow to this page"
+    },
+    "overall_layout_description": "A comprehensive description of the page's overall layout that paints a clear picture and reflects the design mockup",
+    "component_layouts": [
+        {
+            "id": "actual-component-id",
+            "layout_narrative": "Specific layout description for this component, including position, size, and relationship to other elements - must reflect the mockup's layout characteristics",
+            "visual_prominence": "primary|secondary|tertiary",
+            "spatial_behavior": "Description of any special spatial behavior like fixed, floating, sticky, etc."
+        }
+    ]
+}
+
+IMPORTANT:
+- Each component ID must match exactly with the EXISTING COMPONENTS list
+- The layout should faithfully reflect the design mockup's visual patterns
+- Your layout descriptions should be specific and actionable
+- Maintain consistency with the design DNA throughout
+
+================================================================================

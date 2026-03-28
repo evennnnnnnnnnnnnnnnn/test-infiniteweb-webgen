@@ -1,0 +1,11 @@
+[2026-03-28 15:06:30] LLM Call Output
+================================================================================
+{
+  "replacements": [
+    {
+      "old": "    // Determine books in the category or its direct children\n    const inCatIds = new Set();\n    for (const m of maps) {\n      if (!m) continue;\n      if (m.categoryCode === categoryCode) {\n        inCatIds.add(m.bookId);\n      } else {\n        const cat = categories.find(c => c && c.code === m.categoryCode);\n        if (cat && cat.parent_code === categoryCode) {\n          inCatIds.add(m.bookId);\n        }\n      }\n    }\n    const catBooks = books.filter(b => inCatIds.has(b.id));\n\n    const f = Object.assign({}, filters || {}, { categoryCode });\n    const filtered = this._applySearchFilters(catBooks, f, sort || 'relevance');",
+      "new": "    // Determine books in the category or its direct children\n    const inCatIds = new Set();\n    for (const m of maps) {\n      if (!m) continue;\n      if (m.categoryCode === categoryCode) {\n        inCatIds.add(m.bookId);\n      } else {\n        const cat = categories.find(c => c && c.code === m.categoryCode);\n        if (cat && cat.parent_code === categoryCode) {\n          inCatIds.add(m.bookId);\n        }\n      }\n    }\n    // If browsing a top-level category (no parent), include all books; otherwise, use mapped books\n    const targetCat = categories.find(c => c && c.code === categoryCode) || null;\n    let catBooks = (targetCat && (targetCat.parent_code == null)) ? books.slice() : books.filter(b => inCatIds.has(b.id));\n\n    const f = Object.assign({}, filters || {}, ((targetCat && (targetCat.parent_code == null)) ? {} : { categoryCode }));\n    const filtered = this._applySearchFilters(catBooks, f, sort || 'relevance');"
+    }
+  ]
+}
+================================================================================

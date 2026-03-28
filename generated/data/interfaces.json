@@ -1,0 +1,1857 @@
+{
+  "interfaces": [
+    {
+      "name": "getTopCategories",
+      "description": "Get top-level categories for the global navigation (e.g., Books, Children's Books, Science Fiction, Mystery & Thriller).",
+      "parameters": [],
+      "returns": {
+        "type": "array",
+        "items": "Category"
+      },
+      "relatedTasks": [
+        "task_4"
+      ]
+    },
+    {
+      "name": "getCartSummary",
+      "description": "Get a compact summary of the current cart for the header cart icon and mini-cart.",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "cartId": {
+            "type": "string"
+          },
+          "item_count": {
+            "type": "number"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "shipping_total": {
+            "type": "number"
+          },
+          "grand_total": {
+            "type": "number"
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ]
+    },
+    {
+      "name": "getResultsSortOptions",
+      "description": "Get available sort options for search and category results listings.",
+      "parameters": [
+        {
+          "name": "context",
+          "type": "enum",
+          "values": [
+            "search",
+            "category"
+          ],
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "enum",
+                  "values": [
+                    "relevance",
+                    "price_low_to_high",
+                    "price_high_to_low",
+                    "rating_high_to_low",
+                    "newest"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "type": "enum",
+            "values": [
+              "relevance"
+            ],
+            "defaultValue": "relevance"
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_4"
+      ]
+    },
+    {
+      "name": "getSearchFilterOptions",
+      "description": "Get concrete selectable filter options for the search results page.",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "formatOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "paperback",
+                    "hardcover",
+                    "board_book"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "availabilityOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "in_stock",
+                    "pre_order"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "publicationDateRangeOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "any_time",
+                    "last_30_days",
+                    "next_30_days",
+                    "next_90_days",
+                    "this_year",
+                    "next_year"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "ratingThresholdOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "enum",
+                  "values": [
+                    "4_plus",
+                    "4_5_plus",
+                    "3_plus"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "defaultValue": 0
+              },
+              "max": {
+                "type": "number",
+                "defaultValue": 200
+              },
+              "step": {
+                "type": "number",
+                "defaultValue": 1
+              }
+            }
+          },
+          "freeShippingToggle": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "defaultValue": {
+                "type": "boolean",
+                "defaultValue": false
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2"
+      ]
+    },
+    {
+      "name": "getCategoryFilterOptions",
+      "description": "Get concrete selectable filter options for a category results page, including children-specific filters when applicable.",
+      "parameters": [
+        {
+          "name": "categoryCode",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Category",
+            "displayField": "name",
+            "valueField": "code"
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "formatOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "paperback",
+                    "hardcover",
+                    "board_book"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "availabilityOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "in_stock",
+                    "pre_order"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "publicationDateRangeOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "enum",
+                  "values": [
+                    "any_time",
+                    "last_30_days",
+                    "next_30_days",
+                    "next_90_days",
+                    "this_year",
+                    "next_year"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "ratingThresholdOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "enum",
+                  "values": [
+                    "4_plus",
+                    "4_5_plus",
+                    "3_plus"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "priceRange": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "defaultValue": 0
+              },
+              "max": {
+                "type": "number",
+                "defaultValue": 200
+              },
+              "step": {
+                "type": "number",
+                "defaultValue": 1
+              }
+            }
+          },
+          "freeShippingToggle": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "defaultValue": {
+                "type": "boolean",
+                "defaultValue": false
+              }
+            }
+          },
+          "ageRangeOptions": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "ages_0_2",
+                "ages_3_5",
+                "ages_6_8",
+                "ages_9_12",
+                "teens",
+                "adults"
+              ]
+            }
+          },
+          "childrenSubcategoryOptions": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "picture_books",
+                "board_books"
+              ]
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_4"
+      ]
+    },
+    {
+      "name": "searchBooks",
+      "description": "Search books by keyword with filters, sorting, and pagination for the search results page.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "required": false,
+          "properties": {
+            "format": {
+              "type": "enum",
+              "values": [
+                "paperback",
+                "hardcover",
+                "board_book"
+              ]
+            },
+            "availability": {
+              "type": "enum",
+              "values": [
+                "in_stock",
+                "pre_order"
+              ]
+            },
+            "publication_date_range": {
+              "type": "enum",
+              "values": [
+                "any_time",
+                "last_30_days",
+                "next_30_days",
+                "next_90_days",
+                "this_year",
+                "next_year"
+              ]
+            },
+            "max_price": {
+              "type": "number"
+            },
+            "average_rating_min": {
+              "type": "number"
+            },
+            "free_shipping_only": {
+              "type": "boolean",
+              "default": false
+            },
+            "age_range": {
+              "type": "enum",
+              "values": [
+                "ages_0_2",
+                "ages_3_5",
+                "ages_6_8",
+                "ages_9_12",
+                "teens",
+                "adults"
+              ]
+            },
+            "children_subcategories": {
+              "type": "array",
+              "items": {
+                "type": "enum",
+                "values": [
+                  "picture_books",
+                  "board_books"
+                ]
+              }
+            },
+            "categoryCode": {
+              "type": "string",
+              "entityReference": {
+                "entity": "Category",
+                "displayField": "name",
+                "valueField": "code"
+              }
+            }
+          }
+        },
+        {
+          "name": "sort",
+          "type": "enum",
+          "values": [
+            "relevance",
+            "price_low_to_high",
+            "price_high_to_low",
+            "rating_high_to_low",
+            "newest"
+          ],
+          "required": false,
+          "default": "relevance"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "default": 24
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "book_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "author_name": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "enum",
+                  "values": [
+                    "paperback",
+                    "hardcover",
+                    "board_book"
+                  ]
+                },
+                "price": {
+                  "type": "number"
+                },
+                "availability": {
+                  "type": "enum",
+                  "values": [
+                    "in_stock",
+                    "pre_order",
+                    "out_of_stock"
+                  ]
+                },
+                "publication_date": {
+                  "type": "string"
+                },
+                "is_free_shipping_eligible": {
+                  "type": "boolean"
+                },
+                "average_rating": {
+                  "type": "number"
+                },
+                "review_count": {
+                  "type": "number"
+                },
+                "image_url": {
+                  "type": "string"
+                },
+                "badges": {
+                  "type": "array",
+                  "items": {
+                    "type": "enum",
+                    "values": [
+                      "free_shipping",
+                      "pre_order",
+                      "top_rated"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "number"
+              },
+              "page_size": {
+                "type": "number"
+              },
+              "total_results": {
+                "type": "number"
+              },
+              "has_more": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_3"
+      ]
+    },
+    {
+      "name": "listCategoryBooks",
+      "description": "List books within a given category with filters, sorting, and pagination for category results pages.",
+      "parameters": [
+        {
+          "name": "categoryCode",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Category",
+            "displayField": "name",
+            "valueField": "code"
+          }
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "required": false,
+          "properties": {
+            "format": {
+              "type": "enum",
+              "values": [
+                "paperback",
+                "hardcover",
+                "board_book"
+              ]
+            },
+            "availability": {
+              "type": "enum",
+              "values": [
+                "in_stock",
+                "pre_order"
+              ]
+            },
+            "publication_date_range": {
+              "type": "enum",
+              "values": [
+                "any_time",
+                "last_30_days",
+                "next_30_days",
+                "next_90_days",
+                "this_year",
+                "next_year"
+              ]
+            },
+            "max_price": {
+              "type": "number"
+            },
+            "average_rating_min": {
+              "type": "number"
+            },
+            "free_shipping_only": {
+              "type": "boolean",
+              "default": false
+            },
+            "age_range": {
+              "type": "enum",
+              "values": [
+                "ages_0_2",
+                "ages_3_5",
+                "ages_6_8",
+                "ages_9_12",
+                "teens",
+                "adults"
+              ]
+            },
+            "children_subcategories": {
+              "type": "array",
+              "items": {
+                "type": "enum",
+                "values": [
+                  "picture_books",
+                  "board_books"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "sort",
+          "type": "enum",
+          "values": [
+            "relevance",
+            "price_low_to_high",
+            "price_high_to_low",
+            "rating_high_to_low",
+            "newest"
+          ],
+          "required": false,
+          "default": "relevance"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "default": 24
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "book_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "author_name": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "enum",
+                  "values": [
+                    "paperback",
+                    "hardcover",
+                    "board_book"
+                  ]
+                },
+                "price": {
+                  "type": "number"
+                },
+                "availability": {
+                  "type": "enum",
+                  "values": [
+                    "in_stock",
+                    "pre_order",
+                    "out_of_stock"
+                  ]
+                },
+                "publication_date": {
+                  "type": "string"
+                },
+                "is_free_shipping_eligible": {
+                  "type": "boolean"
+                },
+                "average_rating": {
+                  "type": "number"
+                },
+                "review_count": {
+                  "type": "number"
+                },
+                "image_url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "number"
+              },
+              "page_size": {
+                "type": "number"
+              },
+              "total_results": {
+                "type": "number"
+              },
+              "has_more": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_4"
+      ]
+    },
+    {
+      "name": "getCategoryBreadcrumb",
+      "description": "Get the category breadcrumb path for navigation (e.g., Books > Children's Books > Picture Books).",
+      "parameters": [
+        {
+          "name": "categoryCode",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Category",
+            "displayField": "name",
+            "valueField": "code"
+          }
+        }
+      ],
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_4"
+      ]
+    },
+    {
+      "name": "getProductBreadcrumb",
+      "description": "Get the preferred category breadcrumb path for a product detail page.",
+      "parameters": [
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Book",
+            "displayField": "title",
+            "valueField": "id"
+          }
+        }
+      ],
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ]
+    },
+    {
+      "name": "getProductDetails",
+      "description": "Get full details for a product detail page, including user-friendly fields.",
+      "parameters": [
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Book",
+            "displayField": "title",
+            "valueField": "id"
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "book_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author_id": {
+            "type": "string"
+          },
+          "author_name": {
+            "type": "string"
+          },
+          "format": {
+            "type": "enum",
+            "values": [
+              "paperback",
+              "hardcover",
+              "board_book"
+            ]
+          },
+          "price": {
+            "type": "number"
+          },
+          "availability": {
+            "type": "enum",
+            "values": [
+              "in_stock",
+              "pre_order",
+              "out_of_stock"
+            ]
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "is_free_shipping_eligible": {
+            "type": "boolean"
+          },
+          "average_rating": {
+            "type": "number"
+          },
+          "review_count": {
+            "type": "number"
+          },
+          "isbn_13": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "marketplace_offers_available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ]
+    },
+    {
+      "name": "getOfferFilterOptions",
+      "description": "Get concrete selectable filter and sort options for the Used & New (buying options) panel on a product page.",
+      "parameters": [
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Book",
+            "displayField": "title",
+            "valueField": "id"
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "conditionOptions": {
+            "type": "array",
+            "items": {
+              "type": "enum",
+              "values": [
+                "new",
+                "like_new",
+                "very_good",
+                "good",
+                "acceptable"
+              ]
+            }
+          },
+          "sortOptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "enum",
+                  "values": [
+                    "price_plus_shipping_lowest",
+                    "price_plus_shipping_highest",
+                    "price_only_lowest",
+                    "price_only_highest"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "defaultSort": {
+            "type": "enum",
+            "values": [
+              "price_plus_shipping_lowest"
+            ],
+            "defaultValue": "price_plus_shipping_lowest"
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_3"
+      ]
+    },
+    {
+      "name": "getMarketplaceOffers",
+      "description": "List marketplace offers for a specific book with condition filters, sorting, and pagination.",
+      "parameters": [
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Book",
+            "displayField": "title",
+            "valueField": "id"
+          }
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "required": false,
+          "properties": {
+            "condition": {
+              "type": "enum",
+              "values": [
+                "new",
+                "like_new",
+                "very_good",
+                "good",
+                "acceptable"
+              ]
+            }
+          }
+        },
+        {
+          "name": "sort",
+          "type": "enum",
+          "values": [
+            "price_plus_shipping_lowest",
+            "price_plus_shipping_highest",
+            "price_only_lowest",
+            "price_only_highest"
+          ],
+          "required": false,
+          "default": "price_plus_shipping_lowest"
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        {
+          "name": "page_size",
+          "type": "number",
+          "required": false,
+          "default": 20
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "offer_id": {
+                  "type": "string"
+                },
+                "book_id": {
+                  "type": "string"
+                },
+                "condition": {
+                  "type": "enum",
+                  "values": [
+                    "new",
+                    "like_new",
+                    "very_good",
+                    "good",
+                    "acceptable"
+                  ]
+                },
+                "price": {
+                  "type": "number"
+                },
+                "shipping_price": {
+                  "type": "number"
+                },
+                "total_price": {
+                  "type": "number"
+                },
+                "seller": {
+                  "type": "object",
+                  "properties": {
+                    "seller_id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "rating": {
+                      "type": "number"
+                    },
+                    "ratings_count": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "pagination": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "number"
+              },
+              "page_size": {
+                "type": "number"
+              },
+              "total_results": {
+                "type": "number"
+              },
+              "has_more": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_3"
+      ]
+    },
+    {
+      "name": "addBookToCart",
+      "description": "Add a new (store-sold) book to the cart. Creates a cart if none exists. Also marks item as pre-order if the book's availability is pre_order.",
+      "parameters": [
+        {
+          "name": "bookId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "Book",
+            "displayField": "title",
+            "valueField": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": false,
+          "default": 1
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "addedItem": {
+            "type": "object",
+            "properties": {
+              "cart_item_id": {
+                "type": "string"
+              },
+              "book_id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              },
+              "is_preorder": {
+                "type": "boolean"
+              },
+              "unit_price": {
+                "type": "number"
+              },
+              "unit_shipping_price": {
+                "type": "number"
+              }
+            }
+          },
+          "cartSummary": {
+            "type": "object",
+            "properties": {
+              "cartId": {
+                "type": "string"
+              },
+              "item_count": {
+                "type": "number"
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_4"
+      ]
+    },
+    {
+      "name": "addOfferToCart",
+      "description": "Add a marketplace offer (e.g., used) to the cart. Creates a cart if none exists.",
+      "parameters": [
+        {
+          "name": "offerId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "MarketplaceOffer",
+            "displayField": "id",
+            "valueField": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": false,
+          "default": 1
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "addedItem": {
+            "type": "object",
+            "properties": {
+              "cart_item_id": {
+                "type": "string"
+              },
+              "offer_id": {
+                "type": "string"
+              },
+              "book_id": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "number"
+              },
+              "is_preorder": {
+                "type": "boolean"
+              },
+              "unit_price": {
+                "type": "number"
+              },
+              "unit_shipping_price": {
+                "type": "number"
+              }
+            }
+          },
+          "cartSummary": {
+            "type": "object",
+            "properties": {
+              "cartId": {
+                "type": "string"
+              },
+              "item_count": {
+                "type": "number"
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_3"
+      ]
+    },
+    {
+      "name": "getCart",
+      "description": "Get the full cart with line items, prices, shipping charges on offers, and totals.",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "cartId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cart_item_id": {
+                  "type": "string"
+                },
+                "book_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "author_name": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "enum",
+                  "values": [
+                    "paperback",
+                    "hardcover",
+                    "board_book"
+                  ]
+                },
+                "is_marketplace_offer": {
+                  "type": "boolean"
+                },
+                "offer_id": {
+                  "type": "string"
+                },
+                "offer_condition": {
+                  "type": "enum",
+                  "values": [
+                    "new",
+                    "like_new",
+                    "very_good",
+                    "good",
+                    "acceptable"
+                  ]
+                },
+                "is_preorder": {
+                  "type": "boolean"
+                },
+                "unit_price": {
+                  "type": "number"
+                },
+                "unit_shipping_price": {
+                  "type": "number"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "line_subtotal": {
+                  "type": "number"
+                },
+                "line_shipping_total": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          },
+          "item_count": {
+            "type": "number"
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_1",
+        "task_2",
+        "task_3",
+        "task_4"
+      ]
+    },
+    {
+      "name": "updateCartItemQuantity",
+      "description": "Update the quantity for a specific cart item (set to an explicit value).",
+      "parameters": [
+        {
+          "name": "cartItemId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "CartItem",
+            "displayField": "id",
+            "valueField": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "cart": {
+            "type": "object",
+            "properties": {
+              "cartId": {
+                "type": "string"
+              },
+              "item_count": {
+                "type": "number"
+              },
+              "totals": {
+                "type": "object",
+                "properties": {
+                  "subtotal": {
+                    "type": "number"
+                  },
+                  "shipping_total": {
+                    "type": "number"
+                  },
+                  "grand_total": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_4"
+      ]
+    },
+    {
+      "name": "removeCartItem",
+      "description": "Remove a cart item entirely.",
+      "parameters": [
+        {
+          "name": "cartItemId",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "CartItem",
+            "displayField": "id",
+            "valueField": "id"
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "cartSummary": {
+            "type": "object",
+            "properties": {
+              "cartId": {
+                "type": "string"
+              },
+              "item_count": {
+                "type": "number"
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": []
+    },
+    {
+      "name": "startGuestCheckout",
+      "description": "Begin checkout as guest from the current cart. Creates an Order linked to the cart and sets status to checkout_started.",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "checkout_started",
+                  "shipping_info_provided",
+                  "shipping_selected",
+                  "payment_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "checkout_mode": {
+                "type": "enum",
+                "values": [
+                  "guest"
+                ]
+              },
+              "cartId": {
+                "type": "string"
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_2",
+        "task_4"
+      ]
+    },
+    {
+      "name": "getCheckoutState",
+      "description": "Get the active order and its current state during checkout.",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "checkout_started",
+                  "shipping_info_provided",
+                  "shipping_selected",
+                  "payment_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "checkout_mode": {
+                "type": "enum",
+                "values": [
+                  "guest"
+                ]
+              },
+              "shipping_first_name": {
+                "type": "string"
+              },
+              "shipping_last_name": {
+                "type": "string"
+              },
+              "shipping_address1": {
+                "type": "string"
+              },
+              "shipping_address2": {
+                "type": "string"
+              },
+              "shipping_city": {
+                "type": "string"
+              },
+              "shipping_state": {
+                "type": "string"
+              },
+              "shipping_postal_code": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "shipping_method_code": {
+                "type": "enum",
+                "values": [
+                  "standard",
+                  "expedited",
+                  "two_day"
+                ]
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_2",
+        "task_4"
+      ]
+    },
+    {
+      "name": "submitShippingInfo",
+      "description": "Submit guest shipping and contact information during checkout.",
+      "parameters": [
+        {
+          "name": "shipping",
+          "type": "object",
+          "required": true,
+          "properties": {
+            "first_name": {
+              "type": "string"
+            },
+            "last_name": {
+              "type": "string"
+            },
+            "address1": {
+              "type": "string"
+            },
+            "address2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "checkout_started",
+                  "shipping_info_provided",
+                  "shipping_selected",
+                  "payment_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "shipping_first_name": {
+                "type": "string"
+              },
+              "shipping_last_name": {
+                "type": "string"
+              },
+              "shipping_address1": {
+                "type": "string"
+              },
+              "shipping_address2": {
+                "type": "string"
+              },
+              "shipping_city": {
+                "type": "string"
+              },
+              "shipping_state": {
+                "type": "string"
+              },
+              "shipping_postal_code": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_2"
+      ]
+    },
+    {
+      "name": "getAvailableShippingMethods",
+      "description": "Get selectable shipping methods for the current order.",
+      "parameters": [],
+      "returns": {
+        "type": "array",
+        "items": "ShippingMethod"
+      },
+      "relatedTasks": [
+        "task_2"
+      ]
+    },
+    {
+      "name": "selectShippingMethod",
+      "description": "Select a shipping method for the current order and update totals.",
+      "parameters": [
+        {
+          "name": "shippingMethodCode",
+          "type": "string",
+          "required": true,
+          "entityReference": {
+            "entity": "ShippingMethod",
+            "displayField": "name",
+            "valueField": "code"
+          }
+        }
+      ],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "checkout_started",
+                  "shipping_info_provided",
+                  "shipping_selected",
+                  "payment_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              },
+              "shipping_method_code": {
+                "type": "enum",
+                "values": [
+                  "standard",
+                  "expedited",
+                  "two_day"
+                ]
+              },
+              "subtotal": {
+                "type": "number"
+              },
+              "shipping_total": {
+                "type": "number"
+              },
+              "grand_total": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_2"
+      ]
+    },
+    {
+      "name": "continueToPayment",
+      "description": "Advance checkout from shipping method step to the payment step (no payment capture required for tasks).",
+      "parameters": [],
+      "returns": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "enum",
+                "values": [
+                  "payment_pending",
+                  "completed",
+                  "cancelled"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "relatedTasks": [
+        "task_2"
+      ]
+    }
+  ],
+  "helperFunctions": [
+    {
+      "name": "_getOrCreateCart",
+      "description": "Internal helper to load the single-user cart from local storage or create a new one.",
+      "visibility": "private"
+    },
+    {
+      "name": "_recalculateCartTotals",
+      "description": "Internal helper to recompute subtotal, shipping_total, and grand_total for the cart.",
+      "visibility": "private"
+    },
+    {
+      "name": "_getActiveOrder",
+      "description": "Internal helper to get or create the active checkout order linked to the current cart.",
+      "visibility": "private"
+    },
+    {
+      "name": "_applySearchFilters",
+      "description": "Internal helper to apply search/category filters and sorting to a book result set.",
+      "visibility": "private"
+    },
+    {
+      "name": "_applyOfferFilters",
+      "description": "Internal helper to apply condition filters and sorting to a book's marketplace offers.",
+      "visibility": "private"
+    },
+    {
+      "name": "_updateOrderTotals",
+      "description": "Internal helper to recompute order totals from cart totals and selected shipping method.",
+      "visibility": "private"
+    }
+  ]
+}

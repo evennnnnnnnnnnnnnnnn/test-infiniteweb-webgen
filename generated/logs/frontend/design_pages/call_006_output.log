@@ -1,0 +1,168 @@
+[2026-03-28 15:02:24] LLM Call Output
+================================================================================
+{
+  "title": "Cart",
+  "description": "Shows all items currently in the cart (store and marketplace offers), lets users adjust quantities or remove items, displays per-line shipping for offers and cart totals, and provides a Proceed to Checkout action.",
+  "page_functionality": {
+    "core_features": [
+      "Load and display top navigation categories using getTopCategories for consistent site navigation.",
+      "Show header mini-cart summary (item count and totals) using getCartSummary and keep it in sync after cart changes.",
+      "Render the full cart with line items (store-sold and marketplace offers) using getCart, including title, author, format, condition (if an offer), preorder status, unit price, unit shipping, quantity, line subtotal, and line shipping total.",
+      "Provide per-item quantity adjustment with validation (minimum 1) using updateCartItemQuantity; refresh cart and header summary on success.",
+      "Provide per-item removal using removeCartItem; refresh cart and header summary on success.",
+      "Display live-calculated cart totals (subtotal, shipping_total, grand_total) from getCart; no client-side recompute.",
+      "Support an empty-cart state when item_count is 0; encourage navigation via top categories.",
+      "Proceed to checkout via navigation to checkout.html?step=start."
+    ],
+    "user_workflows": [
+      "Page load: Fetch getTopCategories (for header navigation), getCart (for items and totals), and getCartSummary (for header cart icon) in parallel. If getCart.item_count is 0, show the empty-cart state; otherwise, show items and totals.",
+      "Adjust quantity: User clicks +/− or edits the quantity input, then clicks Update. The page calls updateCartItemQuantity(cartItemId, quantity). On success, re-fetch getCart and getCartSummary and update the UI. If a URL param highlightItem is present or set by this action, scroll to and highlight that item row.",
+      "Remove item: User clicks Remove on a line item, confirms the action, and the page calls removeCartItem(cartItemId). On success, re-fetch getCart and getCartSummary and update the UI. If the last item is removed, switch to the empty-cart state.",
+      "Proceed to Checkout: User clicks Proceed to Checkout. Navigate to checkout.html?step=start.",
+      "Return from add-to-cart: If navigated with a ref=add_to_cart URL param and optional highlightItem=<cart_item_id>, the page shows a transient success banner and scrolls to/highlights the specified item row."
+    ],
+    "interactions": [
+      "Click top navigation category: Navigates to category listings (e.g., category.html?code={category.code}); categories are sourced from getTopCategories.",
+      "Edit quantity field: User types an integer >= 1; invalid entries disable the Update button and show inline validation.",
+      "Click +/− buttons: Immediately updates the quantity field; clicking Update triggers updateCartItemQuantity.",
+      "Submit quantity update (onSubmit or Enter key): Calls updateCartItemQuantity(cartItemId, quantity), disables controls while pending, then refreshes data and shows a success or error message based on the response.",
+      "Click Remove: Opens a confirm prompt; on confirm, calls removeCartItem(cartItemId), disables controls while pending, then refreshes data and shows a success or error message.",
+      "Click book title or image: Navigates to product.html?id={book_id} for product details.",
+      "Click Proceed to Checkout: Navigates to checkout.html?step=start."
+    ],
+    "state_logic": "The page does not require incoming params to load; however, optional URL parameters control transient state. highlightItem=<cart_item_id>: on load or after actions, the matching row is scrolled into view and visually highlighted; removing or changing this param removes the highlight. ref=add_to_cart: shows a transient 'Added to cart' message on load. action=qty_updated|removed with item=<cart_item_id>: set by the page after successful updates/removals to drive inline notifications and restore focus; cleared on dismiss or after a short timeout. No cart data is stored in localStorage; state is driven by URL parameters and live API calls. After any cart mutation, the page re-fetches getCart and getCartSummary to ensure authoritative pricing and counts."
+  },
+  "components": [
+    {
+      "id": "top-categories-nav",
+      "type": "category-nav",
+      "functionality": "Renders top-level site categories in the header for navigation.",
+      "data_binding": ["Category via getTopCategories"],
+      "event_handlers": [
+        "onLoad: call getTopCategories() and render category links",
+        "onClick(category): navigate to category.html?code={category.code}"
+      ]
+    },
+    {
+      "id": "header-mini-cart-summary",
+      "type": "mini-cart-summary",
+      "functionality": "Displays a compact cart summary in the header (item count and totals). Keeps in sync after cart updates/removals.",
+      "data_binding": ["Cart via getCartSummary"],
+      "event_handlers": [
+        "onLoad: call getCartSummary() and render item_count and totals",
+        "onCartChanged: re-call getCartSummary() after any cart mutation to refresh"
+      ]
+    },
+    {
+      "id": "cart-container",
+      "type": "data-container",
+      "functionality": "Orchestrates loading and rendering of the cart view including items, totals, and empty state.",
+      "data_binding": ["Cart, CartItem via getCart"],
+      "event_handlers": [
+        "onLoad: call getCart(); if item_count == 0, render empty state; else render items and totals",
+        "onCartChanged: re-call getCart() to refresh items and totals after quantity updates/removals",
+        "onParamChange(highlightItem|ref|action|item): apply highlight, banners, or focus to the relevant row"
+      ]
+    },
+    {
+      "id": "cart-line-items",
+      "type": "cart-line-items",
+      "functionality": "Lists all cart items, including store and marketplace offer lines, showing unit price, unit shipping, quantity, line subtotal, and line shipping total.",
+      "data_binding": ["CartItem from getCart.items", "Book fields exposed by getCart (title, author_name, format)", "MarketplaceOffer fields exposed by getCart (offer_condition)"],
+      "event_handlers": [
+        "onMount: read URL param highlightItem and apply row highlight if matched",
+        "onClickTitle(book_id): navigate to product.html?id={book_id}",
+        "onItemFocus(cart_item_id): update URL param highlightItem={cart_item_id}"
+      ]
+    },
+    {
+      "id": "cart-item-row",
+      "type": "cart-item",
+      "functionality": "Represents a single cart line item with marketplace labeling when applicable and preorder status.",
+      "data_binding": [
+        "CartItem fields: cart_item_id, is_preorder, quantity, unit_price, unit_shipping_price, line_subtotal, line_shipping_total",
+        "Offer fields (if is_marketplace_offer): offer_id, offer_condition"
+      ],
+      "event_handlers": [
+        "onRender: conditionally show 'Marketplace' and condition if is_marketplace_offer is true",
+        "onRender: conditionally show 'Pre-order' badge if is_preorder is true"
+      ]
+    },
+    {
+      "id": "quantity-update-form",
+      "type": "update-quantity-form",
+      "functionality": "Lets the user change the quantity for a cart item, validating input and submitting updates.",
+      "data_binding": ["CartItem.quantity from getCart.items", "Cart.totals via re-fetch after update"],
+      "event_handlers": [
+        "onChange(quantityInput): validate integer >= 1; enable Update button only if valid and different from current",
+        "onClickIncrement: increase quantity input by 1",
+        "onClickDecrement: decrease quantity input by 1 (not below 1)",
+        "onSubmit: call updateCartItemQuantity(cartItemId, quantity); while pending disable controls",
+        "onSuccess(response): if response.success, dispatch onCartChanged (refresh getCart and getCartSummary), update URL params action=qty_updated&item={cartItemId}&highlightItem={cartItemId}",
+        "onError(response): show response.message; keep previous quantity value; re-enable controls"
+      ]
+    },
+    {
+      "id": "remove-item-button",
+      "type": "remove-item-action",
+      "functionality": "Removes a cart item entirely from the cart.",
+      "data_binding": ["CartItem.id from getCart.items"],
+      "event_handlers": [
+        "onClick: show confirm dialog",
+        "onConfirm: call removeCartItem(cartItemId); disable controls while pending",
+        "onSuccess(response): if response.success, dispatch onCartChanged (refresh getCart and getCartSummary), update URL params action=removed&item={cartItemId}",
+        "onError(response): show response.message; re-enable controls"
+      ]
+    },
+    {
+      "id": "cart-totals-panel",
+      "type": "cart-totals",
+      "functionality": "Displays subtotal, shipping_total, and grand_total as returned by getCart.",
+      "data_binding": ["Cart.totals.subtotal", "Cart.totals.shipping_total", "Cart.totals.grand_total from getCart"],
+      "event_handlers": [
+        "onLoad: render totals from getCart.totals",
+        "onCartChanged: re-render totals from refreshed getCart.totals"
+      ]
+    },
+    {
+      "id": "checkout-button",
+      "type": "navigation-cta",
+      "functionality": "Starts the checkout process.",
+      "data_binding": ["Cart.item_count from getCart to disable CTA if empty"],
+      "event_handlers": [
+        "onClick: navigate to checkout.html?step=start"
+      ]
+    },
+    {
+      "id": "empty-cart-state",
+      "type": "empty-state",
+      "functionality": "Shown when the cart has no items; prompts the user to continue shopping using categories.",
+      "data_binding": ["Cart.item_count from getCart", "Category via getTopCategories for navigation links"],
+      "event_handlers": [
+        "onLoad: if getCart.item_count == 0, display empty state",
+        "onClickCategory(category): navigate to category.html?code={category.code}"
+      ]
+    },
+    {
+      "id": "sticky-totals-footer",
+      "type": "sticky-summary",
+      "functionality": "On small screens, persistently displays cart grand total and a Proceed to Checkout CTA.",
+      "data_binding": ["Cart.totals.grand_total from getCart", "Cart.item_count from getCart"],
+      "event_handlers": [
+        "onCartChanged: refresh grand total",
+        "onClick: navigate to checkout.html?step=start"
+      ]
+    },
+    {
+      "id": "action-notification",
+      "type": "inline-banner",
+      "functionality": "Shows transient success or error messages after quantity updates, removals, or when arriving from add-to-cart.",
+      "data_binding": ["Messages from updateCartItemQuantity/removeCartItem responses", "URL params: ref, action, item"],
+      "event_handlers": [
+        "onLoad: if ref=add_to_cart or action present, show contextual banner",
+        "onDismiss: remove action-related URL params and hide banner"
+      ]
+    }
+  ]
+}
+================================================================================

@@ -1,0 +1,135 @@
+[2026-03-28 15:02:16] LLM Call Output
+================================================================================
+{
+  "title": "Product Detail",
+  "description": "Displays a book’s details with quantity selection and add-to-cart for store-sold items, and an in-page 'Used & New' buying options panel for marketplace offers with condition filters and sorting. Includes breadcrumb navigation back to categories and a header cart summary.",
+  "page_functionality": {
+    "core_features": [
+      "Load and display product information including title, author, format, rating, price, availability, shipping eligibility, image, and description using getProductDetails",
+      "Show breadcrumb path for the product category using getProductBreadcrumb with navigation to category.html",
+      "Header navigation of top categories using getTopCategories",
+      "Header cart icon and mini-summary using getCartSummary, updated after cart actions",
+      "Quantity selector and Add to Cart for store-sold items using addBookToCart (supports pre-order availability)",
+      "Toggleable 'Used & New' / 'See all buying options' panel that, when open, loads filter and sort controls via getOfferFilterOptions",
+      "Within the offers panel: filter marketplace offers by condition and sort by total price or item price using getMarketplaceOffers",
+      "Add to Cart from a selected marketplace offer using addOfferToCart, displaying item + shipping total",
+      "Navigate back to results via browser back or via breadcrumb to category.html"
+    ],
+    "user_workflows": [
+      "Open Product Detail: Page reads id from URL, fetches product via getProductDetails and breadcrumb via getProductBreadcrumb. Header loads getTopCategories and getCartSummary. If offerCondition or offerSort are present in the URL, the offers panel auto-opens, loads getOfferFilterOptions, and then fetches offers via getMarketplaceOffers.",
+      "Add Store-Sold Book to Cart: User selects a quantity and clicks Add to Cart. Page calls addBookToCart(bookId, quantity). On success, updates header cart summary from response.cartSummary, shows a confirmation toast with 'View Cart', and keeps the user on product.html.",
+      "Open Buying Options: User clicks 'Used & New' / 'See all buying options'. Page opens the panel, fetches getOfferFilterOptions, determines sort (URL offerSort or default from getOfferFilterOptions), and applies condition from URL offerCondition if present. It then calls getMarketplaceOffers to list offers.",
+      "Filter and Sort Offers: User selects a condition in the filter bar and/or a sort option. Page updates URL parameters offerCondition and/or offerSort, resets offers pagination to first page, and reloads offers using getMarketplaceOffers.",
+      "Add Marketplace Offer to Cart: User selects a quantity on an offer row and clicks 'Add to Cart'. Page calls addOfferToCart(offerId, quantity). On success, updates header cart summary using response.cartSummary and shows confirmation toast.",
+      "Navigate via Breadcrumb: User clicks a breadcrumb category node to return to category.html with categoryId taken from the breadcrumb node’s code."
+    ],
+    "interactions": [
+      "On page load (onInit): parse URL (id, offerCondition, offerSort), fetch product details and breadcrumb, load header categories and cart summary. If offerCondition or offerSort exist, auto-open the offers panel and hydrate it.",
+      "Quantity selection change: updates internal quantity state for add-to-cart forms; validates to a positive integer.",
+      "Add to Cart (store item) click: disabled if availability is out_of_stock; enabled otherwise. Calls addBookToCart. Handles success and error, updates header cart via returned cartSummary.",
+      "Open/Close Buying Options panel: toggles visibility. When opened, ensure filter/sort options are loaded and offers are fetched. When closed, UI state remains; URL parameters persist until changed.",
+      "Condition filter change in offers panel: updates URL offerCondition, resets internal offers page to 1, re-fetches offers with the selected filter.",
+      "Sort change in offers panel: updates URL offerSort, resets internal offers page to 1, re-fetches offers with the selected sort.",
+      "Offers pagination next/prev or load-more: updates internal page state and re-fetches offers (URL parameters remain unchanged).",
+      "Add to Cart (offer row) click: calls addOfferToCart(offerId, quantity). On success, update header cart summary using returned cartSummary and show confirmation toast.",
+      "Header cart icon click: navigates to cart.html.",
+      "Breadcrumb category click: navigates to category.html?categoryId={breadcrumb.code}.",
+      "Browser back/forward: controller re-reads URL offerCondition and offerSort, updates offers panel state accordingly, and re-fetches offers if the panel is open or if URL params indicate it should be open."
+    ],
+    "state_logic": "URL parameter id is required to fetch and render the product. If id is missing or invalid, the page shows an error state and disables purchase actions. URL parameter offerCondition (if present) pre-selects the offers panel condition filter and auto-opens the panel. URL parameter offerSort (if present) sets the offers panel sort option and auto-opens the panel. If offerSort is absent, the panel uses defaultSort returned by getOfferFilterOptions. Changing offers filters or sorting updates the URL query to maintain state across reloads and deep links. Pagination within offers is maintained as internal component state and is reset to the first page whenever offerCondition or offerSort changes. After add-to-cart operations, the header cart summary is updated using the cartSummary returned by addBookToCart/addOfferToCart; no additional URL parameters are introduced."
+  },
+  "components": [
+    {
+      "id": "page-controller",
+      "type": "controller",
+      "functionality": "Parses URL parameters, orchestrates initial data fetches, coordinates offers panel state with URL params, and listens to history changes.",
+      "data_binding": ["getProductDetails", "getProductBreadcrumb", "getTopCategories", "getCartSummary", "getOfferFilterOptions", "getMarketplaceOffers", "Book", "Category", "MarketplaceOffer", "Cart"],
+      "event_handlers": ["onInit", "onUrlChange", "onError"]
+    },
+    {
+      "id": "top-nav-categories",
+      "type": "nav",
+      "functionality": "Renders top-level categories in the site header.",
+      "data_binding": ["getTopCategories", "Category"],
+      "event_handlers": ["onClickCategory"]
+    },
+    {
+      "id": "header-cart-summary",
+      "type": "cart-icon",
+      "functionality": "Displays current cart item count and totals in the header. Updates after cart operations.",
+      "data_binding": ["getCartSummary", "Cart"],
+      "event_handlers": ["onClick", "onCartUpdated"]
+    },
+    {
+      "id": "product-breadcrumb",
+      "type": "breadcrumb",
+      "functionality": "Shows breadcrumb path for the current product, enabling navigation to category pages.",
+      "data_binding": ["getProductBreadcrumb", "Category"],
+      "event_handlers": ["onClickCrumb"]
+    },
+    {
+      "id": "product-hero",
+      "type": "product-header",
+      "functionality": "Displays product title, author, image, rating, review count, format, publication date, and ISBN from product details.",
+      "data_binding": ["getProductDetails", "Book", "Author"],
+      "event_handlers": []
+    },
+    {
+      "id": "purchase-box",
+      "type": "add-to-cart-form",
+      "functionality": "Shows price, shipping eligibility flag, availability state, quantity selector, and Add to Cart for the store-sold item (supports pre-order). Disables when out_of_stock.",
+      "data_binding": ["getProductDetails", "addBookToCart", "Cart"],
+      "event_handlers": ["onQuantityChange", "onSubmit", "onAddToCartSuccess", "onAddToCartError"]
+    },
+    {
+      "id": "buying-options-trigger",
+      "type": "button",
+      "functionality": "Opens the in-page 'Used & New' / 'See all buying options' panel when marketplace_offers_available is true.",
+      "data_binding": ["getProductDetails"],
+      "event_handlers": ["onClick"]
+    },
+    {
+      "id": "offers-panel",
+      "type": "panel",
+      "functionality": "Container for marketplace offers. Initializes filter and sort from URL or defaults. Requests offers and displays results with pagination and add-to-cart per offer.",
+      "data_binding": ["getOfferFilterOptions", "getMarketplaceOffers", "MarketplaceOffer", "Seller", "Cart"],
+      "event_handlers": ["onOpen", "onClose", "onApplyFilters", "onSortChange", "onPageChange", "onAddOfferToCartSuccess", "onAddOfferToCartError"]
+    },
+    {
+      "id": "offers-filterbar",
+      "type": "filter-bar",
+      "functionality": "Displays condition filter options and sort dropdown, sourced from getOfferFilterOptions; reflects and updates URL params offerCondition and offerSort.",
+      "data_binding": ["getOfferFilterOptions"],
+      "event_handlers": ["onConditionSelect", "onSortSelect"]
+    },
+    {
+      "id": "offers-list",
+      "type": "list",
+      "functionality": "Lists marketplace offers with seller info, condition, item price, shipping price, and total price. Each row includes quantity control and Add to Cart.",
+      "data_binding": ["getMarketplaceOffers", "MarketplaceOffer", "Seller"],
+      "event_handlers": ["onAddToCart", "onQuantityChange", "onNextPage", "onPrevPage", "onLoadMore"]
+    },
+    {
+      "id": "offer-row",
+      "type": "list-item",
+      "functionality": "Represents a single offer with computed total price and an Add to Cart action for that offer.",
+      "data_binding": ["getMarketplaceOffers", "MarketplaceOffer", "Seller"],
+      "event_handlers": ["onAddToCart", "onQuantityChange"]
+    },
+    {
+      "id": "offers-pagination",
+      "type": "pagination",
+      "functionality": "Shows current page, total results, and next/previous controls based on getMarketplaceOffers.pagination.",
+      "data_binding": ["getMarketplaceOffers"],
+      "event_handlers": ["onPageChange"]
+    },
+    {
+      "id": "add-to-cart-toast",
+      "type": "notification",
+      "functionality": "Shows a confirmation message after adding to cart, with a 'View Cart' quick action.",
+      "data_binding": ["addBookToCart", "addOfferToCart", "Cart"],
+      "event_handlers": ["onShow", "onDismiss", "onClickViewCart"]
+    }
+  ]
+}
+================================================================================

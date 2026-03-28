@@ -1,0 +1,2421 @@
+[2026-03-28 14:58:19] LLM Call Input
+================================================================================
+
+You are a web architect. Design complete website architecture based on user tasks and interfaces.
+
+Website Type: online_bookstore_website
+Maximum Pages: 5
+
+User Tasks:
+[
+  {
+    "name": "Add 3 paperback mystery novels under $15 with 4+ stars and free shipping to cart",
+    "description": "Search for mystery novels, filter to Paperback format with max price $15, 4+ star rating, and Free Shipping, then sort by lowest price and add the first three results to the cart.",
+    "steps": [
+      "Navigate to the website homepage",
+      "Click the search bar in the header",
+      "Type \"mystery novel\" in the search field and press Enter",
+      "In the filters sidebar, select Format = \"Paperback\", set Maximum Price = 15, check \"Customer Rating: 4 stars & up\", and check \"Free Shipping\"",
+      "Open the sort dropdown and select \"Price - Low to High\"",
+      "Click the first product card in the sorted results to open its details page and click \"Add to Cart\"",
+      "Use the browser back button to return to results, click the second product card, and click \"Add to Cart\"",
+      "Return to results, click the third product card, click \"Add to Cart\", then click the cart icon to open the cart page"
+    ]
+  },
+  {
+    "name": "Pre-order the cheapest hardcover sci-fi releasing in the next 30 days for $30 or less (quantity 2) and select Standard Shipping",
+    "description": "Find science fiction hardcovers available for pre-order that release within the next 30 days, cap price at $30, sort by lowest price, add the cheapest title with quantity 2 to the cart, and proceed through guest checkout to select Standard Shipping.",
+    "steps": [
+      "Navigate to the website homepage",
+      "Click the search bar and type \"science fiction hardcover\", then press Enter",
+      "In the filters, set Availability = \"Pre-order\", Format = \"Hardcover\", Publication Date = \"Next 30 days\", and Maximum Price = 30",
+      "Open the sort dropdown and select \"Price - Low to High\"",
+      "Click the first product in the results to open its details page",
+      "On the product page, set Quantity = 2 and click \"Add to Cart\"",
+      "Click the cart icon and then click the \"Checkout\" button",
+      "On the checkout page, select \"Checkout as Guest\"",
+      "Fill the shipping form with: First Name = \"Alex\", Last Name = \"Rivera\", Street Address = \"123 Market St\", City = \"San Francisco\", State = \"CA\", ZIP = \"94107\", Email = \"alex.rivera@example.com\", Phone = \"555-0101\", then click \"Continue\"",
+      "On the Shipping Method step, select \"Standard Shipping\" and click \"Continue to Payment\""
+    ]
+  },
+  {
+    "name": "Buy the cheapest used 'Very Good' copy of 'The Hobbit' with total price (item + shipping) \u2264 $12",
+    "description": "Search for 'The Hobbit' by J.R.R. Tolkien, open the main product page, view used offers, filter to 'Very Good' condition, sort by lowest total price (item + shipping), and add the first offer at or under $12 to the cart.",
+    "steps": [
+      "Navigate to the website homepage",
+      "Click the search box, type \"The Hobbit\", and press Enter",
+      "Click the product titled \"The Hobbit\" by J.R.R. Tolkien to open its details page",
+      "Click the \"Used & New\" or \"See all buying options\" link",
+      "In the offers panel, set Condition filter = \"Very Good\"",
+      "Open the sort menu and select \"Price + Shipping: Lowest\"",
+      "Click the \"Add to Cart\" button on the first offer with total price (item + shipping) at or under $12.00",
+      "Click the cart icon to view the cart"
+    ]
+  },
+  {
+    "name": "Reach a $35\u2013$38 subtotal by adding 1 hardcover picture book and 2 different board books under set price caps",
+    "description": "From Children's Books, add exactly 1 hardcover picture book priced under $18 and 2 different board books priced under $10 each, all with 4+ star ratings, so the cart subtotal falls between $35 and $38.",
+    "steps": [
+      "Navigate to the website homepage",
+      "From the top navigation, open \"Books\" and click \"Children's Books\"",
+      "In the sidebar, set Age Range = \"Ages 3\u20135\", click the \"Picture Books\" subcategory, then set Format = \"Hardcover\", Maximum Price = 18, and \"Customer Rating: 4 stars & up\"",
+      "Open the sort menu and select \"Price - Low to High\", click the first product in the list, and click \"Add to Cart\"",
+      "Use the breadcrumb to go back to \"Children's Books\", open the \"Board Books\" subcategory, set Maximum Price = 10, and check \"Customer Rating: 4 stars & up\"",
+      "Scroll and click \"Load More\" once to expand the list",
+      "Click the first board book in the grid, click \"Add to Cart\", go back to results, then click the second board book in the grid and click \"Add to Cart\"",
+      "Click the cart icon to open the cart page",
+      "In the cart, set the quantity selector for each of the three items to \"1\", then click \"Proceed to Checkout\""
+    ]
+  }
+]
+
+Primary Architecture (initial design):
+{
+  "all_pages": [
+    {
+      "name": "Home",
+      "filename": "index.html"
+    },
+    {
+      "name": "Search & Category Results",
+      "filename": "category.html"
+    },
+    {
+      "name": "Product Detail",
+      "filename": "product.html"
+    },
+    {
+      "name": "Cart",
+      "filename": "cart.html"
+    },
+    {
+      "name": "Checkout",
+      "filename": "checkout.html"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "filename": "index.html",
+      "description": "Landing page with global search and quick access to key book categories.",
+      "primary_functions": [
+        "Use the global header search bar to find books by keyword and go to results",
+        "Open Books and Children's Books from top navigation",
+        "Access cart via the header cart icon",
+        "View quick links/sections for About, Help, and Policies (footer anchors)"
+      ]
+    },
+    {
+      "name": "Search & Category Results",
+      "filename": "category.html",
+      "description": "Unified listing page for keyword searches and category browsing with filters and sorting.",
+      "primary_functions": [
+        "Display search results or category listings in a product grid",
+        "Apply filters: Format (Paperback, Hardcover, Board Book), Maximum Price, Customer Rating (4 stars & up), Free Shipping",
+        "Apply filters: Availability (including Pre-order) and Publication Date (Next 30 days)",
+        "Children's filters: Age Range (e.g., Ages 3\u20135) and Subcategories (Picture Books, Board Books)",
+        "Open sort dropdown and select options including Price - Low to High",
+        "Click a product card to open the Product Detail page",
+        "Use breadcrumb to navigate back to parent (e.g., Children's Books)",
+        "Load more results with a 'Load More' control"
+      ]
+    },
+    {
+      "name": "Product Detail",
+      "filename": "product.html",
+      "description": "Detailed page for a specific book with purchasing and offer options.",
+      "primary_functions": [
+        "View book details (title, author, format, rating, price, shipping eligibility)",
+        "Set Quantity and click Add to Cart (supports pre-order items)",
+        "Open 'Used & New' / 'See all buying options' panel within the page",
+        "In the buying options panel: filter by Condition (e.g., Very Good) and sort by Price + Shipping: Lowest",
+        "Add to Cart from a selected marketplace offer (shows total price = item + shipping)",
+        "Navigate back to results via browser back or breadcrumb"
+      ]
+    },
+    {
+      "name": "Cart",
+      "filename": "cart.html",
+      "description": "Shopping cart overview with item management and order subtotal.",
+      "primary_functions": [
+        "View items added from product pages or offers",
+        "Adjust quantity per item (including setting quantity to 1) and remove items",
+        "See line prices, any shipping charges on offers, and cart subtotal",
+        "Click Proceed to Checkout to start checkout"
+      ]
+    },
+    {
+      "name": "Checkout",
+      "filename": "checkout.html",
+      "description": "Guest checkout flow for shipping details and shipping method selection.",
+      "primary_functions": [
+        "Select Checkout as Guest",
+        "Fill shipping form: First Name, Last Name, Street Address, City, State, ZIP, Email, Phone",
+        "Choose a Shipping Method (e.g., Standard Shipping) and continue",
+        "Continue to Payment (payment step not required for tasks)"
+      ]
+    }
+  ],
+  "header_links": [
+    {
+      "text": "Home",
+      "url": "index.html",
+      "description": "Homepage"
+    },
+    {
+      "text": "Books",
+      "url": "category.html?categoryId=books",
+      "description": "All books"
+    },
+    {
+      "text": "Children's Books",
+      "url": "category.html?categoryId=children",
+      "description": "Children's books category"
+    },
+    {
+      "text": "Science Fiction",
+      "url": "category.html?categoryId=science_fiction",
+      "description": "Science fiction category"
+    },
+    {
+      "text": "Mystery & Thriller",
+      "url": "category.html?categoryId=mystery_thriller",
+      "description": "Mystery and thriller category"
+    },
+    {
+      "text": "Cart",
+      "url": "cart.html",
+      "description": "View cart"
+    }
+  ],
+  "footer_links": [
+    {
+      "text": "About",
+      "url": "index.html#about",
+      "description": "About the bookstore"
+    },
+    {
+      "text": "Shipping & Returns",
+      "url": "index.html#shipping_returns",
+      "description": "Shipping speeds, free shipping, and return policy"
+    },
+    {
+      "text": "Help / Contact",
+      "url": "index.html#help",
+      "description": "Customer support and contact info"
+    },
+    {
+      "text": "Privacy Policy",
+      "url": "index.html#privacy_policy",
+      "description": "Data and privacy practices"
+    },
+    {
+      "text": "Terms of Service",
+      "url": "index.html#terms",
+      "description": "Website terms and conditions"
+    }
+  ]
+}
+
+IMPORTANT: Build upon this primary architecture to create the complete detailed architecture.
+Maintain consistency with the page structure and functions defined in the primary architecture.
+CRITICAL: Use EXACTLY the same pages - do not add or remove any pages.
+
+PREDEFINED NAVIGATION LINKS (MUST USE EXACTLY):
+The following navigation links are predefined and MUST be used exactly as specified to ensure consistency with generated data:
+
+Header Links:
+[
+  {
+    "text": "Home",
+    "url": "index.html",
+    "description": "Homepage"
+  },
+  {
+    "text": "Books",
+    "url": "category.html?categoryId=books",
+    "description": "All books"
+  },
+  {
+    "text": "Children's Books",
+    "url": "category.html?categoryId=children",
+    "description": "Children's books category"
+  },
+  {
+    "text": "Science Fiction",
+    "url": "category.html?categoryId=science_fiction",
+    "description": "Science fiction category"
+  },
+  {
+    "text": "Mystery & Thriller",
+    "url": "category.html?categoryId=mystery_thriller",
+    "description": "Mystery and thriller category"
+  },
+  {
+    "text": "Cart",
+    "url": "cart.html",
+    "description": "View cart"
+  }
+]
+
+Footer Links:
+[
+  {
+    "text": "About",
+    "url": "index.html#about",
+    "description": "About the bookstore"
+  },
+  {
+    "text": "Shipping & Returns",
+    "url": "index.html#shipping_returns",
+    "description": "Shipping speeds, free shipping, and return policy"
+  },
+  {
+    "text": "Help / Contact",
+    "url": "index.html#help",
+    "description": "Customer support and contact info"
+  },
+  {
+    "text": "Privacy Policy",
+    "url": "index.html#privacy_policy",
+    "description": "Data and privacy practices"
+  },
+  {
+    "text": "Terms of Service",
+    "url": "index.html#terms",
+    "description": "Website terms and conditions"
+  }
+]
+
+You MUST copy these exact links to your header_links and footer_links output.
+Do NOT modify the URLs or parameters - they are synchronized with the data generation.
+
+Available Interfaces (direct user-facing interfaces):
+[
+  {
+    "name": "getTopCategories",
+    "description": "Get top-level categories for the global navigation (e.g., Books, Children's Books, Science Fiction, Mystery & Thriller).",
+    "parameters": [],
+    "returns": {
+      "type": "array",
+      "items": "Category"
+    },
+    "relatedTasks": [
+      "task_4"
+    ]
+  },
+  {
+    "name": "getCartSummary",
+    "description": "Get a compact summary of the current cart for the header cart icon and mini-cart.",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "cartId": {
+          "type": "string"
+        },
+        "item_count": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shipping_total": {
+          "type": "number"
+        },
+        "grand_total": {
+          "type": "number"
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_3",
+      "task_4"
+    ]
+  },
+  {
+    "name": "getResultsSortOptions",
+    "description": "Get available sort options for search and category results listings.",
+    "parameters": [
+      "context"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "enum",
+                "values": [
+                  "relevance",
+                  "price_low_to_high",
+                  "price_high_to_low",
+                  "rating_high_to_low",
+                  "newest"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "default": {
+          "type": "enum",
+          "values": [
+            "relevance"
+          ],
+          "defaultValue": "relevance"
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_4"
+    ]
+  },
+  {
+    "name": "getSearchFilterOptions",
+    "description": "Get concrete selectable filter options for the search results page.",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "formatOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "paperback",
+                  "hardcover",
+                  "board_book"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "availabilityOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "in_stock",
+                  "pre_order"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "publicationDateRangeOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "any_time",
+                  "last_30_days",
+                  "next_30_days",
+                  "next_90_days",
+                  "this_year",
+                  "next_year"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ratingThresholdOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "enum",
+                "values": [
+                  "4_plus",
+                  "4_5_plus",
+                  "3_plus"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "priceRange": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "defaultValue": 0
+            },
+            "max": {
+              "type": "number",
+              "defaultValue": 200
+            },
+            "step": {
+              "type": "number",
+              "defaultValue": 1
+            }
+          }
+        },
+        "freeShippingToggle": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "defaultValue": {
+              "type": "boolean",
+              "defaultValue": false
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2"
+    ]
+  },
+  {
+    "name": "getCategoryFilterOptions",
+    "description": "Get concrete selectable filter options for a category results page, including children-specific filters when applicable.",
+    "parameters": [
+      "categoryCode"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "formatOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "paperback",
+                  "hardcover",
+                  "board_book"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "availabilityOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "in_stock",
+                  "pre_order"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "publicationDateRangeOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "enum",
+                "values": [
+                  "any_time",
+                  "last_30_days",
+                  "next_30_days",
+                  "next_90_days",
+                  "this_year",
+                  "next_year"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ratingThresholdOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "enum",
+                "values": [
+                  "4_plus",
+                  "4_5_plus",
+                  "3_plus"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "priceRange": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "defaultValue": 0
+            },
+            "max": {
+              "type": "number",
+              "defaultValue": 200
+            },
+            "step": {
+              "type": "number",
+              "defaultValue": 1
+            }
+          }
+        },
+        "freeShippingToggle": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "defaultValue": {
+              "type": "boolean",
+              "defaultValue": false
+            }
+          }
+        },
+        "ageRangeOptions": {
+          "type": "array",
+          "items": {
+            "type": "enum",
+            "values": [
+              "ages_0_2",
+              "ages_3_5",
+              "ages_6_8",
+              "ages_9_12",
+              "teens",
+              "adults"
+            ]
+          }
+        },
+        "childrenSubcategoryOptions": {
+          "type": "array",
+          "items": {
+            "type": "enum",
+            "values": [
+              "picture_books",
+              "board_books"
+            ]
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_4"
+    ]
+  },
+  {
+    "name": "searchBooks",
+    "description": "Search books by keyword with filters, sorting, and pagination for the search results page.",
+    "parameters": [
+      "query",
+      "filters",
+      "sort",
+      "page",
+      "page_size"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "book_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "author_name": {
+                "type": "string"
+              },
+              "format": {
+                "type": "enum",
+                "values": [
+                  "paperback",
+                  "hardcover",
+                  "board_book"
+                ]
+              },
+              "price": {
+                "type": "number"
+              },
+              "availability": {
+                "type": "enum",
+                "values": [
+                  "in_stock",
+                  "pre_order",
+                  "out_of_stock"
+                ]
+              },
+              "publication_date": {
+                "type": "string"
+              },
+              "is_free_shipping_eligible": {
+                "type": "boolean"
+              },
+              "average_rating": {
+                "type": "number"
+              },
+              "review_count": {
+                "type": "number"
+              },
+              "image_url": {
+                "type": "string"
+              },
+              "badges": {
+                "type": "array",
+                "items": {
+                  "type": "enum",
+                  "values": [
+                    "free_shipping",
+                    "pre_order",
+                    "top_rated"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            },
+            "total_results": {
+              "type": "number"
+            },
+            "has_more": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_3"
+    ]
+  },
+  {
+    "name": "listCategoryBooks",
+    "description": "List books within a given category with filters, sorting, and pagination for category results pages.",
+    "parameters": [
+      "categoryCode",
+      "filters",
+      "sort",
+      "page",
+      "page_size"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "book_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "author_name": {
+                "type": "string"
+              },
+              "format": {
+                "type": "enum",
+                "values": [
+                  "paperback",
+                  "hardcover",
+                  "board_book"
+                ]
+              },
+              "price": {
+                "type": "number"
+              },
+              "availability": {
+                "type": "enum",
+                "values": [
+                  "in_stock",
+                  "pre_order",
+                  "out_of_stock"
+                ]
+              },
+              "publication_date": {
+                "type": "string"
+              },
+              "is_free_shipping_eligible": {
+                "type": "boolean"
+              },
+              "average_rating": {
+                "type": "number"
+              },
+              "review_count": {
+                "type": "number"
+              },
+              "image_url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            },
+            "total_results": {
+              "type": "number"
+            },
+            "has_more": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_4"
+    ]
+  },
+  {
+    "name": "getCategoryBreadcrumb",
+    "description": "Get the category breadcrumb path for navigation (e.g., Books > Children's Books > Picture Books).",
+    "parameters": [
+      "categoryCode"
+    ],
+    "returns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_4"
+    ]
+  },
+  {
+    "name": "getProductBreadcrumb",
+    "description": "Get the preferred category breadcrumb path for a product detail page.",
+    "parameters": [
+      "bookId"
+    ],
+    "returns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_3",
+      "task_4"
+    ]
+  },
+  {
+    "name": "getProductDetails",
+    "description": "Get full details for a product detail page, including user-friendly fields.",
+    "parameters": [
+      "bookId"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "book_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "author_id": {
+          "type": "string"
+        },
+        "author_name": {
+          "type": "string"
+        },
+        "format": {
+          "type": "enum",
+          "values": [
+            "paperback",
+            "hardcover",
+            "board_book"
+          ]
+        },
+        "price": {
+          "type": "number"
+        },
+        "availability": {
+          "type": "enum",
+          "values": [
+            "in_stock",
+            "pre_order",
+            "out_of_stock"
+          ]
+        },
+        "publication_date": {
+          "type": "string"
+        },
+        "is_free_shipping_eligible": {
+          "type": "boolean"
+        },
+        "average_rating": {
+          "type": "number"
+        },
+        "review_count": {
+          "type": "number"
+        },
+        "isbn_13": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "marketplace_offers_available": {
+          "type": "boolean"
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_3",
+      "task_4"
+    ]
+  },
+  {
+    "name": "getOfferFilterOptions",
+    "description": "Get concrete selectable filter and sort options for the Used & New (buying options) panel on a product page.",
+    "parameters": [
+      "bookId"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "conditionOptions": {
+          "type": "array",
+          "items": {
+            "type": "enum",
+            "values": [
+              "new",
+              "like_new",
+              "very_good",
+              "good",
+              "acceptable"
+            ]
+          }
+        },
+        "sortOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "enum",
+                "values": [
+                  "price_plus_shipping_lowest",
+                  "price_plus_shipping_highest",
+                  "price_only_lowest",
+                  "price_only_highest"
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "defaultSort": {
+          "type": "enum",
+          "values": [
+            "price_plus_shipping_lowest"
+          ],
+          "defaultValue": "price_plus_shipping_lowest"
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_3"
+    ]
+  },
+  {
+    "name": "getMarketplaceOffers",
+    "description": "List marketplace offers for a specific book with condition filters, sorting, and pagination.",
+    "parameters": [
+      "bookId",
+      "filters",
+      "sort",
+      "page",
+      "page_size"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "offers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "offer_id": {
+                "type": "string"
+              },
+              "book_id": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "enum",
+                "values": [
+                  "new",
+                  "like_new",
+                  "very_good",
+                  "good",
+                  "acceptable"
+                ]
+              },
+              "price": {
+                "type": "number"
+              },
+              "shipping_price": {
+                "type": "number"
+              },
+              "total_price": {
+                "type": "number"
+              },
+              "seller": {
+                "type": "object",
+                "properties": {
+                  "seller_id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "rating": {
+                    "type": "number"
+                  },
+                  "ratings_count": {
+                    "type": "number"
+                  }
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pagination": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "number"
+            },
+            "page_size": {
+              "type": "number"
+            },
+            "total_results": {
+              "type": "number"
+            },
+            "has_more": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_3"
+    ]
+  },
+  {
+    "name": "addBookToCart",
+    "description": "Add a new (store-sold) book to the cart. Creates a cart if none exists. Also marks item as pre-order if the book's availability is pre_order.",
+    "parameters": [
+      "bookId",
+      "quantity"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "addedItem": {
+          "type": "object",
+          "properties": {
+            "cart_item_id": {
+              "type": "string"
+            },
+            "book_id": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "is_preorder": {
+              "type": "boolean"
+            },
+            "unit_price": {
+              "type": "number"
+            },
+            "unit_shipping_price": {
+              "type": "number"
+            }
+          }
+        },
+        "cartSummary": {
+          "type": "object",
+          "properties": {
+            "cartId": {
+              "type": "string"
+            },
+            "item_count": {
+              "type": "number"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_4"
+    ]
+  },
+  {
+    "name": "addOfferToCart",
+    "description": "Add a marketplace offer (e.g., used) to the cart. Creates a cart if none exists.",
+    "parameters": [
+      "offerId",
+      "quantity"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "addedItem": {
+          "type": "object",
+          "properties": {
+            "cart_item_id": {
+              "type": "string"
+            },
+            "offer_id": {
+              "type": "string"
+            },
+            "book_id": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number"
+            },
+            "is_preorder": {
+              "type": "boolean"
+            },
+            "unit_price": {
+              "type": "number"
+            },
+            "unit_shipping_price": {
+              "type": "number"
+            }
+          }
+        },
+        "cartSummary": {
+          "type": "object",
+          "properties": {
+            "cartId": {
+              "type": "string"
+            },
+            "item_count": {
+              "type": "number"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_3"
+    ]
+  },
+  {
+    "name": "getCart",
+    "description": "Get the full cart with line items, prices, shipping charges on offers, and totals.",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "cartId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cart_item_id": {
+                "type": "string"
+              },
+              "book_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "author_name": {
+                "type": "string"
+              },
+              "format": {
+                "type": "enum",
+                "values": [
+                  "paperback",
+                  "hardcover",
+                  "board_book"
+                ]
+              },
+              "is_marketplace_offer": {
+                "type": "boolean"
+              },
+              "offer_id": {
+                "type": "string"
+              },
+              "offer_condition": {
+                "type": "enum",
+                "values": [
+                  "new",
+                  "like_new",
+                  "very_good",
+                  "good",
+                  "acceptable"
+                ]
+              },
+              "is_preorder": {
+                "type": "boolean"
+              },
+              "unit_price": {
+                "type": "number"
+              },
+              "unit_shipping_price": {
+                "type": "number"
+              },
+              "quantity": {
+                "type": "number"
+              },
+              "line_subtotal": {
+                "type": "number"
+              },
+              "line_shipping_total": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        },
+        "item_count": {
+          "type": "number"
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_1",
+      "task_2",
+      "task_3",
+      "task_4"
+    ]
+  },
+  {
+    "name": "updateCartItemQuantity",
+    "description": "Update the quantity for a specific cart item (set to an explicit value).",
+    "parameters": [
+      "cartItemId",
+      "quantity"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "cart": {
+          "type": "object",
+          "properties": {
+            "cartId": {
+              "type": "string"
+            },
+            "item_count": {
+              "type": "number"
+            },
+            "totals": {
+              "type": "object",
+              "properties": {
+                "subtotal": {
+                  "type": "number"
+                },
+                "shipping_total": {
+                  "type": "number"
+                },
+                "grand_total": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_4"
+    ]
+  },
+  {
+    "name": "removeCartItem",
+    "description": "Remove a cart item entirely.",
+    "parameters": [
+      "cartItemId"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "cartSummary": {
+          "type": "object",
+          "properties": {
+            "cartId": {
+              "type": "string"
+            },
+            "item_count": {
+              "type": "number"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": []
+  },
+  {
+    "name": "startGuestCheckout",
+    "description": "Begin checkout as guest from the current cart. Creates an Order linked to the cart and sets status to checkout_started.",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "enum",
+              "values": [
+                "checkout_started",
+                "shipping_info_provided",
+                "shipping_selected",
+                "payment_pending",
+                "completed",
+                "cancelled"
+              ]
+            },
+            "checkout_mode": {
+              "type": "enum",
+              "values": [
+                "guest"
+              ]
+            },
+            "cartId": {
+              "type": "string"
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_2",
+      "task_4"
+    ]
+  },
+  {
+    "name": "getCheckoutState",
+    "description": "Get the active order and its current state during checkout.",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "enum",
+              "values": [
+                "checkout_started",
+                "shipping_info_provided",
+                "shipping_selected",
+                "payment_pending",
+                "completed",
+                "cancelled"
+              ]
+            },
+            "checkout_mode": {
+              "type": "enum",
+              "values": [
+                "guest"
+              ]
+            },
+            "shipping_first_name": {
+              "type": "string"
+            },
+            "shipping_last_name": {
+              "type": "string"
+            },
+            "shipping_address1": {
+              "type": "string"
+            },
+            "shipping_address2": {
+              "type": "string"
+            },
+            "shipping_city": {
+              "type": "string"
+            },
+            "shipping_state": {
+              "type": "string"
+            },
+            "shipping_postal_code": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "shipping_method_code": {
+              "type": "enum",
+              "values": [
+                "standard",
+                "expedited",
+                "two_day"
+              ]
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_2",
+      "task_4"
+    ]
+  },
+  {
+    "name": "submitShippingInfo",
+    "description": "Submit guest shipping and contact information during checkout.",
+    "parameters": [
+      "shipping"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "enum",
+              "values": [
+                "checkout_started",
+                "shipping_info_provided",
+                "shipping_selected",
+                "payment_pending",
+                "completed",
+                "cancelled"
+              ]
+            },
+            "shipping_first_name": {
+              "type": "string"
+            },
+            "shipping_last_name": {
+              "type": "string"
+            },
+            "shipping_address1": {
+              "type": "string"
+            },
+            "shipping_address2": {
+              "type": "string"
+            },
+            "shipping_city": {
+              "type": "string"
+            },
+            "shipping_state": {
+              "type": "string"
+            },
+            "shipping_postal_code": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_2"
+    ]
+  },
+  {
+    "name": "getAvailableShippingMethods",
+    "description": "Get selectable shipping methods for the current order.",
+    "parameters": [],
+    "returns": {
+      "type": "array",
+      "items": "ShippingMethod"
+    },
+    "relatedTasks": [
+      "task_2"
+    ]
+  },
+  {
+    "name": "selectShippingMethod",
+    "description": "Select a shipping method for the current order and update totals.",
+    "parameters": [
+      "shippingMethodCode"
+    ],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "enum",
+              "values": [
+                "checkout_started",
+                "shipping_info_provided",
+                "shipping_selected",
+                "payment_pending",
+                "completed",
+                "cancelled"
+              ]
+            },
+            "shipping_method_code": {
+              "type": "enum",
+              "values": [
+                "standard",
+                "expedited",
+                "two_day"
+              ]
+            },
+            "subtotal": {
+              "type": "number"
+            },
+            "shipping_total": {
+              "type": "number"
+            },
+            "grand_total": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_2"
+    ]
+  },
+  {
+    "name": "continueToPayment",
+    "description": "Advance checkout from shipping method step to the payment step (no payment capture required for tasks).",
+    "parameters": [],
+    "returns": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "enum",
+              "values": [
+                "payment_pending",
+                "completed",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "relatedTasks": [
+      "task_2"
+    ]
+  }
+]
+
+Data Models:
+[
+  {
+    "name": "Author",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "sort_name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bio",
+        "type": "string",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Category",
+    "fields": [
+      {
+        "name": "code",
+        "type": "enum",
+        "values": [
+          "books",
+          "children",
+          "science_fiction",
+          "mystery_thriller"
+        ],
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "parent_code",
+        "type": "enum",
+        "values": [
+          "books",
+          "children",
+          "science_fiction",
+          "mystery_thriller"
+        ],
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Book",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "authorId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "format",
+        "type": "enum",
+        "values": [
+          "paperback",
+          "hardcover",
+          "board_book"
+        ],
+        "required": true
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "availability",
+        "type": "enum",
+        "values": [
+          "in_stock",
+          "pre_order",
+          "out_of_stock"
+        ],
+        "required": true
+      },
+      {
+        "name": "publication_date",
+        "type": "datetime",
+        "required": true
+      },
+      {
+        "name": "is_free_shipping_eligible",
+        "type": "boolean",
+        "required": true
+      },
+      {
+        "name": "average_rating",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "review_count",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "age_range",
+        "type": "enum",
+        "values": [
+          "ages_0_2",
+          "ages_3_5",
+          "ages_6_8",
+          "ages_9_12",
+          "teens",
+          "adults"
+        ],
+        "required": false
+      },
+      {
+        "name": "children_subcategories",
+        "type": "array",
+        "required": false,
+        "description": "Array of children subcategory enums (if applicable). Values: picture_books, board_books"
+      },
+      {
+        "name": "isbn_13",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "image_url",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "BookCategoryMap",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "bookId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "categoryCode",
+        "type": "enum",
+        "values": [
+          "books",
+          "children",
+          "science_fiction",
+          "mystery_thriller"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "Seller",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "rating",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ratings_count",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "MarketplaceOffer",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "bookId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "sellerId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "condition",
+        "type": "enum",
+        "values": [
+          "new",
+          "like_new",
+          "very_good",
+          "good",
+          "acceptable"
+        ],
+        "required": true
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "shipping_price",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "total_price",
+        "type": "number",
+        "required": true,
+        "description": "Derived convenience field = price + shipping_price"
+      },
+      {
+        "name": "notes",
+        "type": "string",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime",
+        "required": true
+      },
+      {
+        "name": "updatedAt",
+        "type": "datetime",
+        "required": false
+      },
+      {
+        "name": "subtotal",
+        "type": "number",
+        "required": false,
+        "description": "Sum of line_subtotal across items (excludes shipping)"
+      },
+      {
+        "name": "shipping_total",
+        "type": "number",
+        "required": false,
+        "description": "Sum of line_shipping_total across items"
+      },
+      {
+        "name": "grand_total",
+        "type": "number",
+        "required": false,
+        "description": "subtotal + shipping_total"
+      }
+    ]
+  },
+  {
+    "name": "CartItem",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "cartId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "bookId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "offerId",
+        "type": "string",
+        "required": false,
+        "description": "If present, item comes from a marketplace offer (e.g., used)"
+      },
+      {
+        "name": "unit_price",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "unit_shipping_price",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "quantity",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "line_subtotal",
+        "type": "number",
+        "required": true,
+        "description": "unit_price * quantity"
+      },
+      {
+        "name": "line_shipping_total",
+        "type": "number",
+        "required": true,
+        "description": "unit_shipping_price * quantity"
+      },
+      {
+        "name": "is_preorder",
+        "type": "boolean",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "ShippingMethod",
+    "fields": [
+      {
+        "name": "code",
+        "type": "enum",
+        "values": [
+          "standard",
+          "expedited",
+          "two_day"
+        ],
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "cost",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "estimated_days_min",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "estimated_days_max",
+        "type": "number",
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "Order",
+    "fields": [
+      {
+        "name": "id",
+        "type": "string",
+        "primary_key": true
+      },
+      {
+        "name": "cartId",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "status",
+        "type": "enum",
+        "values": [
+          "checkout_started",
+          "shipping_info_provided",
+          "shipping_selected",
+          "payment_pending",
+          "completed",
+          "cancelled"
+        ],
+        "required": true
+      },
+      {
+        "name": "checkout_mode",
+        "type": "enum",
+        "values": [
+          "guest"
+        ],
+        "required": true
+      },
+      {
+        "name": "shipping_first_name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_last_name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_address1",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_address2",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "shipping_city",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_state",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_postal_code",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "phone",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "shipping_method_code",
+        "type": "enum",
+        "values": [
+          "standard",
+          "expedited",
+          "two_day"
+        ],
+        "required": false
+      },
+      {
+        "name": "subtotal",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "shipping_total",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "grand_total",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "createdAt",
+        "type": "datetime",
+        "required": true
+      },
+      {
+        "name": "updatedAt",
+        "type": "datetime",
+        "required": false
+      }
+    ]
+  }
+]
+
+IMPORTANT: 
+- This is for SINGLE-USER agent training - NO authentication/login pages needed
+- The interfaces provided are USER-FACING interfaces (no userId/sessionId parameters)
+- System state is managed automatically through localStorage
+
+Design Requirements:
+1. Use EXACTLY the pages from primary architecture - do not add or remove pages
+2. Assign appropriate interfaces to each page based on functionality
+3. Use URL parameters for navigation (NOT localStorage for page data)
+4. Define incoming parameters (what parameters the page accepts from other pages)
+5. Define outgoing connections (what pages this page navigates to with parameters)
+6. Specify access methods for each page
+7. Design header and footer navigation links
+
+Page Design Guidelines:
+- Include 5 pages maximum
+- Homepage (index.html) should always be included
+- Assign interfaces to pages where they are most relevant
+- Consider task flow when assigning interfaces
+- Remember: interfaces handle system state automatically through localStorage
+
+URL Parameter Guidelines:
+- Use query parameters like: product.html?id=123
+- incoming_params: Parameters this page accepts from URL
+- outgoing_connections: Navigation to other pages with parameters
+
+Access Method Guidelines:
+- "navigation": Accessible through header/footer navigation
+- "url_param": Accessible through URL parameters from other pages
+- "direct_link": Accessible through direct links in content
+- "form_submission": Accessible after form submission
+
+Interface Assignment Guidelines:
+- Assign each interface to the most appropriate page(s)
+- Consider the task flow and user journey
+- Group related interfaces on the same page
+- If an interface is optional for a page, still assign it if relevant
+- Example: getProductDetails and addToCart on product.html
+- Assign "Get" interfaces before "Add/Update" interfaces on the same page to ensure data is loaded first(e.g. getPlayList before addToPlayList)
+
+Header and Footer Guidelines:
+- If predefined navigation links are provided above, use them EXACTLY as specified
+- Otherwise, design appropriate navigation links for the website
+
+Return JSON format:
+{
+    "all_pages": [
+        {
+            "name": "Home Page",
+            "filename": "index.html"
+        },
+        {
+            "name": "Product Details",
+            "filename": "product.html"
+        }
+    ],
+    "pages": [
+        {
+            "name": "Home Page",
+            "filename": "index.html",
+            "description": "Main landing page with product listings",
+            "primary_functions": [
+                "Display featured products",
+                "Provide search functionality",
+                "Navigate to product details"
+            ],
+            "assigned_interfaces": [
+                "searchProducts",
+                "browseCategory"
+            ],
+            "incoming_params": [],
+            "outgoing_connections": [
+                {
+                    "target": "product.html",
+                    "params": {"id": "productId"},
+                    "trigger": "Click on product card"
+                },
+                {
+                    "target": "search.html",
+                    "params": {"query": "searchTerm"},
+                    "trigger": "Submit search form"
+                }
+            ],
+            "access_methods": [
+                {
+                    "type": "navigation",
+                    "location": "header",
+                    "description": "Main navigation entry"
+                }
+            ]
+        },
+        {
+            "name": "Product Details",
+            "filename": "product.html",
+            "description": "Detailed product view with purchase options",
+            "primary_functions": [
+                "Display product information",
+                "Show product options",
+                "Add to cart functionality"
+            ],
+            "assigned_interfaces": [
+                "getProductDetails",
+                "addToCart"
+            ],
+            "incoming_params": [
+                {
+                    "param_name": "id",
+                    "param_type": "string",
+                    "source_pages": ["index.html", "search.html"],
+                    "description": "Product ID to display"
+                }
+            ],
+            "outgoing_connections": [
+                {
+                    "target": "cart.html",
+                    "params": {},
+                    "trigger": "View cart after adding item"
+                }
+            ],
+            "access_methods": [
+                {
+                    "type": "url_param",
+                    "location": "content",
+                    "description": "Accessed via product ID parameter"
+                }
+            ]
+        }
+    ],
+    "header_links": [
+        {
+            "text": "Home",
+            "url": "index.html",
+            "description": "Homepage"
+        },
+        {
+            "text": "Products",
+            "url": "products.html",
+            "description": "All products"
+        },
+        {
+            "text": "Cart",
+            "url": "cart.html",
+            "description": "Shopping cart"
+        }
+    ],
+    "footer_links": [
+        {
+            "text": "About",
+            "url": "about.html",
+            "description": "About us"
+        },
+        {
+            "text": "Contact",
+            "url": "contact.html",
+            "description": "Contact information"
+        },
+        {
+            "text": "Privacy",
+            "url": "privacy.html",
+            "description": "Privacy policy"
+        }
+    ]
+}
+
+IMPORTANT:
+- Ensure all interfaces are assigned to appropriate pages
+- Use URL parameters for navigation, not localStorage for page data
+- All pages in header_links and footer_links must exist in the pages list
+- Consider the complete user journey through the tasks
+- System state (cart, session, etc.) is managed automatically through localStorage
+- CRITICAL: You MUST preserve the exact primary_functions from the primary architecture
+- DO NOT add, remove, or modify any primary_functions - keep them EXACTLY as provided
+- You can elaborate on the description but primary_functions must remain unchanged
+
+================================================================================

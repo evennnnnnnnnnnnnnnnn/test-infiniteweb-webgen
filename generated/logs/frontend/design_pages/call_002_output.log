@@ -1,0 +1,172 @@
+[2026-03-28 15:01:33] LLM Call Output
+================================================================================
+{
+  "title": "Search & Category Results",
+  "description": "Unified results page that displays either keyword search results or category listings with filters, sorting, pagination, and breadcrumb navigation. Product cards link to Product Detail pages.",
+  "page_functionality": {
+    "core_features": [
+      "Header navigation with top categories and cart summary using getTopCategories and getCartSummary",
+      "Breadcrumb navigation for category context using getCategoryBreadcrumb",
+      "Results title and summary reflecting either search query or selected category",
+      "Filter sidebar with dynamic options from getSearchFilterOptions or getCategoryFilterOptions",
+      "Children-only filters (Age Range, Subcategories) when browsing the 'children' category",
+      "Sort dropdown populated by getResultsSortOptions with context-aware defaults",
+      "Product grid rendering results from searchBooks (when q present) or listCategoryBooks (when categoryId present)",
+      "Load More control that increments the page URL parameter and reloads results",
+      "Active filter chips to quickly remove any applied filter",
+      "Outgoing navigation to product.html on product card click and to cart.html from the header cart icon"
+    ],
+    "user_workflows": [
+      "Browse by category: User clicks a top category in the header -> category.html?categoryId={code}&sort=relevance&page=1 -> Page loads breadcrumb (getCategoryBreadcrumb), filter options (getCategoryFilterOptions), sort options (getResultsSortOptions with context='category'), and results (listCategoryBooks).",
+      "Keyword search: User submits a term -> category.html?q={query}&sort=relevance&page=1 -> Page loads filter options (getSearchFilterOptions), sort options (getResultsSortOptions with context='search'), and results (searchBooks).",
+      "Apply filters: User selects filters in the sidebar -> URL params updated (e.g., format, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory) and page reset to 1 -> Controller calls appropriate interface (searchBooks or listCategoryBooks) with filters.",
+      "Sort results: User selects a sort value (e.g., price_low_to_high) -> URL sort updated and page reset to 1 -> Controller reloads results via searchBooks or listCategoryBooks.",
+      "Use breadcrumb: In category mode, user clicks a breadcrumb item -> categoryId changes to clicked crumb code, sort=relevance, page=1 -> Controller refreshes filters (getCategoryFilterOptions), breadcrumb, and results (listCategoryBooks).",
+      "Load more: User clicks 'Load More' -> page increments by 1 in URL -> Controller reloads the next page via searchBooks or listCategoryBooks.",
+      "View product: User clicks a product card -> Navigates to product.html?id={book_id}.",
+      "Go to cart: User clicks the header cart icon -> Navigates to cart.html."
+    ],
+    "interactions": [
+      "onTopCategoryClick: Navigates to category.html?categoryId={code}&sort=relevance&page=1",
+      "onBreadcrumbClick: Navigates to category.html?categoryId={crumb.code}&sort=relevance&page=1",
+      "onSearchSubmit: Navigates to category.html?q={query}&sort=relevance&page=1",
+      "onFilterChange: Updates corresponding URL params, clears irrelevant children's filters when not in children category, resets page=1, triggers data reload",
+      "onClearFilterChip: Removes the corresponding URL param, resets page=1, reloads results",
+      "onSortChange: Updates sort in URL, resets page=1, reloads results",
+      "onLoadMore: Increments page in URL (page=page+1) and reloads results",
+      "onProductCardClick: Navigates to product.html?id={book_id}",
+      "onCartIconClick: Navigates to cart.html"
+    ],
+    "state_logic": "Mode selection: If q is present (non-empty), the page is in 'search' mode and uses searchBooks; else if categoryId is present, the page is in 'category' mode and uses listCategoryBooks; otherwise, show an empty prompt to search or select a category (no data calls). Filters are passed through URL parameters and mapped 1:1 to the 'filters' argument: { format, availability, pubDateRange, rating, priceMin, priceMax, freeShipping, ageRange, childSubcategory }. In 'category' mode, ageRange and childSubcategory are only included in filters when categoryId='children'; if categoryId!='children', these params are ignored in the filter payload and should be removed when the user changes category. Sorting uses the 'sort' URL parameter; when absent, getResultsSortOptions.default is applied. Pagination uses 'page' and 'page_size' URL parameters; when 'page_size' is absent it is omitted from interface calls allowing the backend default to apply. Clicking 'Load More' increments 'page' by 1 in the URL and reloads the page in the new state. All state transitions are URL-driven; no localStorage is used."
+  },
+  "components": [
+    {
+      "id": "header-nav",
+      "type": "navigation-header",
+      "functionality": "Displays top-level categories as navigation links and shows a cart summary with item count and totals.",
+      "data_binding": [
+        "Category via getTopCategories",
+        "Cart (summary object) via getCartSummary"
+      ],
+      "event_handlers": [
+        "onTopCategoryClick(code): navigate to category.html?categoryId=code&sort=relevance&page=1",
+        "onCartIconClick(): navigate to cart.html"
+      ]
+    },
+    {
+      "id": "results-controller",
+      "type": "data-controller",
+      "functionality": "Determines mode (search or category), composes filter payload from URL, invokes the appropriate data interface, and exposes results and pagination state to child components.",
+      "data_binding": [
+        "searchBooks(query=q, filters, sort, page, page_size)",
+        "listCategoryBooks(categoryCode=categoryId, filters, sort, page, page_size)"
+      ],
+      "event_handlers": [
+        "onInit(): parse URL params; if q -> call searchBooks; else if categoryId -> call listCategoryBooks; else render empty prompt",
+        "onParamsChange(): re-run the appropriate interface with updated params"
+      ]
+    },
+    {
+      "id": "breadcrumb-nav",
+      "type": "breadcrumb",
+      "functionality": "Shows breadcrumb trail for the current category to aid navigation back to parent categories. Hidden in search mode.",
+      "data_binding": [
+        "Category via getCategoryBreadcrumb(categoryCode=categoryId)"
+      ],
+      "event_handlers": [
+        "onBreadcrumbClick(crumb): navigate to category.html?categoryId=crumb.code&sort=relevance&page=1"
+      ]
+    },
+    {
+      "id": "page-title",
+      "type": "title",
+      "functionality": "Displays a functional title. In search mode, shows a 'Search Results' title with the current query. In category mode, shows the current category name using the last breadcrumb node.",
+      "data_binding": [
+        "Category via getCategoryBreadcrumb(categoryCode=categoryId) for category title",
+        "URL param q for search title"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "results-summary",
+      "type": "summary-bar",
+      "functionality": "Shows total results count and current page range from the latest results payload.",
+      "data_binding": [
+        "searchBooks.pagination or listCategoryBooks.pagination for total_results, page, page_size"
+      ],
+      "event_handlers": []
+    },
+    {
+      "id": "filter-sidebar",
+      "type": "filters",
+      "functionality": "Renders filter controls (Format, Price range including Max, Rating thresholds, Free Shipping, Availability including Pre-order, Publication Date, and when categoryId='children': Age Range and Children's Subcategories). Applies selected filters by updating URL params and reloading results.",
+      "data_binding": [
+        "getSearchFilterOptions() when in search mode",
+        "getCategoryFilterOptions(categoryCode=categoryId) when in category mode"
+      ],
+      "event_handlers": [
+        "onFilterChange(name, value): update corresponding URL param (format, priceMin, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory); set page=1; navigate to updated category.html",
+        "onClearAll(): remove all filter params from URL except q/categoryId and sort; set page=1; navigate"
+      ]
+    },
+    {
+      "id": "active-filters-chipbar",
+      "type": "filter-chips",
+      "functionality": "Displays currently applied filters as removable chips, using option labels from the relevant filter options provider.",
+      "data_binding": [
+        "URL params: format, priceMin, priceMax, rating, freeShipping, availability, pubDateRange, ageRange, childSubcategory",
+        "getSearchFilterOptions() or getCategoryFilterOptions(categoryCode=categoryId) to resolve labels"
+      ],
+      "event_handlers": [
+        "onChipRemove(name): remove the corresponding param from URL; set page=1; navigate"
+      ]
+    },
+    {
+      "id": "results-toolbar",
+      "type": "toolbar",
+      "functionality": "Provides sort dropdown and, optionally, a search input. Populates sort options based on the current mode and updates the URL when changed.",
+      "data_binding": [
+        "getResultsSortOptions(context = q ? 'search' : 'category') for options and default",
+        "URL param sort for current selection"
+      ],
+      "event_handlers": [
+        "onSortChange(sortKey): update sort in URL; set page=1; navigate",
+        "onSearchSubmit(query): navigate to category.html?q=query&sort=relevance&page=1"
+      ]
+    },
+    {
+      "id": "product-grid",
+      "type": "results-grid",
+      "functionality": "Displays product cards with title, author, price, rating, availability, and shipping badges. Clicking a card opens the product detail page.",
+      "data_binding": [
+        "Books from searchBooks.results or listCategoryBooks.results (Book fields and derived fields)",
+        "Author name as provided by interfaces' results"
+      ],
+      "event_handlers": [
+        "onProductCardClick(book_id): navigate to product.html?id=book_id"
+      ]
+    },
+    {
+      "id": "load-more",
+      "type": "pagination-control",
+      "functionality": "Shows a 'Load More' button when additional pages are available. Clicking it increments the page URL param.",
+      "data_binding": [
+        "searchBooks.pagination.has_more or listCategoryBooks.pagination.has_more",
+        "URL param page"
+      ],
+      "event_handlers": [
+        "onClick(): navigate to category.html with page = current page + 1 (preserving q/categoryId, filters, sort)"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "type": "state-display",
+      "functionality": "Displays a helpful message and prompts when no results are returned for the current query/filters.",
+      "data_binding": [
+        "searchBooks.pagination.total_results or listCategoryBooks.pagination.total_results"
+      ],
+      "event_handlers": []
+    }
+  ]
+}
+================================================================================
