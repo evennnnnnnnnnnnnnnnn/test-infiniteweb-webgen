@@ -1,11 +1,11 @@
 # InfiniteWeb - Generated Bookstore Website
 
-Open the generated website: [generated/index.html](generated/index.html)
+Open the generated website: [Live Site](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/index.html)
 
 ## Pages
 
-- [Home](generated/index.html)
-- [Category](generated/category.html)
-- [Product](generated/product.html)
-- [Cart](generated/cart.html)
-- [Checkout](generated/checkout.html)
+- [Home](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/index.html)
+- [Category](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/category.html)
+- [Product](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/product.html)
+- [Cart](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/cart.html)
+- [Checkout](https://evennnnnnnnnnnnnnnnn.github.io/test-infiniteweb-webgen/generated/checkout.html)
